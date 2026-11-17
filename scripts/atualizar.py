@@ -16,6 +16,7 @@ PASSOS = [
     ["elo.py"],
     ["simular.py", "2026"],
     ["jogadores.py"],
+    ["destaques.py"],
     ["prever.py"],
     ["panorama.py"],
     ["painel.py"],

@@ -32,6 +32,8 @@ Ele roda coleta da ESPN, calendário das outras competições, banco, Elo, simul
 | [relatorios/previsoes_2026.md](relatorios/previsoes_2026.md) | Próximos jogos, modelo x mercado, e conferência dos já jogados |
 | [relatorios/jogadores.md](relatorios/jogadores.md) | Jogadores 2016–2026, foco em Palmeiras, Flamengo e Corinthians |
 | [relatorios/experimentos.md](relatorios/experimentos.md) | Tentativas de melhorar o modelo e a literatura |
+| [relatorios/experimentos_elo.md](relatorios/experimentos_elo.md) | Variações do Elo: K inicial, mando variável, odds na atualização (nenhuma melhora relevante) |
+| [relatorios/destaques.md](relatorios/destaques.md) | Melhores por função (geral, por temporada e seleções de PAL/FLA/COR), fora da curva e "habilidade ou sorte" |
 
 `scripts/prever.py` guarda cada previsão em `data/processed/previsoes_historico.csv`; a última feita antes do apito é a que vale na conferência.
 
