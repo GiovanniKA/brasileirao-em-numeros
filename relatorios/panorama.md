@@ -98,7 +98,7 @@ O segundo tempo concentra **56%** dos gols. Pênaltis eram 5.9% dos gols em 2003
 
 ![Cartões por jogo](img/cartoes.png)
 
-Média de 4.8 amarelos e 0.25 vermelhos por jogo no período.
+Média de 4.8 amarelos e 0.32 vermelhos por jogo no período.
 
 ## 6. Temporada 2026 (até a rodada 34)
 

@@ -10,10 +10,13 @@ Uso:
 import json
 import sqlite3
 import sys
+import unicodedata
 import urllib.request
 from pathlib import Path
 
 import pandas as pd
+
+from enriquecer import main as enriquecer
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -34,6 +37,17 @@ NOMES_2025 = {
     "EC Vitória": "Vitoria", "Grêmio": "Gremio", "Sport Recife": "Sport",
     "São Paulo": "Sao Paulo", "Vasco da Gama": "Vasco",
 }
+NOMES_LEGADO = {"Paysandu SC": "Paysandu", "Parana Clube": "Parana", "EC Santo Andre": "Santo Andre"}
+
+
+def nome_legado(clube: str, temporada: int) -> str:
+    """Grafias dos gols/cartões 2003-2013 (Sofascore) -> nomes da tabela partidas."""
+    c = unicodedata.normalize("NFKD", str(clube)).encode("ascii", "ignore").decode()
+    if c == "Gremio Barueri":
+        return "Barueri" if temporada <= 2009 else "Gremio Prudente"
+    return NOMES_LEGADO.get(c, c)
+
+
 ENRIQUECER = ["arena", "tecnico_mandante", "tecnico_visitante", "formacao_mandante", "formacao_visitante"]
 
 
@@ -74,7 +88,24 @@ def carregar() -> dict[str, pd.DataFrame]:
     extra = detalhes_adao().set_index(["temporada", "mandante", "visitante"])
     p.update(extra[ENRIQUECER], overwrite=False)  # só preenche o que está vazio
     p = p.reset_index()
+    # Correções conferidas com a ESPN: 2009 R12 foi Flamengo x Botafogo (o returno, R31, foi no Engenhão)
+    troca = p.partida_id == 2826
+    for a, b in [("mandante", "visitante"), ("gols_mandante", "gols_visitante"), ("estado_mandante", "estado_visitante"),
+                 ("tecnico_mandante", "tecnico_visitante"), ("formacao_mandante", "formacao_visitante")]:
+        p.loc[troca, [a, b]] = p.loc[troca, [b, a]].values
     p["data"] = p["data"].dt.strftime("%Y-%m-%d")
+
+    # Gols/cartões de 2003-2013 vêm com ID do Sofascore: religa por (temporada, rodada, clube)
+    lado = pd.concat([p[["partida_id", "temporada", "rodada", "mandante"]].rename(columns={"mandante": "clube"}),
+                      p[["partida_id", "temporada", "rodada", "visitante"]].rename(columns={"visitante": "clube"})])
+    lado = lado.drop_duplicates(["temporada", "rodada", "clube"], keep=False)  # só chaves sem ambiguidade
+    for tab in ["gols", "cartoes"]:
+        df = t[tab]
+        df["clube"] = [nome_legado(c, a) for c, a in zip(df.clube, df.temporada)]
+        solto = ~df.partida_id.isin(p.partida_id)
+        novo = df.loc[solto, ["temporada", "rodada", "clube"]].merge(lado, how="left", on=["temporada", "rodada", "clube"])
+        df.loc[solto, "partida_id"] = novo.partida_id.values
+        print(f"  {tab}: {solto.sum()} linhas religadas, {df.partida_id.isna().sum()} sem jogo")
     p["vencedor"] = p["vencedor"].replace("-", None)
     t["partidas"] = p
 
@@ -139,6 +170,7 @@ def main() -> None:
         con.executescript(INDICES + VIEWS)
         for nome in [*tabelas, "classificacao"]:
             print(f"{nome:14} {con.execute(f'SELECT COUNT(*) FROM {nome}').fetchone()[0]:>7} linhas")
+        enriquecer(con)
     print("ok ->", DB.relative_to(ROOT))
 
 
