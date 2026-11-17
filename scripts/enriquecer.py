@@ -6,6 +6,7 @@ Chamado no fim de scripts/build_db.py. Cria:
 Também liga gols/cartões da fonte antiga a jogador_id quando a ESPN não tem o jogo.
 """
 import difflib
+import functools
 import re
 import sqlite3
 import unicodedata
@@ -38,6 +39,7 @@ def sem_acento(s) -> str:
     return unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
 
 
+@functools.lru_cache(maxsize=None)
 def norm(s) -> str:
     return re.sub(r"[^a-z ]", "", sem_acento(s).lower()).strip()
 
@@ -48,6 +50,7 @@ def clube_espn(nome: str, temporada: int) -> str:
     return CLUBES_ESPN.get(nome, sem_acento(nome))
 
 
+@functools.lru_cache(maxsize=None)
 def parecido(a: str, b: str) -> float:
     a, b = norm(a), norm(b)
     if not a or not b:

@@ -1,0 +1,382 @@
+<meta name="dash-one-writer">
+<style>
+  .bn { display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .bn-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .bn-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .bn-lede { margin: 0; max-width: 68ch; line-height: 1.5; }
+  .bn-lede b { font-variant-numeric: tabular-nums; }
+  .bn-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .bn-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .bn-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; max-width: 72ch; line-height: 1.45; }
+  .bn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+  .bn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .bn-scroll { overflow-x: auto; }
+  .bn-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .bn-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bn-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bn-table .num { text-align: right; }
+  .bn-table tr.bn-foco td { font-weight: var(--cds-font-weight-medium); }
+  .bn-table tr.bn-foco td:first-child { box-shadow: inset 3px 0 0 var(--color-fg); }
+  .bn-table tr.bn-z4 td { color: var(--color-bad); }
+  .bn-cell-bar { position: relative; min-width: 64px; }
+  .bn-cell-bar span.v { position: relative; z-index: 1; }
+  .bn-cell-bar i { position: absolute; left: 0; top: 18%; bottom: 18%; border-radius: 2px; opacity: 0.22; }
+  .bn-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--cds-gap-lg); }
+  .bn-chart { position: relative; min-height: 280px; }
+  .bn-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .bn-chart .axis path, .bn-chart .axis line { stroke: var(--cds-chart-axis); }
+  .bn-chart .grid line { stroke: var(--cds-chart-grid); }
+  .bn-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bn-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .bn-legend i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+  .bn-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bn-prob { display: flex; height: 10px; width: 120px; border-radius: 3px; overflow: hidden; }
+  .bn-prob b { display: block; height: 100%; }
+  .bn-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  details.bn-det summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  details.bn-det ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.5; max-width: 72ch; }
+</style>
+
+<div class="bn">
+  <header class="bn-head" id="topo">
+    <h1 class="bn-title">Brasileirão em Números</h1>
+    <p class="bn-lede" data-read lang="pt-BR">O <b data-draw="lider" data-source="sim" data-field="clube" data-row="0">—</b> lidera com <b data-draw="lider-pts" data-source="sim" data-field="pontos_hoje" data-row="0">—</b> pontos e tem <b data-draw="lider-tit" data-source="sim" data-field="titulo" data-row="0">—</b> de chance de título nas 20 mil simulações das rodadas que faltam. O <b data-draw="vice" data-source="sim" data-field="clube" data-row="1">—</b> fica com <b data-draw="vice-tit" data-source="sim" data-field="titulo" data-row="1">—</b>.</p>
+  </header>
+
+  <section class="bn-sec" id="reta-final">
+    <h2 class="bn-h2">Reta final de 2026</h2>
+    <p class="bn-note">Probabilidade de cada clube terminar em cada faixa, a partir do Elo e de um modelo de placar, simulando os jogos que faltam. Palmeiras, Flamengo e Corinthians em destaque; zona de rebaixamento atual em vermelho.</p>
+    <div class="bn-scroll bn-card">
+      <table class="bn-table" data-source="sim" data-row-key="clube" aria-label="Simulação da temporada 2026">
+        <thead><tr>
+          <th data-field="posicao" class="num">Pos.</th>
+          <th data-field="clube">Clube</th>
+          <th data-field="pontos_hoje" class="num">Pontos</th>
+          <th data-field="jogos_restantes" class="num">Faltam</th>
+          <th data-field="pontos_medio" class="num">Projeção</th>
+          <th data-field="titulo">Título</th>
+          <th data-field="top4">G4</th>
+          <th data-field="top6">G6</th>
+          <th data-field="rebaixamento">Rebaixamento</th>
+        </tr></thead>
+        <tbody data-draw="sim-tabela"></tbody>
+      </table>
+    </div>
+    <p class="bn-note">G4 e G6 medem posição na tabela, não vaga garantida: quem vence a Copa do Brasil ou a Libertadores muda a distribuição de vagas.</p>
+  </section>
+
+  <section class="bn-sec" id="proximos-jogos">
+    <h2 class="bn-h2">Próximos jogos: modelo e mercado</h2>
+    <div class="bn-bar">
+      <label for="bn-jogos-filtro" class="bn-note">Mostrar</label>
+      <select id="bn-jogos-filtro" class="dash-select" aria-label="Clubes dos próximos jogos">
+        <option value="foco">Palmeiras, Flamengo e Corinthians</option>
+        <option value="Palmeiras">Palmeiras</option>
+        <option value="Flamengo">Flamengo</option>
+        <option value="Corinthians">Corinthians</option>
+        <option value="">Todos os jogos</option>
+      </select>
+    </div>
+    <div class="bn-scroll bn-card">
+      <table class="bn-table" data-source="prev" data-row-key="espn_id" aria-label="Probabilidades dos próximos jogos">
+        <thead><tr>
+          <th data-field="data_hora_utc">Quando (Brasília)</th>
+          <th data-field="jogo">Jogo</th>
+          <th>Modelo</th>
+          <th data-field="p_casa" class="num">Casa</th>
+          <th data-field="p_empate" class="num">Empate</th>
+          <th data-field="p_fora" class="num">Fora</th>
+          <th data-field="mkt_casa" class="num">Casa (mercado)</th>
+          <th data-field="mkt_empate" class="num">Empate (mercado)</th>
+          <th data-field="mkt_fora" class="num">Fora (mercado)</th>
+        </tr></thead>
+        <tbody data-draw="prev-tabela"></tbody>
+      </table>
+    </div>
+    <p class="bn-note">Modelo: Elo, ou Elo + força da escalação quando os titulares já foram divulgados (cerca de 1 hora antes). Mercado: odds da DraftKings publicadas pela ESPN, sem a margem da casa; aparecem 1 a 2 dias antes do jogo. No teste de 2016–2025 o mercado acertou mais que o Elo em todas as temporadas.</p>
+  </section>
+
+  <section class="bn-sec" id="elo">
+    <h2 class="bn-h2">Força ao longo do tempo (Elo)</h2>
+    <p class="bn-note">Rating Elo antes de cada jogo, último valor de cada mês, desde 2006. 1500 é a média da Série A; 100 pontos de diferença equivalem a cerca de 64% de pontos esperados para o mais forte em campo neutro.</p>
+    <div class="bn-card">
+      <div class="bn-legend" data-draw="elo-legenda" data-source="elo"></div>
+      <div class="bn-chart" data-draw="elo-grafico" data-source="elo" id="elo-grafico"></div>
+    </div>
+  </section>
+
+  <section class="bn-sec" id="jogadores">
+    <h2 class="bn-h2">Jogadores</h2>
+    <div class="bn-bar">
+      <label for="bn-clube" class="bn-note">Clube</label>
+      <select id="bn-clube" class="dash-select" aria-label="Clube dos jogadores">
+        <option value="Palmeiras">Palmeiras</option>
+        <option value="Flamengo">Flamengo</option>
+        <option value="Corinthians">Corinthians</option>
+      </select>
+    </div>
+    <div class="bn-grid2">
+      <div class="bn-card" id="ga90">
+        <h3 class="bn-h2">Participação em gols por 90 minutos, 2016–2026</h3>
+        <p class="bn-note">Gols + assistências a cada 90 minutos pelo clube, com mínimo de 2.000 minutos.</p>
+        <div class="bn-chart" data-draw="ga90-grafico" data-source="ga90"></div>
+      </div>
+      <div class="bn-card" id="elenco-2026">
+        <h3 class="bn-h2">Quem mais jogou em 2026</h3>
+        <div class="bn-scroll">
+          <table class="bn-table" data-source="elenco" data-row-key="clube,nome" aria-label="Elenco 2026 por minutos">
+            <thead><tr>
+              <th data-field="nome">Jogador</th>
+              <th data-field="posicao">Posição</th>
+              <th data-field="jogos" class="num">Jogos</th>
+              <th data-field="minutos" class="num">Minutos</th>
+              <th data-field="gols" class="num">Gols</th>
+              <th data-field="assist" class="num">Assist.</th>
+            </tr></thead>
+            <tbody data-draw="elenco-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="bn-card" id="contratacoes">
+      <h3 class="bn-h2">Contratações desde 2016: antes e depois</h3>
+      <p class="bn-note">Jogadores que chegaram de outro clube da Série A, com 900+ minutos antes e depois. G+A/90 = gols + assistências por 90 minutos; uso = fatia dos minutos do clube que o jogador jogou. Valor da transferência do Transfermarkt, quando registrado.</p>
+      <div class="bn-scroll">
+        <table class="bn-table" data-source="contr" data-row-key="clube,nome,chegada" aria-label="Contratações">
+          <thead><tr>
+            <th data-field="nome">Jogador</th>
+            <th data-field="posicao">Posição</th>
+            <th data-field="de">Veio do</th>
+            <th data-field="chegada">Chegada</th>
+            <th data-field="valor_mi_eur" class="num">Valor (mi €)</th>
+            <th data-field="ga90_antes" class="num">G+A/90 antes</th>
+            <th data-field="ga90_depois" class="num">G+A/90 depois</th>
+            <th data-field="uso_depois" class="num">Uso depois</th>
+          </tr></thead>
+          <tbody data-draw="contr-tabela"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="bn-note">O aproveitamento do time com e sem cada jogador ficou de fora: nos três clubes, as diferenças não passam do que o acaso produziria.</p>
+  </section>
+
+  <details class="bn-det" id="como-ler">
+    <summary>Como os números são feitos</summary>
+    <ul>
+      <li>Dados: ESPN (jogos, escalações e eventos de 2006 a 2026), bases públicas do Brasileirão no GitHub (2003–2005), Transfermarkt (transferências) e football-data.co.uk (odds históricas).</li>
+      <li>Elo: começa em 1500, sobe ou desce a cada jogo conforme o resultado esperado, com peso maior para goleadas e 97 pontos de vantagem para o mandante, medidos nos dados.</li>
+      <li>Simulação: cada um dos 20 mil cenários sorteia os placares dos jogos que faltam e atualiza o Elo jogo a jogo. Desempate por pontos, vitórias, saldo e gols pró.</li>
+      <li>Validação: parâmetros escolhidos com 2006–2015 e testados em 2016–2025, temporada a temporada. O Elo superou as taxas históricas em todas as temporadas e ficou atrás das odds de fechamento.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.bn = window.bn || {};
+  bn.FOCO = ['Palmeiras', 'Flamengo', 'Corinthians'];
+  bn.pct = (v) => {
+    const n = +v;
+    if (v === null || v === '' || Number.isNaN(n)) return '–';
+    if (n > 0 && n < 0.1) return '<0,1%';
+    return d3.format('.1f')(n).replace('.', ',') + '%';
+  };
+  bn.dec = (v, k = 2) => (v === null || v === '' || Number.isNaN(+v)) ? '–' : d3.format('.' + k + 'f')(+v).replace('.', ',');
+  bn.int = (v) => (v === null || v === '' || Number.isNaN(+v)) ? '–' : d3.format(',d')(+v).replace(/,/g, '.');
+  bn.estado = (st) => st === 'loading' ? 'carregando' : 'Falha ao carregar';
+  bn.clube = 'Palmeiras';
+  bn.jogos = 'foco';
+  document.querySelectorAll('#bn-clube').forEach((sel) => sel.addEventListener('change', () => {
+    bn.clube = sel.value;
+    ['ga90-grafico', 'elenco-tabela', 'contr-tabela'].forEach((n) => dash.draw(n));
+  }));
+  document.querySelectorAll('#bn-jogos-filtro').forEach((sel) => sel.addEventListener('change', () => {
+    bn.jogos = sel.value;
+    dash.draw('prev-tabela');
+  }));
+
+  function texto(name, id, field, row, fmt) {
+    dash.draw(name, (el) => {
+      const d = dash.data(id);
+      el.textContent = d.status === 'ok' && d.data[row] ? fmt(d.data[row][field]) : '—';
+    });
+  }
+  texto('lider', 'sim', 'clube', 0, (v) => v);
+  texto('lider-pts', 'sim', 'pontos_hoje', 0, (v) => bn.int(v));
+  texto('lider-tit', 'sim', 'titulo', 0, bn.pct);
+  texto('vice', 'sim', 'clube', 1, (v) => v);
+  texto('vice-tit', 'sim', 'titulo', 1, bn.pct);
+
+  function barra(td, v, cor) {
+    const i = document.createElement('i');
+    i.style.width = Math.max(0, Math.min(100, +v)) + '%';
+    i.style.background = cor;
+    const s = document.createElement('span');
+    s.className = 'v';
+    s.textContent = bn.pct(v);
+    td.className = 'bn-cell-bar';
+    td.replaceChildren(i, s);
+  }
+
+  dash.draw('sim-tabela', (tb) => {
+    const d = dash.data('sim');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const linhas = d.data.map((r) => {
+      const tr = document.createElement('tr');
+      if (bn.FOCO.includes(r.clube)) tr.classList.add('bn-foco');
+      if (+r.posicao >= 17) tr.classList.add('bn-z4');
+      const cel = (txt, num) => { const td = document.createElement('td'); td.textContent = txt; if (num) td.className = 'num'; return td; };
+      tr.append(cel(r.posicao, true), cel(r.clube), cel(r.pontos_hoje, true), cel(r.jogos_restantes, true), cel(bn.dec(r.pontos_medio, 1), true));
+      [['titulo', 'var(--color-ok)'], ['top4', dash.colors[0]], ['top6', dash.colors[0]], ['rebaixamento', 'var(--color-bad)']].forEach(([f, cor]) => {
+        const td = document.createElement('td');
+        barra(td, r[f], cor);
+        tr.append(td);
+      });
+      return tr;
+    });
+    tb.replaceChildren(...linhas);
+  });
+
+  dash.draw('prev-tabela', (tb) => {
+    const d = dash.data('prev');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const filtro = bn.jogos;
+    const rows = d.data.filter((r) => filtro === '' ? true : filtro === 'foco'
+      ? (bn.FOCO.includes(r.mandante) || bn.FOCO.includes(r.visitante)) : (r.mandante === filtro || r.visitante === filtro));
+    const fmt = d3.utcFormat('%d/%m %H:%M');
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.espn_id;
+      if (bn.FOCO.includes(r.mandante) || bn.FOCO.includes(r.visitante)) tr.classList.add('bn-foco');
+      const cel = (txt, num) => { const td = document.createElement('td'); td.textContent = txt; if (num) td.className = 'num'; return td; };
+      const quando = new Date(new Date(r.data_hora_utc).getTime() - 3 * 3600e3);
+      const prob = document.createElement('td');
+      const box = document.createElement('div');
+      box.className = 'bn-prob';
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', `${r.fonte}: casa ${bn.pct(r.p_casa)}, empate ${bn.pct(r.p_empate)}, fora ${bn.pct(r.p_fora)}`);
+      [[r.p_casa, dash.colors[0]], [r.p_empate, 'var(--cds-chart-muted)'], [r.p_fora, dash.colors[1]]].forEach(([v, c]) => {
+        const b = document.createElement('b'); b.style.width = (+v) + '%'; b.style.background = c; box.append(b);
+      });
+      prob.append(box);
+      tr.append(cel(fmt(quando)), cel(r.jogo), prob, cel(bn.pct(r.p_casa), true), cel(bn.pct(r.p_empate), true), cel(bn.pct(r.p_fora), true),
+        cel(bn.pct(r.mkt_casa), true), cel(bn.pct(r.mkt_empate), true), cel(bn.pct(r.mkt_fora), true));
+      return tr;
+    }));
+  });
+
+  dash.draw('elo-legenda', (el) => {
+    const d = dash.data('elo');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...bn.FOCO.map((c, k) => {
+      const s = document.createElement('span'); const i = document.createElement('i');
+      i.style.background = dash.colors[k]; s.append(i, document.createTextNode(c)); return s;
+    }));
+  });
+
+  dash.draw('elo-grafico', {
+    mount(el) { return {}; },
+    update(el) {
+      const d = dash.data('elo');
+      if (d.status !== 'ok') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'bn-fail'; p.textContent = d.status === 'loading' ? '—' : bn.estado(d.status); el.append(p); return; }
+      const rows = d.data.map((r) => ({ clube: r.clube, data: new Date(r.data + 'T00:00:00Z'), elo: +r.elo }));
+      const W = el.clientWidth || 600, H = 300;
+      el.replaceChildren();
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+        .attr('role', 'img').attr('aria-label', 'Elo mensal de Palmeiras, Flamengo e Corinthians desde 2006');
+      const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.elo)).nice().range([H - 28, 10]);
+      const yAx = svg.append('g').attr('class', 'axis').call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(d3.format('d')));
+      let ml = 8; yAx.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength() + 10); });
+      yAx.attr('transform', `translate(${ml},0)`);
+      const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.data)).range([ml + 6, W - 12]);
+      svg.insert('g', ':first-child').attr('class', 'grid').attr('transform', `translate(${ml},0)`)
+        .call(d3.axisLeft(y).ticks(5).tickSize(-(W - ml - 12)).tickFormat('')).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - 28})`)
+        .call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(d3.utcFormat('%Y')));
+      svg.append('line').attr('x1', ml + 6).attr('x2', W - 12).attr('y1', y(1500)).attr('y2', y(1500))
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 4');
+      const por = d3.group(rows, (r) => r.clube);
+      bn.FOCO.forEach((c, k) => {
+        const s = (por.get(c) || []).sort((a, b) => a.data - b.data);
+        svg.append('path').datum(s).attr('fill', 'none').style('stroke', dash.colors[k]).attr('stroke-width', 1.8)
+          .attr('d', d3.line().defined((r, i) => i === 0 || (r.data - s[i - 1].data) < 200 * 864e5).x((r) => x(r.data)).y((r) => y(r.elo)));
+      });
+      const tip = d3.select(el).append('div').attr('class', 'bn-tip').style('display', 'none');
+      const guia = svg.append('line').attr('y1', 10).attr('y2', H - 28).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+      svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml).attr('height', H).attr('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const t = x.invert(px);
+          const linhas = bn.FOCO.map((c) => {
+            const s = por.get(c) || [];
+            const i = d3.bisector((r) => r.data).center(s, t);
+            return s[i] && Math.abs(s[i].data - t) < 120 * 864e5 ? `${c}: ${Math.round(s[i].elo)}` : null;
+          }).filter(Boolean);
+          if (!linhas.length) { tip.style('display', 'none'); guia.style('display', 'none'); return; }
+          guia.attr('x1', x(t)).attr('x2', x(t)).style('display', null);
+          tip.style('display', null).selectAll('div').data([d3.utcFormat('%m/%Y')(t), ...linhas]).join('div').text((v) => v);
+          const tw = tip.node().offsetWidth, cw = el.clientWidth;
+          const left = Math.min(cw - tw - 4, Math.max(4, (px / W) * cw + 12));
+          tip.style('left', left + 'px').style('top', '8px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); guia.style('display', 'none'); });
+    },
+  });
+
+  dash.draw('ga90-grafico', (el) => {
+    const d = dash.data('ga90');
+    el.replaceChildren();
+    if (d.status !== 'ok') { const p = document.createElement('p'); p.className = 'bn-fail'; p.textContent = d.status === 'loading' ? '—' : bn.estado(d.status); el.append(p); return; }
+    const rows = d.data.filter((r) => r.clube === bn.clube).map((r) => ({ ...r, v: +r.ga90 })).sort((a, b) => b.v - a.v);
+    const W = el.clientWidth || 400, bh = 24, H = rows.length * bh + 8;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img').attr('aria-label', `Participação em gols por 90 minutos, ${bn.clube}`);
+    const nomes = svg.append('g');
+    nomes.selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * bh + bh / 2 + 4).text((r) => r.nome);
+    let ml = 0; nomes.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); });
+    ml += 10;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) || 1]).range([ml, W - 44]);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', ml).attr('y', (r, i) => i * bh + 5)
+      .attr('height', bh - 10).attr('width', (r) => Math.max(1, x(r.v) - ml)).style('fill', dash.colors[0]).attr('rx', 2);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.v) + 6).attr('y', (r, i) => i * bh + bh / 2 + 4)
+      .text((r) => bn.dec(r.v)).style('font-variant-numeric', 'tabular-nums');
+    const tip = d3.select(el).append('div').attr('class', 'bn-tip').style('display', 'none');
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('y', (r, i) => i * bh).attr('width', W).attr('height', bh).attr('fill', 'transparent')
+      .on('pointerenter', (ev, r) => {
+        tip.style('display', null).selectAll('div').data([r.nome, `${r.posicao} · ${bn.int(r.jogos)} jogos · ${bn.int(r.minutos)} min`, `${bn.int(r.gols)} gols, ${bn.int(r.assist)} assistências`])
+          .join('div').text((v) => v);
+        const i = rows.indexOf(r);
+        tip.style('left', '8px').style('top', ((i + 1) * bh / H * el.clientHeight + 4) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  dash.draw('elenco-tabela', (tb) => {
+    const d = dash.data('elenco');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rows = d.data.filter((r) => r.clube === bn.clube).sort((a, b) => b.minutos - a.minutos).slice(0, 15);
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.clube) + ',' + encodeURIComponent(r.nome);
+      const cel = (txt, num) => { const td = document.createElement('td'); td.textContent = txt; if (num) td.className = 'num'; return td; };
+      tr.append(cel(r.nome), cel(r.posicao || '–'), cel(r.jogos, true), cel(bn.int(r.minutos), true), cel(r.gols, true), cel(r.assist, true));
+      return tr;
+    }));
+  });
+
+  dash.draw('contr-tabela', (tb) => {
+    const d = dash.data('contr');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rows = d.data.filter((r) => r.clube === bn.clube);
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.clube, r.nome, r.chegada].map(encodeURIComponent).join(',');
+      const cel = (txt, num) => { const td = document.createElement('td'); td.textContent = txt; if (num) td.className = 'num'; return td; };
+      const depois = cel(bn.dec(r.ga90_depois), true);
+      if (+r.ga90_depois > +r.ga90_antes + 0.1) depois.style.color = 'var(--color-ok)';
+      if (+r.ga90_depois < +r.ga90_antes - 0.1) depois.style.color = 'var(--color-bad)';
+      tr.append(cel(r.nome), cel(r.posicao || '–'), cel(r.de), cel(r.chegada), cel(r.valor_mi_eur ? bn.dec(r.valor_mi_eur, 1) : '–', true),
+        cel(bn.dec(r.ga90_antes), true), depois, cel(r.uso_depois ? bn.int(r.uso_depois) + '%' : '–', true));
+      return tr;
+    }));
+  });
+</script>

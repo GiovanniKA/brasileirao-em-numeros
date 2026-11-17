@@ -14,13 +14,33 @@ uv venv .venv && VIRTUAL_ENV=.venv uv pip install -r requirements.txt
 .venv/bin/python scripts/simular.py 2026      # Monte Carlo do resto da temporada -> relatorios/simulacao_2026.md
 ```
 
-Para rodadas novas: `coletar_espn.py 2026`, `parse_espn.py`, `build_db.py --atualizar` (~8 min), `elo.py` e `simular.py`.
+Para rodadas novas, um comando faz tudo na ordem (~3 min):
+
+```bash
+.venv/bin/python scripts/atualizar.py
+```
+
+Ele roda coleta da ESPN, calendário das outras competições, banco, Elo, simulação, jogadores, previsões e os CSVs do painel.
+
+## Relatórios e painel
+
+| Arquivo | O quê |
+|---|---|
+| [relatorios/panorama.md](relatorios/panorama.md) | Tendências do campeonato 2003–2026 |
+| [relatorios/elo.md](relatorios/elo.md) | Modelo Elo e validação |
+| [relatorios/simulacao_2026.md](relatorios/simulacao_2026.md) | Probabilidades de título, G4, G6 e rebaixamento |
+| [relatorios/previsoes_2026.md](relatorios/previsoes_2026.md) | Próximos jogos, modelo x mercado, e conferência dos já jogados |
+| [relatorios/jogadores.md](relatorios/jogadores.md) | Jogadores 2016–2026, foco em Palmeiras, Flamengo e Corinthians |
+| [relatorios/experimentos.md](relatorios/experimentos.md) | Tentativas de melhorar o modelo e a literatura |
+
+`scripts/prever.py` guarda cada previsão em `data/processed/previsoes_historico.csv`; a última feita antes do apito é a que vale na conferência.
 
 ## Modelo (Elo + simulação)
 
 - Elo com margem de gols, mando medido nos dados (97 pontos), regressão à média entre temporadas; probabilidades de casa/empate/fora por um modelo de Poisson em cima da diferença de Elo.
 - Parâmetros escolhidos só com 2006–2015; validação walk-forward 2016–2025: o Elo vence as taxas históricas em todas as 10 temporadas e fica atrás das odds de fechamento (log loss 1,021 contra 0,998). Detalhes em [relatorios/elo.md](relatorios/elo.md).
 - A simulação atualiza o Elo dentro de cada simulação e desempata por pontos, vitórias, saldo e gols pró.
+- `scripts/experimentos.py` testa melhorias na mesma régua (ataque/defesa, chutes, escalação, distância, região, calendário com outras competições via `scripts/coletar_calendario.py`, "nada em jogo") e compara com a literatura: [relatorios/experimentos.md](relatorios/experimentos.md). Só a força da escalação ajudou, e ela só vale para previsão pré-jogo.
 
 ## Fontes
 
