@@ -10,13 +10,20 @@ PY = sys.executable
 S = Path(__file__).resolve().parent
 PASSOS = [
     ["coletar_espn.py", "2026"],      # jogos novos, escalações e odds da ESPN
-    ["coletar_calendario.py"],        # Copa do Brasil, Libertadores, Sul-Americana
+    ["coletar_calendario.py"],
+    ["coletar_outras.py"],            # Série B, copas e estaduais        # Copa do Brasil, Libertadores, Sul-Americana
     ["parse_espn.py"],
     ["build_db.py", "--atualizar"],   # recria o banco (apaga elo/simulacao/previsoes)
     ["elo.py"],
+    ["elo2.py"],                      # Elo v2: etapas com todas as competições
+    ["elo2_final.py"],                # ajuste bayesiano e modelo usado na simulação (~5 min)
     ["simular.py", "2026"],
     ["jogadores.py"],
     ["destaques.py"],
+    ["dificuldade.py"],               # escalação provável e dificuldade 0-100
+    ["historias.py"],                 # índice por posição e histórias de jogadores
+    ["incerteza.py"],
+    ["epocas.py"],
     ["prever.py"],
     ["panorama.py"],
     ["painel.py"],

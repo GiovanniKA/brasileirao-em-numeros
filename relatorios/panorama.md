@@ -9,7 +9,7 @@ Gerado por `scripts/panorama.py` a partir de `data/brasileirao.db`. Série A, po
 
 ![Média de gols por jogo](img/gols_por_jogo.png)
 
-O campeonato ficou mais travado: média de **2.84** gols por jogo em 2003–2009 contra **2.38** em 2015–2025. O piso foi 2018 (2.18); 2026 está em 2.67, a maior média desde 2009.
+O campeonato ficou mais travado: média de **2.84** gols por jogo em 2003–2009 contra **2.38** em 2015–2025. O piso foi 2018 (2.18); 2026 está em 2.65, a maior média desde 2009.
 
 ![Resultados por mando (% dos jogos)](img/resultados.png)
 
@@ -100,27 +100,27 @@ O segundo tempo concentra **56%** dos gols. Pênaltis eram 5.9% dos gols em 2003
 
 Média de 4.8 amarelos e 0.32 vermelhos por jogo no período.
 
-## 6. Temporada 2026 (até a rodada 34)
+## 6. Temporada 2026 (até a rodada 35)
 
 |   posicao | clube         |   jogos |   pontos |   vitorias |   empates |   derrotas |   saldo |   aproveitamento |
 |----------:|:--------------|--------:|---------:|-----------:|----------:|-----------:|--------:|-----------------:|
-|         1 | Flamengo      |      34 |       76 |         23 |         7 |          4 |      42 |             74.5 |
-|         2 | Palmeiras     |      34 |       73 |         21 |        10 |          3 |      39 |             71.6 |
-|         3 | Cruzeiro      |      34 |       60 |         18 |         6 |         10 |       7 |             58.8 |
-|         4 | Fluminense    |      34 |       57 |         16 |         9 |          9 |      13 |             55.9 |
-|         5 | Athletico-PR  |      34 |       54 |         15 |         9 |         10 |       8 |             52.9 |
-|         6 | Bahia         |      34 |       53 |         14 |        11 |          9 |       5 |             52   |
-|         7 | Atletico-MG   |      34 |       50 |         14 |         8 |         12 |       4 |             49   |
-|         8 | Bragantino    |      34 |       47 |         13 |         8 |         13 |       5 |             46.1 |
-|         9 | Santos        |      34 |       47 |         12 |        11 |         11 |       1 |             46.1 |
-|        10 | Sao Paulo     |      34 |       44 |         12 |         8 |         14 |       0 |             43.1 |
-|        11 | Vasco         |      34 |       44 |         12 |         8 |         14 |      -5 |             43.1 |
-|        12 | Botafogo-RJ   |      34 |       42 |         11 |         9 |         14 |      -7 |             41.2 |
-|        13 | Coritiba      |      34 |       42 |         11 |         9 |         14 |     -11 |             41.2 |
-|        14 | Mirassol      |      34 |       40 |         10 |        10 |         14 |      -9 |             39.2 |
-|        15 | Vitoria       |      34 |       38 |         10 |         8 |         16 |     -16 |             37.3 |
-|        16 | Internacional |      34 |       38 |          9 |        11 |         14 |      -4 |             37.3 |
-|        17 | Corinthians   |      34 |       37 |          9 |        10 |         15 |      -6 |             36.3 |
-|        18 | Gremio        |      34 |       37 |          9 |        10 |         15 |      -9 |             36.3 |
-|        19 | Remo          |      34 |       29 |          6 |        11 |         17 |     -20 |             28.4 |
-|        20 | Chapecoense   |      34 |       21 |          4 |         9 |         21 |     -37 |             20.6 |
+|         1 | Flamengo      |      35 |       79 |         24 |         7 |          4 |      43 |             75.2 |
+|         2 | Palmeiras     |      35 |       73 |         21 |        10 |          4 |      38 |             69.5 |
+|         3 | Cruzeiro      |      35 |       63 |         19 |         6 |         10 |       8 |             60   |
+|         4 | Fluminense    |      35 |       60 |         17 |         9 |          9 |      14 |             57.1 |
+|         5 | Athletico-PR  |      35 |       54 |         15 |         9 |         11 |       7 |             51.4 |
+|         6 | Bahia         |      35 |       54 |         14 |        12 |          9 |       5 |             51.4 |
+|         7 | Atletico-MG   |      35 |       51 |         14 |         9 |         12 |       4 |             48.6 |
+|         8 | Santos        |      35 |       50 |         13 |        11 |         11 |       2 |             47.6 |
+|         9 | Bragantino    |      35 |       47 |         13 |         8 |         14 |       4 |             44.8 |
+|        10 | Vasco         |      35 |       47 |         13 |         8 |         14 |      -4 |             44.8 |
+|        11 | Sao Paulo     |      35 |       44 |         12 |         8 |         15 |      -1 |             41.9 |
+|        12 | Botafogo-RJ   |      35 |       42 |         11 |         9 |         15 |     -11 |             40   |
+|        13 | Coritiba      |      35 |       42 |         11 |         9 |         15 |     -12 |             40   |
+|        14 | Vitoria       |      35 |       41 |         11 |         8 |         16 |     -15 |             39   |
+|        15 | Mirassol      |      35 |       41 |         10 |        11 |         14 |      -9 |             39   |
+|        16 | Corinthians   |      35 |       40 |         10 |        10 |         15 |      -2 |             38.1 |
+|        17 | Internacional |      35 |       38 |          9 |        11 |         15 |      -5 |             36.2 |
+|        18 | Gremio        |      35 |       38 |          9 |        11 |         15 |      -9 |             36.2 |
+|        19 | Remo          |      35 |       32 |          7 |        11 |         17 |     -18 |             30.5 |
+|        20 | Chapecoense   |      35 |       21 |          4 |         9 |         22 |     -39 |             20   |

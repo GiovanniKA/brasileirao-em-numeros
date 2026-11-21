@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 # regenerável com scripts/build_db.py
 data/
+.preview/

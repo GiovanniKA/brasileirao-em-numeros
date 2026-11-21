@@ -378,6 +378,49 @@ def main(con: sqlite3.Connection) -> None:
         df.to_sql(nome, con, index=False)
         print(f"{nome:14} {len(df):>7} linhas")
     con.executescript(VIEWS)
+    outras(con, esp2jog)
+
+
+def outras(con, esp2jog):
+    """Série B, copas e estaduais (scripts/coletar_outras.py) no mesmo formato, com a coluna `competicao`."""
+    if not (PROC / "outras_partidas.parquet").exists():
+        return
+    p = pd.read_parquet(PROC / "outras_partidas.parquet")
+    p["mandante"] = [clube_espn(n, t) for n, t in zip(p.mandante_nome, p.temporada)]
+    p["visitante"] = [clube_espn(n, t) for n, t in zip(p.visitante_nome, p.temporada)]
+    nome = dict(zip(p.mandante_espn_id, p.mandante)) | dict(zip(p.visitante_espn_id, p.visitante))
+    esc = pd.read_parquet(PROC / "outras_escalacoes.parquet")
+    ev = pd.read_parquet(PROC / "outras_eventos.parquet")
+    esc["minutos"] = minutos(esc, ev)
+    for df in (esc, ev):
+        df["clube"] = df.pop("clube_espn_id").map(nome)
+    esc["jogador_id"] = esc.pop("atleta_espn_id").map(esp2jog).astype("Int64")
+    ev["jogador_id"] = ev.pop("atleta1_espn_id").map(esp2jog).astype("Int64")
+    ev["jogador2_id"] = ev.pop("atleta2_espn_id").map(esp2jog).astype("Int64")
+    esc = esc.rename(columns={
+        "appearances": "jogou", "foulsCommitted": "faltas_cometidas", "foulsSuffered": "faltas_sofridas",
+        "ownGoals": "gols_contra", "redCards": "vermelhos", "yellowCards": "amarelos", "subIns": "entradas",
+        "goalsConceded": "gols_sofridos", "saves": "defesas", "shotsFaced": "chutes_sofridos",
+        "goalAssists": "assistencias", "shotsOnTarget": "chutes_no_alvo", "totalGoals": "gols",
+        "totalShots": "chutes", "offsides": "impedimentos"})
+    cols = ["espn_id", "competicao", "temporada", "data_hora_utc", "status", "encerrado", "mandante", "visitante",
+            "mandante_gols", "visitante_gols", "estadio", "cidade", "publico", "arbitro"]
+    for n, df in [("outras_partidas", p[cols]), ("outras_escalacoes", esc), ("outras_eventos", ev)]:
+        df.to_sql(n, con, index=False)
+        print(f"{n:18} {len(df):>7} linhas")
+    con.executescript("""
+        CREATE INDEX ix_out_esc ON outras_escalacoes(espn_id, jogador_id);
+        -- jogador x clube x temporada x competição, Série A incluída
+        CREATE VIEW jogador_temporada_todas AS
+        SELECT p.temporada, 'Série A' AS competicao, e.jogador_id, e.clube, COUNT(*) AS jogos, SUM(e.minutos) AS minutos,
+               SUM(e.gols) AS gols, SUM(e.assistencias) AS assistencias, SUM(e.amarelos) AS amarelos, SUM(e.vermelhos) AS vermelhos
+        FROM escalacoes_espn e JOIN partidas p USING (partida_id) WHERE e.minutos > 0
+        GROUP BY 1, 2, 3, 4
+        UNION ALL
+        SELECT o.temporada, o.competicao, e.jogador_id, e.clube, COUNT(*), SUM(e.minutos),
+               SUM(e.gols), SUM(e.assistencias), SUM(e.amarelos), SUM(e.vermelhos)
+        FROM outras_escalacoes e JOIN outras_partidas o USING (espn_id) WHERE e.minutos > 0
+        GROUP BY 1, 2, 3, 4;""")
 
 
 VIEWS = """

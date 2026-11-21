@@ -7,10 +7,12 @@ são baixados de novo a cada execução.
     .venv/bin/python scripts/coletar_espn.py 2026       # só uma temporada (calendário)
 """
 import gzip
+import os
 import json
 import sys
 import time
 import urllib.request
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -19,7 +21,8 @@ RAW = ROOT / "data" / "raw" / "espn"
 SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1"
 CORE = "https://sports.core.api.espn.com/v2/sports/soccer/leagues/bra.1"
 ANOS = range(2006, 2027)
-PARALELO, PAUSA = 3, 0.3  # ritmo moderado
+PARALELO = int(os.environ.get("COLETA_PARALELO", 3))  # pedidos simultâneos (ritmo moderado)
+PAUSA = 0.3
 DESCARTAR = {"standings", "news", "lastFiveGames", "leaders", "seasonseries", "videos", "broadcasts", "meta"}
 SEM_IMAGEM = {"links", "headshot", "jerseyImages", "flag", "logo", "logos", "images"}
 
@@ -42,8 +45,10 @@ def get(url: str, destino: Path, tentativas: int = 4) -> dict | None:
             if "summary" in destino.parts:
                 dados = podar({k: v for k, v in dados.items() if k not in DESCARTAR})
             destino.parent.mkdir(parents=True, exist_ok=True)
-            with gzip.open(destino, "wt", encoding="utf-8") as f:
+            tmp = destino.with_name(destino.name + ".tmp")  # grava inteiro e só então aparece com o nome final
+            with gzip.open(tmp, "wt", encoding="utf-8") as f:
                 json.dump(dados, f, ensure_ascii=False)
+            tmp.replace(destino)
             time.sleep(PAUSA)
             return dados
         except urllib.error.HTTPError as e:
@@ -69,14 +74,15 @@ def main() -> None:
     for ano in anos:
         d = get(f"{SITE}/scoreboard?dates={ano}&limit=1000", RAW / "scoreboard" / f"{ano}.json.gz")
         for e in (d or {}).get("events", []):
-            eventos[e["id"]] = e["status"]["type"]["completed"]
+            eventos[e["id"]] = (e["status"]["type"]["completed"], e.get("date", ""))
     print(f"{len(eventos)} jogos no calendário")
 
     # 2. detalhe de cada jogo (estatísticas, escalações, eventos)
     def jogo(item):
-        eid, encerrado = item
+        eid, (encerrado, data) = item
         p = RAW / "summary" / f"{eid}.json.gz"
-        if p.exists() and encerrado:
+        # cópia salva antes do fim do jogo (início + 3 h) precisa ser baixada de novo
+        if p.exists() and encerrado and data and p.stat().st_mtime > datetime.fromisoformat(data.replace("Z", "+00:00")).timestamp() + 3 * 3600:
             return
         get(f"{SITE}/summary?event={eid}", p)
 

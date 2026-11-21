@@ -31,6 +31,11 @@ def num(v):
         return None
 
 
+def sim(v):
+    """subbedIn/Out vem como bool ou como {'didSub': bool}, conforme a competição."""
+    return v.get("didSub") if isinstance(v, dict) else v
+
+
 def minuto(clock: str | None) -> tuple[int | None, int | None]:
     """"45'+2'" -> (45, 2); "90'" -> (90, 0)."""
     m = re.match(r"(\d+)'?(?:\s*\+\s*(\d+))?", clock or "")
@@ -75,13 +80,15 @@ def jogo(d: dict):
     escal = []
     for r in d.get("rosters", []):
         for p in r.get("roster", []):
+            if not p.get("athlete", {}).get("id"):  # há escalações com atleta sem ID
+                continue
             linha = {
                 "espn_id": eid, "clube_espn_id": r["team"]["id"], "formacao": r.get("formation"),
                 "atleta_espn_id": p["athlete"]["id"], "atleta": p["athlete"].get("displayName"),
                 "camisa": p.get("jersey"), "titular": p.get("starter"),
                 "posicao": (p.get("position") or {}).get("abbreviation"),
                 "posicao_no_esquema": p.get("formationPlace"),
-                "entrou": p.get("subbedIn"), "saiu": p.get("subbedOut"),
+                "entrou": sim(p.get("subbedIn")), "saiu": sim(p.get("subbedOut")),
             }
             linha |= {s["name"]: s.get("value") for s in p.get("stats", [])}
             escal.append(linha)
@@ -119,14 +126,12 @@ def atleta(d: dict) -> dict:
     }
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def processar(arquivos):
+    """Lê summaries da ESPN e devolve (partidas, estat_clube, escalacoes, eventos) já limpos."""
     P, E, L, V = [], [], [], []
-    for p in sorted((RAW / "summary").glob("*.json.gz")):
+    for p in arquivos:
         a, b, c, d = jogo(ler(p))
         P.append(a); E += b; L += c; V += d
-    A = [atleta(ler(p)) for p in sorted((RAW / "athletes").glob("*.json.gz"))]
-
     p = pd.DataFrame(P)
     e = pd.DataFrame(E)
     # Antes de ~2014 a ESPN devolve 0 em posse/passes/desarmes quando não tem o dado
@@ -135,38 +140,60 @@ def main() -> None:
                              "totalCrosses", "crossPct", "totalLongBalls", "accurateLongBalls", "longballPct",
                              "effectiveTackles", "totalTackles", "tacklePct", "interceptions",
                              "effectiveClearance", "totalClearance", "blockedShots"] if c in e]
-    e.loc[sem_dado, cols_zero] = None
+    if cols_zero and len(e):  # há competições sem estatística de time nenhuma
+        e.loc[sem_dado, cols_zero] = None
     # A ESPN às vezes publica o mesmo lance duas vezes (texto e minuto ±1 diferentes).
     v = pd.DataFrame(V)
-    v["placar_txt"] = v.texto.str.extract(r"((?:[^.!]+ \d+, ){1}[^.!]+ \d+)\.")[0].str.strip()
-    gol = v.gol.fillna(False).astype(bool) & ~v.penalti_disputa.fillna(False).astype(bool)
-    g = v[gol & v.placar_txt.notna()]
-    dup_gol = pd.Series(False, index=v.index)
-    dup_gol[g.index] = g.duplicated(["espn_id", "placar_txt"])
-    # versão curta sem placar ("Rony (X) Goal at 76'") quando existe a versão completa do mesmo lance
-    completos = v[gol & v.placar_txt.notna()][["espn_id", "atleta1_espn_id", "minuto"]]
-    curtos = v[gol & v.placar_txt.isna()]
-    for i, (eid, atl, mi) in zip(curtos.index, curtos[["espn_id", "atleta1_espn_id", "minuto"]].values):
-        c = completos[(completos.espn_id == eid) & (completos.atleta1_espn_id == atl)]
-        if ((c.minuto - mi).abs() <= 1).any():
-            dup_gol[i] = True
-    v = v.sort_values(["espn_id", "tipo", "atleta1_espn_id", "atleta2_espn_id", "minuto"])
-    perto = (v.groupby(["espn_id", "tipo", "atleta1_espn_id", "atleta2_espn_id"], dropna=False).minuto.diff().abs() <= 2)
-    dup_outro = ~gol.reindex(v.index) & perto
-    v = v[~(dup_gol.reindex(v.index) | dup_outro)].drop(columns="placar_txt").sort_index()
-    print(f"eventos duplicados removidos: {len(V) - len(v)}")
-    V = v
-
+    if len(v):
+        v["placar_txt"] = v.texto.str.extract(r"((?:[^.!]+ \d+, ){1}[^.!]+ \d+)\.")[0].str.strip()
+        gol = v.gol.fillna(False).astype(bool) & ~v.penalti_disputa.fillna(False).astype(bool)
+        g = v[gol & v.placar_txt.notna()]
+        dup_gol = pd.Series(False, index=v.index)
+        dup_gol[g.index] = g.duplicated(["espn_id", "placar_txt"])
+        # versão curta sem placar ("Rony (X) Goal at 76'") quando existe a versão completa do mesmo lance
+        completos = g[["espn_id", "atleta1_espn_id", "minuto"]]
+        curtos = v[gol & v.placar_txt.isna()]
+        for i, (eid, atl, mi) in zip(curtos.index, curtos[["espn_id", "atleta1_espn_id", "minuto"]].values):
+            c = completos[(completos.espn_id == eid) & (completos.atleta1_espn_id == atl)]
+            if ((c.minuto - mi).abs() <= 1).any():
+                dup_gol[i] = True
+        v = v.sort_values(["espn_id", "tipo", "atleta1_espn_id", "atleta2_espn_id", "minuto"])
+        perto = (v.groupby(["espn_id", "tipo", "atleta1_espn_id", "atleta2_espn_id"], dropna=False).minuto.diff().abs() <= 2)
+        dup_outro = ~gol.reindex(v.index) & perto
+        n0 = len(v)
+        v = v[~(dup_gol.reindex(v.index) | dup_outro)].drop(columns="placar_txt").sort_index()
+        print(f"  eventos duplicados removidos: {n0 - len(v)}")
     L = pd.DataFrame(L).drop_duplicates(["espn_id", "atleta_espn_id"])
+    return p, e, L, v
 
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    p, e, L, V = processar(sorted((RAW / "summary").glob("*.json.gz")))
+    A = [atleta(ler(x)) for x in sorted((RAW / "athletes").glob("*.json.gz"))]
     a = pd.DataFrame(A)
     a["altura_cm"] = (a.pop("altura_pol") * 2.54).round()
     a["peso_kg"] = (a.pop("peso_lb") * 0.4536).round()
-
     for nome, df in [("espn_partidas", p), ("espn_estat_clube", e), ("espn_escalacoes", L),
                      ("espn_eventos", V), ("espn_atletas", a)]:
         df.to_parquet(OUT / f"{nome}.parquet", index=False)
         print(f"{nome:18} {len(df):>7} linhas")
+
+    # outras competições (scripts/coletar_outras.py): mesmas tabelas com a coluna `competicao`
+    from coletar_outras import BASE, LIGAS
+    partes = [[], [], [], []]
+    for liga, nome in LIGAS.items():
+        arqs = sorted((BASE / liga / "summary").glob("*.json.gz"))
+        if not arqs:
+            continue
+        print(nome)
+        for k, df in enumerate(processar(arqs)):
+            partes[k].append(df.assign(competicao=nome))
+    for nome, dfs in zip(["outras_partidas", "outras_estat_clube", "outras_escalacoes", "outras_eventos"], partes):
+        if dfs:
+            df = pd.concat(dfs, ignore_index=True)
+            df.to_parquet(OUT / f"{nome}.parquet", index=False)
+            print(f"{nome:18} {len(df):>7} linhas")
 
 
 if __name__ == "__main__":

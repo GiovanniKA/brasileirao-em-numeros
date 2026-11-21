@@ -33,6 +33,16 @@ Ele roda coleta da ESPN, calendário das outras competições, banco, Elo, simul
 | [relatorios/jogadores.md](relatorios/jogadores.md) | Jogadores 2016–2026, foco em Palmeiras, Flamengo e Corinthians |
 | [relatorios/experimentos.md](relatorios/experimentos.md) | Tentativas de melhorar o modelo e a literatura |
 | [relatorios/experimentos_elo.md](relatorios/experimentos_elo.md) | Variações do Elo: K inicial, mando variável, odds na atualização (nenhuma melhora relevante) |
+| [relatorios/resumo_2026-11-20.md](relatorios/resumo_2026-11-20.md) | Resumo do trabalho da noite de 19 para 20/11 |
+| [docs/decisoes-do-modelo.md](docs/decisoes-do-modelo.md) | Como o modelo e as análises devem ser feitos (questionário) |
+| [relatorios/virada_temporada.md](relatorios/virada_temporada.md) | Quanto do desempenho se repete de um ano para o outro, e por quê |
+| [relatorios/elo2.md](relatorios/elo2.md) | Elo v2: todas as competições, etapas testadas e ajuste bayesiano |
+| [relatorios/modelo_complexo.md](relatorios/modelo_complexo.md) | Modelo simples x gradient boosting |
+| [relatorios/jogadores_todas.md](relatorios/jogadores_todas.md) | Jogadores em todas as competições, dificuldade de cada competição |
+| [relatorios/dificuldade.md](relatorios/dificuldade.md) | Escalação provável e fator de dificuldade 0–100 de cada jogo |
+| [relatorios/historias_jogadores.md](relatorios/historias_jogadores.md) | Índice por posição, pontos gerados, duplas, mapa de gols, decisivos, custo-benefício |
+| [relatorios/incerteza.md](relatorios/incerteza.md) | Faixa do Elo e da simulação; posição compatível com a campanha |
+| [relatorios/epocas.md](relatorios/epocas.md) | Épocas do campeonato: corte escolhido pelos dados (2010) |
 | [relatorios/destaques.md](relatorios/destaques.md) | Melhores por função (geral, por temporada e seleções de PAL/FLA/COR), fora da curva e "habilidade ou sorte" |
 
 `scripts/prever.py` guarda cada previsão em `data/processed/previsoes_historico.csv`; a última feita antes do apito é a que vale na conferência.
@@ -50,6 +60,7 @@ Ele roda coleta da ESPN, calendário das outras competições, banco, Elo, simul
 |---|---|---|
 | [leeofernandes1980/brasileirao-dataset](https://github.com/leeofernandes1980/brasileirao-dataset) | Base de partidas, gols e cartões (nomes) | 2003–2026 |
 | [adaoduque/Brasileirao_Dataset](https://github.com/adaoduque/Brasileirao_Dataset) | Arena, técnicos e formações | 2024–2025 |
+| ESPN, outras competições (`scripts/coletar_outras.py`) | Série B, Copa do Brasil, Libertadores, Sul-Americana, Paulista, Carioca, Gaúcho, Mineiro e Copa do Nordeste, só jogos de clubes da A/B no ano | 2008–2026 |
 | API pública da ESPN (`site.api.espn.com`) | Escalações com ID de atleta, substituições, eventos com minuto (e coordenadas dos gols), estatísticas por clube e por atleta, estádio, público, árbitro, ficha do atleta | 2006–2026 |
 | [Transfermarkt via dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) | Ficha do jogador (pé, posição detalhada), transferências com valor, histórico de valor de mercado | dump até 6/7/2026 |
 | [football-data.co.uk](https://www.football-data.co.uk/brazil.php) | Odds de fechamento (Pinnacle, Bet365, média, máxima) | 2012–2026 |

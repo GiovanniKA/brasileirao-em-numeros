@@ -21,14 +21,18 @@ import pandas as pd
 from elo import MAXG, matriz_placar, mult_margem
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "data" / "brasileirao.db"
+import os
+DB = Path(os.environ.get("BRASILEIRAO_DB", ROOT / "data" / "brasileirao.db"))
 
 
 def main() -> None:
     temporada = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
     N = int(sys.argv[2]) if len(sys.argv) > 2 else 20000
     rng = np.random.default_rng(2026)
-    modelo = json.loads((ROOT / "data" / "processed" / "modelo.json").read_text())
+    # Elo v2 (scripts/elo2_final.py) quando existir; senão o Elo original
+    m2 = ROOT / "data" / "processed" / "modelo2.json"
+    modelo = json.loads((m2 if m2.exists() else ROOT / "data" / "processed" / "modelo.json").read_text())
+    v2 = modelo.get("versao") == 2  # no v2 a camada de placar foi ajustada com o mando dentro da diferença
     con = sqlite3.connect(DB)
 
     tab = pd.read_sql(f"SELECT clube, pontos, vitorias, saldo, gols_pro, jogos FROM classificacao WHERE temporada = {temporada}", con)
@@ -48,7 +52,7 @@ def main() -> None:
 
     for m, v in zip(jogos.mandante, jogos.visitante):
         a, b = ix[m], ix[v]
-        x = (R[:, a] - R[:, b]) / 400
+        x = (R[:, a] + (H if v2 else 0) - R[:, b]) / 400
         lm, lv = np.exp(p["a_m"] + p["b_m"] * x), np.exp(p["a_v"] + p["b_v"] * x)
         P = matriz_placar(lm, lv, p["theta"]).reshape(N, -1)
         k = (P.cumsum(1) < rng.random((N, 1))).sum(1).clip(max=P.shape[1] - 1)
@@ -69,16 +73,116 @@ def main() -> None:
         "clube": clubes, "pontos_hoje": tab.pontos.values, "jogos_restantes": 38 - tab.jogos.values,
         "pontos_medio": pts.mean(0).round(1),
         "pontos_p5": np.percentile(pts, 5, 0), "pontos_p95": np.percentile(pts, 95, 0),
-        "titulo": (pos == 1).mean(0), "top4": (pos <= 4).mean(0), "top6": (pos <= 6).mean(0),
+        "titulo": (pos == 1).mean(0), "top4": (pos <= 4).mean(0), "top5": (pos <= 5).mean(0), "top6": (pos <= 6).mean(0),
         "rebaixamento": (pos > n - 4).mean(0), "posicao_media": pos.mean(0).round(1),
-    }).sort_values(["pontos_medio", "titulo"], ascending=False)
+        "pos_p5": np.percentile(pos, 5, 0), "pos_p95": np.percentile(pos, 95, 0),
+    })
+    vg, finais, cortes = libertadores(pos, clubes, modelo, con, rng)
+    res = res.join(vg, on="clube").sort_values(["pontos_medio", "titulo"], ascending=False)
     res.insert(0, "temporada", temporada)
     res.to_sql("simulacao", con, if_exists="replace", index=False)
+    finais.to_sql("simulacao_finais", con, if_exists="replace", index=False)
+    cortes.to_sql("simulacao_corte", con, if_exists="replace", index=False)
+    pd.DataFrame([{"temporada": temporada, "n_simulacoes": N, "jogos_restantes": len(jogos), "dados_ate": modelo["ultimo_jogo"][:10],
+                   "jogos_disputados": int(pd.read_sql(f"SELECT COUNT(*) n FROM partidas WHERE temporada = {temporada} AND status = 'finished'", con).n[0])}]) \
+        .to_sql("simulacao_meta", con, if_exists="replace", index=False)
+    print(finais.to_string(index=False)); print(cortes.to_string(index=False))
 
     dist = pd.DataFrame([(pos[:, ix[c]] == k).mean() for c in res.clube for k in range(1, n + 1)])
     dist = pd.DataFrame(dist.values.reshape(n, n), index=res.clube, columns=range(1, n + 1))
     relatorio(res, dist, jogos, temporada, N, modelo)
     print(res[["clube", "pontos_hoje", "pontos_medio", "titulo", "top4", "top6", "rebaixamento"]].round(3).to_string(index=False))
+
+
+FINAIS = {"Libertadores": "lib", "Sul-Americana": "sula", "Copa do Brasil": "cdb"}
+
+
+def rating_estrangeiro(con, clube, R, H):
+    """Rating de um clube de fora pelo que ele fez contra brasileiros nas copas desde 2025 (prior: média 1500, desvio 80)."""
+    j = pd.read_sql("""SELECT mandante, visitante, mandante_gols gm, visitante_gols gv FROM outras_partidas
+                       WHERE temporada >= 2025 AND mandante_gols IS NOT NULL AND ? IN (mandante, visitante)""", con, params=[clube])
+    j = j[j.mandante.isin(R) | j.visitante.isin(R)]
+    grade = np.arange(1300, 1900)
+    lp = -0.5 * ((grade - 1500) / 80) ** 2
+    for m, v, gm, gv in j.itertuples(index=False):
+        s = 1.0 if gm > gv else 0.5 if gm == gv else 0.0
+        if m == clube:
+            e = 1 / (1 + 10 ** (-(grade + H - R[v]) / 400))
+        else:
+            e = 1 / (1 + 10 ** (-(R[m] + H - grade) / 400)); s = 1 - s
+        lp += s * np.log(e) + (1 - s) * np.log(1 - e)
+    return float(grade[lp.argmax()]), len(j)
+
+
+def libertadores(pos, clubes, modelo, con, rng):
+    """Vagas do Brasil na Libertadores do ano seguinte, simulando junto as finais das copas.
+
+    Regra (regulamento 2026, pela imprensa): direto 1º-4º + campeão da Copa do Brasil + campeões brasileiros da
+    Libertadores e da Sul-Americana; pré: 5º + vice da Copa do Brasil. Rebaixado não joga. Quem já tem vaga libera a
+    sua para a tabela: as diretas descem para os mais bem colocados sem vaga e as duas da pré vêm logo depois.
+    Campeão da Copa já classificado de outro jeito: o vice herda a vaga direta.
+    """
+    N, n = pos.shape
+    ix = {c: i for i, c in enumerate(clubes)}
+    R = dict(modelo["ratings_todos"]); R.update(modelo["ratings"])
+    p = modelo["placar"]
+    jogos = pd.read_sql("""SELECT competicao, data_hora_utc, mandante, visitante FROM outras_partidas
+                           WHERE competicao IN ('Libertadores', 'Sul-Americana', 'Copa do Brasil') AND mandante_gols IS NULL
+                             AND substr(data_hora_utc, 1, 4) = (SELECT MAX(substr(data_hora_utc, 1, 4)) FROM outras_partidas)
+                           ORDER BY data_hora_utc""", con).groupby("competicao").tail(1)
+    camp, vice, linhas = {}, {}, []
+    for comp, data, a, b in jogos.itertuples(index=False):
+        ra, na = (R[a], None) if a in R else rating_estrangeiro(con, a, R, modelo["mando"])
+        rb, nb = (R[b], None) if b in R else rating_estrangeiro(con, b, R, modelo["mando"])
+        x = np.array([(ra - rb) / 400])  # campo neutro
+        P = matriz_placar(np.exp(p["a_m"] + p["b_m"] * x), np.exp(p["a_v"] + p["b_v"] * x), p["theta"])[0]
+        pa = np.tril(P, -1).sum() + 0.5 * np.trace(P)  # empate vai para os pênaltis: meio a meio
+        ganha_a = rng.random(N) < pa
+        camp[comp] = np.where(ganha_a, a, b); vice[comp] = np.where(ganha_a, b, a)
+        linhas.append({"competicao": comp, "data": data[:10], "time_a": a, "time_b": b, "elo_a": round(ra), "elo_b": round(rb),
+                       "p_a": round(100 * pa, 1), "p_empate_90": round(100 * np.trace(P), 1),
+                       "estimado": ", ".join(f"{t} (Elo estimado por {k} jogos contra brasileiros)" for t, k in [(a, na), (b, nb)] if k is not None)})
+    direta = np.zeros((N, n), bool); pre = np.zeros((N, n), bool)
+    corte = np.zeros(N, int)
+    ordem = pos.argsort(1)  # ordem[s, k] = índice do clube em (k+1)º
+    for s in range(N):
+        caiu = pos[s] > n - 4
+        D, Pq, tab = [], [], []
+        ok = lambda c: c in ix and not caiu[ix[c]]
+        for comp in ("Libertadores", "Sul-Americana"):
+            c = camp.get(comp, [None] * N)[s]
+            if c is not None and ok(c) and c not in D:
+                D.append(c)
+        n_dir = 5 + len(D)
+        cc, vv = camp.get("Copa do Brasil", [None] * N)[s], vice.get("Copa do Brasil", [None] * N)[s]
+        top4 = {clubes[i] for i in ordem[s, :4]}
+        if cc is not None and ok(cc):
+            if cc not in D and cc not in top4:
+                D.append(cc)
+            elif ok(vv) and vv not in D and vv not in top4:
+                D.append(vv)
+        for i in ordem[s]:
+            if len(D) >= n_dir:
+                break
+            if not caiu[i] and clubes[i] not in D:
+                D.append(clubes[i]); tab.append(i)
+        if vv is not None and ok(vv) and vv not in D:
+            Pq.append(vv)
+        for k, i in enumerate(ordem[s]):
+            if len(Pq) >= 2:
+                break
+            if not caiu[i] and clubes[i] not in D and clubes[i] not in Pq:
+                Pq.append(clubes[i]); tab.append(i)
+        for c in D: direta[s, ix[c]] = True
+        for c in Pq: pre[s, ix[c]] = True
+        # até que posição da tabela chega a zona de classificação (contando só quem entrou pela tabela)
+        corte[s] = pos[s, tab].max()
+    vg = pd.DataFrame({"lib_direta": direta.mean(0), "lib_pre": pre.mean(0), "lib_total": (direta | pre).mean(0)}, index=clubes)
+    for comp, k in FINAIS.items():
+        if comp in camp:
+            vg[f"campeao_{k}"] = [(camp[comp] == c).mean() for c in clubes]
+    cortes = pd.Series(corte).value_counts(normalize=True).sort_index().rename_axis("ate_posicao").rename("prob").reset_index()
+    return vg, pd.DataFrame(linhas), cortes
 
 
 def relatorio(res, dist, jogos, temporada, N, modelo):
