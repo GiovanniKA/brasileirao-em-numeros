@@ -6,13 +6,13 @@ Gerado por `scripts/jogadores.py` (escalações e estatísticas da ESPN, transfe
 
 | nome                   | posicao    | clubes                    |   jogos |   minutos |   gols |   assist |   ga90 |
 |:-----------------------|:-----------|:--------------------------|--------:|----------:|-------:|---------:|-------:|
-| Pedro                  | Atacante   | Flamengo, Fluminense      |     240 |     14649 |    104 |       29 |   0.82 |
-| Giorgian de Arrascaeta | Meio-campo | Flamengo, Cruzeiro        |     257 |     18201 |     77 |       85 |   0.8  |
+| Pedro                  | Atacante   | Flamengo, Fluminense      |     241 |     14719 |    104 |       29 |   0.81 |
+| Giorgian de Arrascaeta | Meio-campo | Flamengo, Cruzeiro        |     258 |     18291 |     77 |       85 |   0.8  |
 | Gabriel Barbosa        | Atacante   | Flamengo, Santos          |     249 |     17199 |    116 |       29 |   0.76 |
-| Vitor Roque            | Atacante   | Athletico-PR, Palmeiras   |     108 |      6205 |     38 |       10 |   0.7  |
-| Hulk                   | Atacante   | Atletico-MG, Fluminense   |     179 |     14304 |     71 |       39 |   0.69 |
+| Vitor Roque            | Atacante   | Palmeiras, Athletico-PR   |     109 |      6264 |     38 |       10 |   0.69 |
+| Hulk                   | Atacante   | Atletico-MG, Fluminense   |     180 |     14369 |     71 |       39 |   0.69 |
 | Alerrando              | Atacante   | Bragantino, Vitoria       |     151 |      7631 |     37 |       16 |   0.63 |
-| José Manuel López      | Atacante   | Palmeiras                 |     132 |      7565 |     39 |       11 |   0.59 |
+| José Manuel López      | Atacante   | Palmeiras                 |     133 |      7636 |     39 |       11 |   0.59 |
 | Kaio Jorge             | Atacante   | Cruzeiro, Santos          |     119 |      8819 |     42 |       15 |   0.58 |
 | Ytalo                  | Atacante   | Bragantino, Sao Paulo     |      84 |      5492 |     21 |       13 |   0.56 |
 | Michael Delgado        | Atacante   | Flamengo, Goias           |     116 |      6997 |     29 |       14 |   0.55 |
@@ -20,34 +20,34 @@ Gerado por `scripts/jogadores.py` (escalações e estatísticas da ESPN, transfe
 | Tiquinho Soares        | Atacante   | Botafogo-RJ, Santos       |     118 |      7021 |     31 |       12 |   0.55 |
 | Jonathan Calleri       | Atacante   | Sao Paulo                 |     135 |      9845 |     50 |       10 |   0.55 |
 | Marinho                | Atacante   | Santos, Fortaleza         |     227 |     13963 |     55 |       30 |   0.55 |
-| Jefferson Savarino     | Atacante   | Botafogo-RJ, Atletico-MG  |     133 |      8952 |     34 |       20 |   0.54 |
+| Jefferson Savarino     | Atacante   | Botafogo-RJ, Atletico-MG  |     134 |      9036 |     34 |       20 |   0.54 |
 
 ### Palmeiras (mínimo 2.000 minutos pelo clube)
 
 | nome              | posicao    |   jogos |   minutos |   gols |   assist |   ga90 |
 |:------------------|:-----------|--------:|----------:|-------:|---------:|-------:|
 | Estêvão           | Atacante   |      43 |      2962 |     13 |       12 |   0.76 |
-| Vitor Roque       | Atacante   |      54 |      3173 |     21 |        5 |   0.74 |
+| Vitor Roque       | Atacante   |      55 |      3232 |     21 |        5 |   0.72 |
 | Luiz Adriano      | Atacante   |      56 |      3387 |     19 |        6 |   0.66 |
 | Gabriel Jesus     | Atacante   |      27 |      2319 |     12 |        5 |   0.66 |
 | Gustavo Scarpa    | Meio-campo |     130 |      7807 |     18 |       35 |   0.61 |
-| José Manuel López | Atacante   |     132 |      7565 |     39 |       11 |   0.59 |
+| José Manuel López | Atacante   |     133 |      7636 |     39 |       11 |   0.59 |
 | Deyverson         | Atacante   |      95 |      5230 |     25 |        9 |   0.59 |
 | Endrick           | Atacante   |      43 |      2321 |     14 |        1 |   0.58 |
 | Willian           | Atacante   |     132 |      7442 |     32 |       15 |   0.57 |
-| Ramón Sosa        | Atacante   |      48 |      2067 |      8 |        5 |   0.57 |
+| Raphael Veiga     | Meio-campo |     196 |     12237 |     50 |       26 |   0.56 |
 
 ### Flamengo (mínimo 2.000 minutos pelo clube)
 
 | nome                   | posicao    |   jogos |   minutos |   gols |   assist |   ga90 |
 |:-----------------------|:-----------|--------:|----------:|-------:|---------:|-------:|
-| Jorge Carrascal        | Meio-campo |      44 |      2379 |     10 |       14 |   0.91 |
-| Pedro                  | Atacante   |     193 |     11810 |     87 |       27 |   0.87 |
-| Giorgian de Arrascaeta | Meio-campo |     190 |     13377 |     59 |       68 |   0.85 |
+| Jorge Carrascal        | Meio-campo |      45 |      2412 |     10 |       14 |   0.9  |
+| Pedro                  | Atacante   |     194 |     11880 |     87 |       27 |   0.86 |
+| Giorgian de Arrascaeta | Meio-campo |     191 |     13467 |     59 |       68 |   0.85 |
 | Gabriel Barbosa        | Atacante   |     146 |     10149 |     71 |       20 |   0.81 |
-| Samuel Lino            | Meio-campo |      55 |      3767 |     16 |       14 |   0.72 |
+| Samuel Lino            | Meio-campo |      56 |      3851 |     17 |       14 |   0.72 |
 | Michael Delgado        | Atacante   |      81 |      3964 |     20 |        9 |   0.66 |
-| Bruno Henrique         | Atacante   |     214 |     13861 |     60 |       23 |   0.54 |
+| Bruno Henrique         | Atacante   |     215 |     13881 |     60 |       24 |   0.54 |
 | Paolo Guerrero         | Atacante   |      46 |      3701 |     16 |        6 |   0.53 |
 | Vitinho                | Atacante   |     116 |      5803 |     14 |       19 |   0.51 |
 | Luiz Araújo            | Atacante   |      98 |      4684 |     16 |       10 |   0.5  |
@@ -82,7 +82,7 @@ Gerado por `scripts/jogadores.py` (escalações e estatísticas da ESPN, transfe
 | Raphael Veiga  | Meio-campo | Coritiba     | 2017-05   | €1.3 mi        |         0.36 |          0.56 | 45%          |
 | Bruno Henrique | Meio-campo | Corinthians  | 2017-07   | €3.5 mi        |         0.19 |          0.35 | 51%          |
 | Gustavo Scarpa | Meio-campo | Fluminense   | 2018-07   | –              |         0.47 |          0.61 | 46%          |
-| Vitor Roque    | Atacante   | Athletico-PR | 2025-03   | €25.5 mi       |         0.65 |          0.74 | 48%          |
+| Vitor Roque    | Atacante   | Athletico-PR | 2025-03   | €25.5 mi       |         0.65 |          0.72 | 49%          |
 
 **Mais caíram:**
 
@@ -90,8 +90,8 @@ Gerado por `scripts/jogadores.py` (escalações e estatísticas da ESPN, transfe
 |:----------------|:-----------|:-------------|:----------|:---------------|-------------:|--------------:|:-------------|
 | Rony            | Atacante   | Athletico-PR | 2020-08   | €6.0 mi        |         0.52 |          0.39 | 51%          |
 | Artur           | Atacante   | Bragantino   | 2023-04   | €8.0 mi        |         0.42 |          0.33 | 56%          |
-| Jhon Arias      | Meio-campo | Fluminense   | 2026-02   | €25.0 mi       |         0.47 |          0.41 | 63%          |
-| Andreas Pereira | Meio-campo | Flamengo     | 2025-09   | €10.0 mi       |         0.37 |          0.32 | 56%          |
+| Andreas Pereira | Meio-campo | Flamengo     | 2025-09   | €10.0 mi       |         0.37 |          0.31 | 56%          |
+| Keno            | Atacante   | Santa Cruz   | 2017-05   | €0.8 mi        |         0.52 |          0.47 | 39%          |
 
 Mediana: G+A/90 0.22 → 0.22; uso 57% → 45%.
 
@@ -101,10 +101,10 @@ Mediana: G+A/90 0.22 → 0.22; uso 57% → 45%.
 
 | nome                   | posicao    | de            | chegada   | valor_mi_eur   |   ga90_antes |   ga90_depois | uso_depois   |
 |:-----------------------|:-----------|:--------------|:----------|:---------------|-------------:|--------------:|:-------------|
-| Pedro                  | Atacante   | Fluminense    | 2020-08   | –              |         0.6  |          0.87 | 50%          |
+| Pedro                  | Atacante   | Fluminense    | 2020-08   | –              |         0.6  |          0.86 | 50%          |
 | Michael Delgado        | Atacante   | Goias         | 2020-08   | –              |         0.42 |          0.66 | 29%          |
 | Gabriel Barbosa        | Atacante   | Santos        | 2019-04   | –              |         0.6  |          0.81 | 49%          |
-| Giorgian de Arrascaeta | Meio-campo | Cruzeiro      | 2019-04   | €15.0 mi       |         0.65 |          0.85 | 49%          |
+| Giorgian de Arrascaeta | Meio-campo | Cruzeiro      | 2019-04   | €15.0 mi       |         0.65 |          0.85 | 50%          |
 | Bruno Henrique         | Atacante   | Santos        | 2019-04   | €5.5 mi        |         0.49 |          0.54 | 51%          |
 | Vitinho                | Atacante   | Internacional | 2018-08   | €12.0 mi       |         0.49 |          0.51 | 34%          |
 
@@ -115,7 +115,7 @@ Mediana: G+A/90 0.22 → 0.22; uso 57% → 45%.
 | Henrique Dourado | Atacante  | Fluminense | 2018-04   | –              |         0.58 |          0.46 | 35%          |
 | Luiz Araújo      | Atacante  | Sao Paulo  | 2023-07   | €9.0 mi        |         0.62 |          0.5  | 35%          |
 | Marinho          | Atacante  | Santos     | 2022-04   | €1.1 mi        |         0.64 |          0.55 | 21%          |
-| Everton          | Atacante  | Gremio     | 2022-07   | €16.5 mi       |         0.52 |          0.47 | 30%          |
+| Everton          | Atacante  | Gremio     | 2022-07   | €16.5 mi       |         0.52 |          0.47 | 29%          |
 
 Mediana: G+A/90 0.11 → 0.23; uso 57% → 37%.
 
@@ -166,9 +166,9 @@ Compara os jogos do clube, nas temporadas em que o jogador estava lá, com ele t
 | Deyverson      | Atacante   |           54 |        98 |      0.55 |      0.01 |      0.54 | ±0.38    | acima do ruído |
 | Egídio         | Defensor   |           34 |        42 |      0.58 |      0.18 |      0.4  | ±0.57    | ≈ ruído        |
 | Bruno Henrique | Meio-campo |           82 |        70 |      0.3  |     -0.09 |      0.39 | ±0.38    | acima do ruído |
+| Allan Elias    | Atacante   |           27 |        47 |      0.47 |      0.08 |      0.38 | ±0.57    | ≈ ruído        |
 | Juninho        | Defensor   |           20 |        18 |      0.25 |     -0.13 |      0.38 | ±0.85    | ≈ ruído        |
 | Zé Rafael      | Meio-campo |          136 |        92 |      0.28 |     -0.1  |      0.38 | ±0.32    | acima do ruído |
-| Allan Elias    | Atacante   |           27 |        46 |      0.47 |      0.1  |      0.37 | ±0.57    | ≈ ruído        |
 | Diogo Barbosa  | Defensor   |           53 |        61 |      0.29 |      0    |      0.29 | ±0.43    | ≈ ruído        |
 
 **Menor impacto:**
@@ -190,11 +190,11 @@ Compara os jogos do clube, nas temporadas em que o jogador estava lá, com ele t
 |:-----------------------|:-----------|-------------:|----------:|----------:|----------:|----------:|:---------|:---------------|
 | Rafael Vaz             | Defensor   |           48 |        28 |      0.4  |     -0.13 |      0.53 | ±0.56    | ≈ ruído        |
 | Fabrício Bruno         | Defensor   |           73 |        41 |      0.24 |     -0.24 |      0.48 | ±0.49    | ≈ ruído        |
-| Giorgian de Arrascaeta | Meio-campo |          158 |       143 |      0.39 |     -0.02 |      0.42 | ±0.28    | acima do ruído |
-| Guillermo Varela       | Defensor   |           56 |       131 |      0.4  |      0.07 |      0.34 | ±0.38    | ≈ ruído        |
+| Giorgian de Arrascaeta | Meio-campo |          159 |       143 |      0.39 |     -0.02 |      0.41 | ±0.28    | acima do ruído |
+| Guillermo Varela       | Defensor   |           57 |       131 |      0.39 |      0.07 |      0.33 | ±0.37    | ≈ ruído        |
 | Santos                 | Goleiro    |           24 |        52 |      0.21 |     -0.1  |      0.31 | ±0.64    | ≈ ruído        |
 | Alex Muralha           | Goleiro    |           40 |        36 |      0.34 |      0.05 |      0.29 | ±0.56    | ≈ ruído        |
-| Erick Pulgar           | Meio-campo |           85 |       102 |      0.32 |      0.04 |      0.28 | ±0.36    | ≈ ruído        |
+| Erick Pulgar           | Meio-campo |           85 |       103 |      0.32 |      0.04 |      0.28 | ±0.36    | ≈ ruído        |
 | Diego                  | Meio-campo |          117 |       149 |      0.34 |      0.08 |      0.27 | ±0.31    | ≈ ruído        |
 
 **Menor impacto:**
@@ -202,7 +202,7 @@ Compara os jogos do clube, nas temporadas em que o jogador estava lá, com ele t
 | nome                  | posicao    |   titular_em |   sem_ele |   pae_com |   pae_sem |   impacto | margem   | sinal          |
 |:----------------------|:-----------|-------------:|----------:|----------:|----------:|----------:|:---------|:---------------|
 | João Gomes            | Meio-campo |           37 |        77 |     -0.43 |      0.23 |     -0.67 | ±0.51    | acima do ruído |
-| Danilo                | Defensor   |           20 |        53 |     -0.08 |      0.49 |     -0.57 | ±0.56    | acima do ruído |
+| Danilo                | Defensor   |           21 |        53 |     -0.08 |      0.49 |     -0.57 | ±0.54    | acima do ruído |
 | Hugo Souza            | Goleiro    |           43 |        71 |     -0.23 |      0.17 |     -0.4  | ±0.51    | ≈ ruído        |
 | Robert Piris Da Motta | Meio-campo |           20 |        94 |      0.02 |      0.39 |     -0.37 | ±0.62    | ≈ ruído        |
 

@@ -15,10 +15,10 @@ fontes abertas que usamos.
 
 | nome             | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
 |:-----------------|:------------------------|-------------:|---------------:|-------------------:|
-| Pedro            | Flamengo, Fluminense    |            8 |             76 |               2022 |
 | Neymar           | Santos                  |            6 |             76 |               2012 |
-| Vitor Roque      | Athletico-PR, Palmeiras |            4 |             73 |               2023 |
-| Hulk             | Atletico-MG, Fluminense |            6 |             72 |               2024 |
+| Pedro            | Flamengo, Fluminense    |            8 |             75 |               2022 |
+| Vitor Roque      | Athletico-PR, Palmeiras |            4 |             72 |               2023 |
+| Hulk             | Atletico-MG, Fluminense |            6 |             71 |               2024 |
 | Matheus Pereira  | Cruzeiro                |            4 |             71 |               2026 |
 | Fred             | Fluminense, Atletico-MG |           11 |             70 |               2012 |
 | Jonathan Calleri | Sao Paulo               |            4 |             68 |               2022 |
@@ -41,53 +41,53 @@ fontes abertas que usamos.
 
 | nome                | clubes                       |   temporadas |   indice_medio |   melhor_temporada |
 |:--------------------|:-----------------------------|-------------:|---------------:|-------------------:|
-| Paulo Baier         | Athletico-PR                 |            4 |             66 |               2013 |
-| Rodrigo Nestor      | Sao Paulo, Bahia             |            5 |             62 |               2022 |
-| Jean                | Sao Paulo, Fluminense        |            6 |             62 |               2012 |
+| Paulo Baier         | Athletico-PR                 |            4 |             65 |               2013 |
 | Renato Augusto      | Corinthians                  |            6 |             61 |               2023 |
 | Andrés D'Alessandro | Internacional                |           10 |             61 |               2014 |
-| Bernard             | Atletico-MG                  |            5 |             61 |               2012 |
-| Bruno Gomes         | Internacional, Coritiba      |            6 |             61 |               2026 |
-| Ralf                | Corinthians, Gremio Prudente |            9 |             61 |               2011 |
+| Bruno Gomes         | Internacional, Coritiba      |            6 |             60 |               2026 |
+| Bernard             | Atletico-MG                  |            5 |             60 |               2012 |
+| Jean                | Sao Paulo, Fluminense        |            6 |             59 |               2012 |
+| Ralf                | Corinthians, Gremio Prudente |            9 |             59 |               2019 |
+| Wagner              | Fluminense, Vasco            |            6 |             58 |               2014 |
 
 **Laterais** (4+ temporadas com 900+ minutos):
 
 | nome             | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
 |:-----------------|:------------------------|-------------:|---------------:|-------------------:|
-| William          | Cruzeiro, Internacional |            6 |             70 |               2024 |
-| Joaquín Piquerez | Palmeiras               |            6 |             67 |               2023 |
-| Ayrton Lucas     | Flamengo, Fluminense    |            6 |             65 |               2022 |
-| Matheus Bidu     | Corinthians             |            4 |             64 |               2024 |
-| René             | Sport, Flamengo         |           11 |             63 |               2022 |
-| Apodi            | Chapecoense, CSA        |            5 |             63 |               2015 |
-| Samuel Xavier    | Fluminense, Sport       |           12 |             60 |               2024 |
-| Matheus Bahia    | Bahia, Ceara            |            4 |             60 |               2025 |
+| William          | Cruzeiro, Internacional |            6 |             71 |               2024 |
+| René             | Sport, Flamengo         |           11 |             65 |               2022 |
+| Joaquín Piquerez | Palmeiras               |            6 |             65 |               2023 |
+| Matheus Bidu     | Corinthians             |            4 |             63 |               2024 |
+| Ayrton Lucas     | Flamengo, Fluminense    |            6 |             63 |               2022 |
+| Egídio           | Cruzeiro, Palmeiras     |            9 |             62 |               2014 |
+| Juninho Capixaba | Bragantino, Bahia       |            9 |             61 |               2022 |
+| Marcos Rocha     | Palmeiras, Atletico-MG  |           12 |             60 |               2022 |
 
 **Zagueiros** (4+ temporadas com 900+ minutos):
 
 | nome           | clubes                     |   temporadas |   indice_medio |   melhor_temporada |
 |:---------------|:---------------------------|-------------:|---------------:|-------------------:|
-| Sabino         | Sao Paulo, Coritiba        |            5 |             77 |               2025 |
+| Sabino         | Sao Paulo, Coritiba        |            5 |             75 |               2025 |
 | Víctor Cuesta  | Internacional, Botafogo-RJ |            6 |             70 |               2023 |
 | Murilo         | Palmeiras, Cruzeiro        |            6 |             68 |               2024 |
-| Lucas Fonseca  | Bahia                      |            6 |             67 |               2019 |
-| Adryelson      | Sport, Botafogo-RJ         |            4 |             67 |               2023 |
-| Messias        | Ceara, America-MG          |            4 |             67 |               2022 |
-| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             67 |               2025 |
-| Vitão          | Internacional              |            4 |             65 |               2022 |
+| Pedro Geromel  | Gremio                     |            8 |             65 |               2017 |
+| David Braz     | Santos, Flamengo           |           10 |             65 |               2014 |
+| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             63 |               2025 |
+| Gustavo Gómez  | Palmeiras                  |            9 |             63 |               2025 |
+| Lucas Fonseca  | Bahia                      |            6 |             63 |               2018 |
 
 **Goleiros** (4+ temporadas com 900+ minutos):
 
-| nome          | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
-|:--------------|:------------------------|-------------:|---------------:|-------------------:|
-| Santos        | Athletico-PR, Flamengo  |            6 |             76 |               2019 |
-| Weverton      | Palmeiras, Athletico-PR |           13 |             75 |               2024 |
-| Agustín Rossi | Flamengo                |            4 |             74 |               2026 |
-| Marcelo Grohe | Gremio                  |            5 |             73 |               2014 |
-| Fábio         | Cruzeiro                |            6 |             67 |               2010 |
-| Wilson        | Figueirense, Vitoria    |            4 |             66 |               2013 |
-| Fábio         | Cruzeiro, Fluminense    |           11 |             66 |               2015 |
-| Rafael        | Santos, Cruzeiro        |            4 |             66 |               2023 |
+| nome             | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
+|:-----------------|:------------------------|-------------:|---------------:|-------------------:|
+| Santos           | Athletico-PR, Flamengo  |            6 |             77 |               2019 |
+| Weverton         | Palmeiras, Athletico-PR |           13 |             75 |               2023 |
+| Marcelo Grohe    | Gremio                  |            5 |             74 |               2014 |
+| Agustín Rossi    | Flamengo                |            4 |             71 |               2025 |
+| Danilo Fernandes | Internacional, Sport    |            4 |             68 |               2016 |
+| Rafael           | Santos, Cruzeiro        |            4 |             67 |               2023 |
+| Rafael           | Sao Paulo, Cruzeiro     |            5 |             65 |               2025 |
+| Marcelo Lomba    | Bahia, Flamengo         |            4 |             65 |               2013 |
 
 **Palmeiras, o melhor de cada posição por temporada (pelo índice):**
 
@@ -99,31 +99,31 @@ fontes abertas que usamos.
 |        2011 | Marco Silveira | Tinga          | nan              | Márcio Araújo     | Marcos Assunçao  | Luan                       |
 |        2012 | Bruno          | Henrique       | nan              | Márcio Araújo     | Marcos Assunçao  | Herná Barcos               |
 |        2014 | Fernando Prass | Lúcio          | Victor Luis      | nan               | Jorge Valdívia   | Henrique Dourado           |
-|        2015 | Fernando Prass | Victor Ramos   | Lucas            | nan               | Dudu             | Alecsandro                 |
-|        2016 | Jaílson        | Yerry Mina     | Jean             | nan               | Cleiton Xavier   | Gabriel Jesus              |
-|        2017 | Fernando Prass | Edu Dracena    | Mayke            | Thiago Santos     | Alejandro Guerra | Deyverson                  |
+|        2015 | Fernando Prass | Victor Ramos   | Egídio           | nan               | Dudu             | Alecsandro                 |
+|        2016 | Jaílson        | Yerry Mina     | Zé Roberto       | nan               | Cleiton Xavier   | Gabriel Jesus              |
+|        2017 | Fernando Prass | Juninho        | Mayke            | Thiago Santos     | Alejandro Guerra | Deyverson                  |
 |        2018 | Weverton       | Luan           | Mayke            | nan               | Dudu             | Deyverson                  |
 |        2019 | Weverton       | Gustavo Gómez  | Marcos Rocha     | nan               | Dudu             | Luiz Adriano               |
 |        2020 | Weverton       | Gustavo Gómez  | Matías Viña      | Danilo Santos     | Raphael Veiga    | Luiz Adriano               |
 |        2021 | Jaílson        | Felipe Melo    | Joaquín Piquerez | Patrick de Paula  | Raphael Veiga    | Deyverson                  |
-|        2022 | Weverton       | Gustavo Gómez  | Marcos Rocha     | nan               | Gustavo Scarpa   | Rony                       |
+|        2022 | Weverton       | Murilo         | Marcos Rocha     | nan               | Gustavo Scarpa   | Rony                       |
 |        2023 | Weverton       | Murilo         | Joaquín Piquerez | nan               | Raphael Veiga    | Endrick                    |
 |        2024 | Weverton       | Murilo         | Marcos Rocha     | nan               | Estêvão          | José Manuel López          |
 |        2025 | Weverton       | Gustavo Gómez  | Joaquín Piquerez | Emiliano Martínez | Maurício         | Vitor Roque                |
-|        2026 | Carlos Miguel  | Gustavo Gómez  | Joaquín Piquerez | Lucas Evangelista | Allan Elias      | José Manuel López          |
+|        2026 | Carlos Miguel  | Murilo         | Agustín Giay     | Lucas Evangelista | Allan Elias      | José Manuel López          |
 
 **Bom senso: números altos com alerta** (o índice alto pode enganar):
 
 | nome                   | clube       |   temporada | funcao   |   indice | alertas                                      |
 |:-----------------------|:------------|------------:|:---------|---------:|:---------------------------------------------|
 | Neymar                 | Santos      |        2012 | Atacante |       97 | o time joga para ele                         |
-| Nenê                   | Vasco       |        2015 | Meia     |       96 | muitos gols de pênalti, o time joga para ele |
+| Nenê                   | Vasco       |        2015 | Meia     |       97 | muitos gols de pênalti, o time joga para ele |
 | Giorgian de Arrascaeta | Flamengo    |        2025 | Meia     |       95 | o time joga para ele                         |
-| Róger Guedes           | Atletico-MG |        2018 | Meia     |       94 | o time joga para ele, amostra pequena        |
+| Róger Guedes           | Atletico-MG |        2018 | Meia     |       95 | o time joga para ele, amostra pequena        |
 | Giorgian de Arrascaeta | Cruzeiro    |        2018 | Meia     |       92 | o time joga para ele, amostra pequena        |
-| Marinho                | Santos      |        2020 | Atacante |       91 | muitos gols de pênalti, o time joga para ele |
-| Ademir                 | America-MG  |        2021 | Meia     |       90 | muitos gols de pênalti, o time joga para ele |
-| Kaio Jorge             | Cruzeiro    |        2025 | Atacante |       90 | o time joga para ele                         |
+| Marinho                | Santos      |        2020 | Atacante |       92 | muitos gols de pênalti, o time joga para ele |
+| Ademir                 | America-MG  |        2021 | Meia     |       89 | muitos gols de pênalti, o time joga para ele |
+| Kaio Jorge             | Cruzeiro    |        2025 | Atacante |       89 | o time joga para ele                         |
 
 ## 1. Os gols que valem pontos
 
@@ -139,7 +139,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Luciano                | Sao Paulo   | 2014–2026 |     93 |       75 |             0.81 |
 | Wellington Paulista    | Cruzeiro    | 2008–2023 |    100 |       75 |             0.75 |
 | Diego Souza            | Sport       | 2010–2021 |     99 |       74 |             0.75 |
-| Eduardo Sasha          | Bragantino  | 2014–2026 |     69 |       63 |             0.91 |
+| Eduardo Sasha          | Bragantino  | 2014–2026 |     70 |       65 |             0.93 |
 | Pedro                  | Flamengo    | 2017–2026 |    104 |       60 |             0.58 |
 | Hulk                   | Atletico-MG | 2021–2026 |     71 |       58 |             0.82 |
 | Germán Cano            | Fluminense  | 2020–2026 |     61 |       56 |             0.92 |
@@ -150,7 +150,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Paolo Guerrero         | Corinthians | 2012–2021 |     56 |       49 |             0.88 |
 | Willian                | Palmeiras   | 2011–2023 |     69 |       48 |             0.7  |
 
-**Gols mais "valiosos" por gol** (mín. 40 gols): Yago Pikachu (1.11), Rafael Moura (1.09), Nenê (1.05), Pedro Raúl (1.00), Germán Cano (0.92).
+**Gols mais "valiosos" por gol** (mín. 40 gols): Yago Pikachu (1.11), Rafael Moura (1.09), Nenê (1.05), Pedro Raúl (1.00), Eduardo Sasha (0.93).
 **Muitos gols, poucos pontos** (gols em jogos já decididos): Keno (0.43), Washington (0.46), Rony (0.49), André Lima (0.53).
 
 ### Palmeiras: quem mais gerou pontos
@@ -201,7 +201,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Flamengo    |               99 |      161 |            8.47 |
 | Atletico-MG |               98 |      159 |            8.37 |
 | Bahia       |               66 |      104 |            8    |
-| Fluminense  |               88 |      145 |            7.63 |
+| Fluminense  |               89 |      147 |            7.74 |
 | Ceara       |               40 |       58 |            7.25 |
 | Corinthians |               84 |      130 |            7.22 |
 | Chapecoense |               38 |       56 |            7    |
@@ -259,7 +259,7 @@ Na liga, 15% dos gols saem de fora da área e 22% são de cabeça. Distância m�
 ![Mapa](img/mapa_gols_palmeiras.png)
 
 **Clubes que mais marcam de fora da área:** Bragantino (19%), Botafogo-RJ (18%), Vitoria (16%), Palmeiras (16%), Gremio (16%).
-**Clubes que mais marcam de cabeça:** Vasco (25%), Fluminense (25%), Athletico-PR (25%), Coritiba (24%), Botafogo-RJ (23%).
+**Clubes que mais marcam de cabeça:** Vasco (25%), Fluminense (25%), Athletico-PR (24%), Coritiba (24%), Botafogo-RJ (23%).
 **Palmeiras, Flamengo e Corinthians:** Corinthians: 14% de fora, 21% de cabeça; Flamengo: 14% de fora, 22% de cabeça; Palmeiras: 16% de fora, 23% de cabeça.
 
 **Mais gols de fora da área:**
@@ -309,8 +309,8 @@ Pontos gerados pelos gols do jogador no clube novo, por milhão de euros pago.
 | Luan              | 2017-04-02 |      3   |        2 |                 0.7 |
 | Vitor Roque       | 2025-02-28 |     25.5 |       14 |                 0.5 |
 | Lucas Evangelista | 2025-03-14 |      4   |        2 |                 0.5 |
+| Jhon Arias        | 2026-02-07 |     25   |        7 |                 0.3 |
 | Artur             | 2023-03-31 |      8   |        2 |                 0.2 |
-| Jhon Arias        | 2026-02-07 |     25   |        6 |                 0.2 |
 | Paulinho          | 2025-01-01 |     18   |        2 |                 0.1 |
 | Bruno Rodrigues   | 2024-01-01 |      4.6 |        0 |                 0   |
 | Caio Paulista     | 2024-01-05 |      3.4 |        0 |                 0   |

@@ -10,12 +10,12 @@ Gerado por `scripts/destaques.py` com escalações e estatísticas individuais d
 
 | nome              | clubes                  |   jogos |   minutos |   gols |   assist |   ga90 |   ga90_aj |
 |:------------------|:------------------------|--------:|----------:|-------:|---------:|-------:|----------:|
-| Pedro             | Flamengo, Fluminense    |     240 |     14649 |    104 |       29 |   0.82 |      0.8  |
+| Pedro             | Flamengo, Fluminense    |     241 |     14719 |    104 |       29 |   0.81 |      0.79 |
 | Gabriel Barbosa   | Flamengo, Santos        |     249 |     17199 |    116 |       29 |   0.76 |      0.74 |
-| Hulk              | Atletico-MG, Fluminense |     179 |     14304 |     71 |       39 |   0.69 |      0.68 |
-| Vitor Roque       | Athletico-PR, Palmeiras |     108 |      6205 |     38 |       10 |   0.7  |      0.66 |
+| Hulk              | Atletico-MG, Fluminense |     180 |     14369 |     71 |       39 |   0.69 |      0.67 |
+| Vitor Roque       | Palmeiras, Athletico-PR |     109 |      6264 |     38 |       10 |   0.69 |      0.66 |
 | Alerrando         | Bragantino, Vitoria     |     151 |      7631 |     37 |       16 |   0.63 |      0.61 |
-| José Manuel López | Palmeiras               |     132 |      7565 |     39 |       11 |   0.59 |      0.58 |
+| José Manuel López | Palmeiras               |     133 |      7636 |     39 |       11 |   0.59 |      0.57 |
 | Kaio Jorge        | Cruzeiro, Santos        |     119 |      8819 |     42 |       15 |   0.58 |      0.57 |
 | Ytalo             | Bragantino, Sao Paulo   |      84 |      5492 |     21 |       13 |   0.56 |      0.54 |
 | Jonathan Calleri  | Sao Paulo               |     135 |      9845 |     50 |       10 |   0.55 |      0.54 |
@@ -25,13 +25,13 @@ Gerado por `scripts/destaques.py` com escalações e estatísticas individuais d
 
 | nome                   | clubes                    |   jogos |   minutos |   gols |   assist |   ga90 |   ga90_aj |
 |:-----------------------|:--------------------------|--------:|----------:|-------:|---------:|-------:|----------:|
-| Giorgian de Arrascaeta | Flamengo, Cruzeiro        |     257 |     18201 |     77 |       85 |   0.8  |      0.77 |
+| Giorgian de Arrascaeta | Flamengo, Cruzeiro        |     258 |     18291 |     77 |       85 |   0.8  |      0.77 |
 | Marinho                | Santos, Fortaleza         |     227 |     13963 |     55 |       30 |   0.55 |      0.53 |
 | Diego Souza            | Sport, Gremio             |     181 |     14231 |     67 |       18 |   0.54 |      0.52 |
+| Bruno Henrique         | Flamengo, Santos          |     271 |     18085 |     69 |       38 |   0.53 |      0.52 |
 | Raphael Veiga          | Palmeiras, Athletico-PR   |     244 |     15865 |     60 |       34 |   0.53 |      0.52 |
 | Michael Delgado        | Flamengo, Goias           |     116 |      6997 |     29 |       14 |   0.55 |      0.52 |
-| Jefferson Savarino     | Botafogo-RJ, Atletico-MG  |     133 |      8952 |     34 |       20 |   0.54 |      0.51 |
-| Bruno Henrique         | Flamengo, Santos          |     270 |     18065 |     69 |       37 |   0.53 |      0.51 |
+| Jefferson Savarino     | Botafogo-RJ, Atletico-MG  |     134 |      9036 |     34 |       20 |   0.54 |      0.51 |
 | Dudu                   | Palmeiras, Atletico-MG    |     259 |     18090 |     49 |       55 |   0.52 |      0.5  |
 | David Terans           | Athletico-PR, Atletico-MG |      96 |      5047 |     19 |       12 |   0.55 |      0.5  |
 | Vitinho                | Flamengo, Internacional   |     170 |      9079 |     22 |       30 |   0.52 |      0.49 |
@@ -49,24 +49,24 @@ Negativo = o time sofre menos com ele. É métrica de time: mede contexto (parce
 | Messias           | America-MG, Ceara       |     11276 |       1.12 | -0.54 |    -0.44 |
 | Aderlan Silva     | Bragantino, America-MG  |     12210 |       1.15 | -0.52 |    -0.43 |
 | Sabino            | Sao Paulo, Coritiba     |      7834 |       1.09 | -0.54 |    -0.41 |
-| Fabrício Bruno    | Cruzeiro, Flamengo      |     20566 |       0.99 | -0.45 |    -0.4  |
-| Paulo Henrique    | Vasco, Juventude        |      9638 |       1.35 | -0.46 |    -0.36 |
+| Fabrício Bruno    | Cruzeiro, Flamengo      |     20656 |       0.99 | -0.45 |    -0.4  |
+| Paulo Henrique    | Vasco, Juventude        |      9712 |       1.35 | -0.46 |    -0.36 |
 | Matheus Alexandre | Cuiaba, Coritiba        |      8889 |       1.33 | -0.46 |    -0.35 |
 
 ### Goleiros: gols evitados (defesas acima do esperado)
 
 Só temporadas com defesas completas na ESPN (2016, 2017, 2018, 2019, 2023, 2024, 2025, 2026). A liga defende 72% dos chutes no gol.
 
-| nome             | clubes                     |   minutos |   chutes_gol |   pct_def |   evitados |   evitados90 |
-|:-----------------|:---------------------------|----------:|-------------:|----------:|-----------:|-------------:|
-| Weverton         | Palmeiras, Athletico-PR    |     22275 |          946 |      76.3 |       39   |         0.16 |
-| Cássio           | Corinthians, Cruzeiro      |     19242 |          895 |      76.2 |       34.5 |         0.16 |
-| Vanderlei        | Santos                     |     10519 |          512 |      78.3 |       33.6 |         0.29 |
-| Walter           | Cuiaba, Mirassol           |     15184 |          758 |      75.9 |       27.7 |         0.16 |
-| Santos           | Athletico-PR, Flamengo     |      9131 |          408 |      77.7 |       21.4 |         0.21 |
-| João Ricardo     | Fortaleza, America-MG      |     14389 |          782 |      74.6 |       15.8 |         0.1  |
-| John Victor      | Botafogo-RJ, Internacional |      5400 |          219 |      81.3 |       18.8 |         0.31 |
-| Gatito Fernández | Botafogo-RJ, Figueirense   |      9041 |          466 |      74.9 |       12.1 |         0.12 |
+| nome          | clubes                     |   minutos |   chutes_gol |   pct_def |   evitados |   evitados90 |
+|:--------------|:---------------------------|----------:|-------------:|----------:|-----------:|-------------:|
+| Weverton      | Palmeiras, Athletico-PR    |     22275 |          946 |      76.3 |       38.8 |         0.16 |
+| Cássio        | Corinthians, Cruzeiro      |     19242 |          895 |      76.2 |       34.4 |         0.16 |
+| Vanderlei     | Santos                     |     10519 |          512 |      78.3 |       33.6 |         0.29 |
+| Walter        | Cuiaba, Mirassol           |     15274 |          767 |      76   |       29.1 |         0.17 |
+| Santos        | Athletico-PR, Flamengo     |      9131 |          408 |      77.7 |       21.3 |         0.21 |
+| João Ricardo  | Fortaleza, America-MG      |     14389 |          782 |      74.6 |       15.8 |         0.1  |
+| John Victor   | Botafogo-RJ, Internacional |      5400 |          219 |      81.3 |       18.8 |         0.31 |
+| Agustín Rossi | Flamengo                   |     11070 |          420 |      75   |       12.7 |         0.1  |
 
 **Os que mais sofreram além do esperado:**
 
@@ -75,12 +75,12 @@ Só temporadas com defesas completas na ESPN (2016, 2017, 2018, 2019, 2023, 2024
 | Gabriel    | Juventude, Coritiba    |      8301 |          491 |      66.2 |      -31   |        -0.34 |
 | Magrão     | Sport                  |      8295 |          413 |      65.9 |      -23.7 |        -0.26 |
 | Jandrei    | Chapecoense, Juventude |     10170 |          454 |      67.2 |      -21.7 |        -0.19 |
-| Léo Jardim | Vasco, Gremio          |     13869 |          732 |      69.7 |      -18.5 |        -0.12 |
+| Léo Jardim | Vasco, Gremio          |     13959 |          736 |      69.7 |      -18.6 |        -0.12 |
 
 ### Seleção 2016–2026 do Palmeiras pelos números (3.000+ minutos pelo clube)
 
 - **Goleiro:** Weverton
-- **Defesa:** Joaquín Piquerez, Marcos Rocha, Murilo, Gustavo Gómez
+- **Defesa:** Joaquín Piquerez, Marcos Rocha, Murilo, Diogo Barbosa
 - **Meio:** Gustavo Scarpa, Raphael Veiga, Dudu
 - **Ataque:** Vitor Roque, Luiz Adriano, José Manuel López
 
@@ -102,19 +102,19 @@ Só temporadas com defesas completas na ESPN (2016, 2017, 2018, 2019, 2023, 2024
 
 Atacante e meio-campo: G+A/90 (mín. 1.200 min). Defensor: gols sofridos/90 com ele − sem ele (mín. 1.500 min). Goleiro: gols evitados (mín. 1.500 min). 2026 até a rodada atual.
 
-|   temporada | Atacante                              | Meio-campo                              | Defensor                            | Goleiro                          |
-|------------:|:--------------------------------------|:----------------------------------------|:------------------------------------|:---------------------------------|
-|        2016 | Sassá (Botafogo-RJ, 0.83)             | Robinho (Atletico-MG, 0.84)             | Thiago Heleno (Athletico-PR, -1.04) | Vanderlei (Santos, +14.3)        |
-|        2017 | Fred (Atletico-MG, 0.68)              | Bruno Henrique (Santos, 0.68)           | Mádson (Vasco, -1.25)               | Vanderlei (Santos, +16.6)        |
-|        2018 | Deyverson (Palmeiras, 0.81)           | Dudu (Palmeiras, 0.76)                  | Jeferson (Vitoria, -1.33)           | Santos (Athletico-PR, +10.0)     |
-|        2019 | Gabriel Barbosa (Flamengo, 1.17)      | Giorgian de Arrascaeta (Flamengo, 1.33) | Lucas Fonseca (Bahia, -1.34)        | Santos (Athletico-PR, +9.3)      |
-|        2020 | Thiago Galhardo (Internacional, 1.06) | Marinho (Santos, 1.01)                  | Aderlan Silva (Bragantino, -1.40)   | sem dados de defesas             |
-|        2021 | Gabriel Barbosa (Flamengo, 1.15)      | Gustavo Scarpa (Palmeiras, 0.83)        | Uendel (Cuiaba, -1.02)              | sem dados de defesas             |
-|        2022 | Germán Cano (Fluminense, 0.84)        | Giorgian de Arrascaeta (Flamengo, 0.79) | Marllon (Cuiaba, -0.75)             | sem dados de defesas             |
-|        2023 | Luis Suárez (Gremio, 0.90)            | Jhon Arias (Fluminense, 0.60)           | Maguinho (Goias, -1.27)             | Lucas Perri (Botafogo-RJ, +9.9)  |
-|        2024 | Pedro (Flamengo, 0.87)                | Estêvão (Palmeiras, 0.94)               | Ramon (Cuiaba, -1.48)               | João Ricardo (Fortaleza, +14.1)  |
-|        2025 | Kaio Jorge (Cruzeiro, 1.00)           | Giorgian de Arrascaeta (Flamengo, 1.21) | Paulo Henrique (Vasco, -1.44)       | Cássio (Cruzeiro, +12.3)         |
-|        2026 | Pedro (Flamengo, 0.84)                | Jorge Carrascal (Flamengo, 0.98)        | Jacy Maranhão (Coritiba, -1.27)     | Carlos Miguel (Palmeiras, +13.1) |
+|   temporada | Atacante                              | Meio-campo                              | Defensor                                  | Goleiro                          |
+|------------:|:--------------------------------------|:----------------------------------------|:------------------------------------------|:---------------------------------|
+|        2016 | Sassá (Botafogo-RJ, 0.83)             | Robinho (Atletico-MG, 0.84)             | Thiago Heleno (Athletico-PR, -1.04)       | Vanderlei (Santos, +14.3)        |
+|        2017 | Fred (Atletico-MG, 0.68)              | Bruno Henrique (Santos, 0.68)           | Mádson (Vasco, -1.25)                     | Vanderlei (Santos, +16.6)        |
+|        2018 | Deyverson (Palmeiras, 0.81)           | Dudu (Palmeiras, 0.76)                  | Jeferson (Vitoria, -1.33)                 | Santos (Athletico-PR, +10.0)     |
+|        2019 | Gabriel Barbosa (Flamengo, 1.17)      | Giorgian de Arrascaeta (Flamengo, 1.33) | Lucas Fonseca (Bahia, -1.34)              | Santos (Athletico-PR, +9.3)      |
+|        2020 | Thiago Galhardo (Internacional, 1.06) | Marinho (Santos, 1.01)                  | Aderlan Silva (Bragantino, -1.40)         | sem dados de defesas             |
+|        2021 | Gabriel Barbosa (Flamengo, 1.15)      | Gustavo Scarpa (Palmeiras, 0.83)        | Uendel (Cuiaba, -1.02)                    | sem dados de defesas             |
+|        2022 | Germán Cano (Fluminense, 0.84)        | Giorgian de Arrascaeta (Flamengo, 0.79) | Marllon (Cuiaba, -0.75)                   | sem dados de defesas             |
+|        2023 | Luis Suárez (Gremio, 0.90)            | Jhon Arias (Fluminense, 0.60)           | Maguinho (Goias, -1.27)                   | Lucas Perri (Botafogo-RJ, +9.9)  |
+|        2024 | Pedro (Flamengo, 0.87)                | Estêvão (Palmeiras, 0.94)               | Ramon (Cuiaba, -1.48)                     | João Ricardo (Fortaleza, +14.1)  |
+|        2025 | Kaio Jorge (Cruzeiro, 1.00)           | Giorgian de Arrascaeta (Flamengo, 1.21) | Paulo Henrique (Vasco, -1.44)             | Cássio (Cruzeiro, +12.3)         |
+|        2026 | Gabriel Barbosa (Santos, 0.86)        | Jorge Carrascal (Flamengo, 0.96)        | Alexander Bernabei (Internacional, -1.16) | Carlos Miguel (Palmeiras, +13.9) |
 
 ## 3. Fora da curva
 
@@ -128,9 +128,9 @@ Atacante e meio-campo: G+A/90 (mín. 1.200 min). Defensor: gols sofridos/90 com 
 | Diego Souza            | Sport, Gremio         |       134 |     56 |     42 |    20.2 | 3.9 |
 | Jonathan Calleri       | Sao Paulo             |       101 |     44 |     44 |    17   | 3.8 |
 | Renato Kayzer          | Athletico-PR, Vitoria |        76 |     35 |     46 |    14.7 | 3.8 |
-| Giorgian de Arrascaeta | Flamengo, Cruzeiro    |       194 |     72 |     37 |    20.1 | 3.3 |
+| Giorgian de Arrascaeta | Flamengo, Cruzeiro    |       195 |     72 |     37 |    19.9 | 3.2 |
 | Germán Cano            | Fluminense, Vasco     |       155 |     59 |     38 |    17.6 | 3.2 |
-| Paulinho               | Atletico-MG, Vasco    |        75 |     32 |     43 |    11.9 | 3.1 |
+| Paulinho               | Atletico-MG, Vasco    |        75 |     32 |     43 |    12   | 3.1 |
 | Luciano                | Sao Paulo, Fluminense |       194 |     71 |     37 |    19.1 | 3.1 |
 
 **Os que mais desperdiçam:**
@@ -154,7 +154,7 @@ Atacante e meio-campo: G+A/90 (mín. 1.200 min). Defensor: gols sofridos/90 com 
 | José Manuel López | Atacante   | Palmeiras              |      49 |      1101 |      9 |        2 |   0.9  |
 | Marcos Paulo      | Meio-campo | Fluminense, Sao Paulo  |      26 |       611 |      3 |        3 |   0.88 |
 | Everton           | Meio-campo | Flamengo, Gremio       |      74 |      1738 |      8 |        9 |   0.88 |
-| Isidro Pitta      | Atacante   | Bragantino, Cuiaba     |      52 |      1034 |      8 |        2 |   0.87 |
+| Luciano           | Atacante   | Sao Paulo, Corinthians |      46 |      1242 |     10 |        2 |   0.87 |
 
 ### Indisciplina: cartões por 90 (vermelho vale 2; mín. 5.000 minutos)
 
@@ -188,11 +188,11 @@ Atacante e meio-campo: G+A/90 (mín. 1.200 min). Defensor: gols sofridos/90 com 
 | Giorgian de Arrascaeta | Meio-campo | Flamengo    |        2025 |      2371 |     18 |       14 |   1.21 | 5.1 |
 | Thiago Carleto         | Defensor   | Coritiba    |        2017 |      1752 |      2 |        8 |   0.51 | 4.9 |
 | Alex Telles            | Defensor   | Botafogo-RJ |        2025 |      1700 |      5 |        4 |   0.48 | 4.5 |
-| Luciano Juba           | Defensor   | Bahia       |        2026 |      2598 |     11 |        2 |   0.45 | 4.2 |
 | Luan Cândido           | Defensor   | Bragantino  |        2022 |      2627 |     11 |        2 |   0.45 | 4.1 |
 | Marinho                | Meio-campo | Santos      |        2020 |      2148 |     17 |        7 |   1.01 | 4   |
-| Jorge Carrascal        | Meio-campo | Flamengo    |        2026 |      1555 |      8 |        9 |   0.98 | 3.9 |
+| Luciano Juba           | Defensor   | Bahia       |        2026 |      2688 |     11 |        2 |   0.44 | 4   |
 | Gabriel Barbosa        | Atacante   | Flamengo    |        2019 |      2547 |     25 |        8 |   1.17 | 3.8 |
+| Jorge Carrascal        | Meio-campo | Flamengo    |        2026 |      1588 |      8 |        9 |   0.96 | 3.8 |
 
 ### Precoces: G+A/90 antes dos 20 anos (mín. 1.000 min)
 
@@ -212,7 +212,7 @@ Atacante e meio-campo: G+A/90 (mín. 1.200 min). Defensor: gols sofridos/90 com 
 | nome           | posicao    | clubes                  |   minutos |   gols |   assist |   ga90 |
 |:---------------|:-----------|:------------------------|----------:|-------:|---------:|-------:|
 | Luis Suárez    | Atacante   | Gremio                  |      2892 |     17 |       12 |   0.9  |
-| Hulk           | Atacante   | Atletico-MG, Fluminense |     14304 |     71 |       39 |   0.69 |
+| Hulk           | Atacante   | Atletico-MG, Fluminense |     14369 |     71 |       39 |   0.69 |
 | Maxi López     | Atacante   | Vasco                   |      2048 |      9 |        5 |   0.62 |
 | Willian        | Atacante   | Palmeiras, Fluminense   |      2594 |     13 |        4 |   0.59 |
 | Diego Souza    | Meio-campo | Gremio, Botafogo-RJ     |      5719 |     29 |        5 |   0.54 |
@@ -230,6 +230,6 @@ Para cada métrica, comparo o mesmo jogador nos anos pares e nos ímpares (2016�
 | Cartões por 90                                  |                              0.66 |         500 |
 | Conversão de chutes no alvo, sem pênaltis       |                              0.36 |          96 |
 | Gols sofridos por 90 com o defensor em campo    |                              0.37 |         192 |
-| % de defesas do goleiro                         |                              0.7  |          27 |
+| % de defesas do goleiro                         |                              0.71 |          27 |
 
 Leitura: participação em gols e cartões são traços do jogador. Conversão de finalização e gols sofridos com o defensor são metade habilidade, metade acaso e contexto (força do time, parceiros), então só desvios muito grandes (|z| ≥ 4) dizem algo sobre um finalizador. A % de defesas parece estável, mas com poucos goleiros testados por falta de dados.

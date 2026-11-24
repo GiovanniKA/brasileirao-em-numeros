@@ -6,6 +6,7 @@ embala fica mais forte no resto da simulação) e ordena a tabela por pontos, vi
 Uso: .venv/bin/python scripts/simular.py [temporada] [n_simulacoes]
 Saídas: tabela `simulacao` no banco e relatorios/simulacao_<temporada>.md (+ gráfico)
 """
+import gzip
 import json
 import sqlite3
 import sys
@@ -120,18 +121,30 @@ def libertadores(pos, clubes, modelo, con, rng):
     Regra (regulamento 2026, pela imprensa): direto 1º-4º + campeão da Copa do Brasil + campeões brasileiros da
     Libertadores e da Sul-Americana; pré: 5º + vice da Copa do Brasil. Rebaixado não joga. Quem já tem vaga libera a
     sua para a tabela: as diretas descem para os mais bem colocados sem vaga e as duas da pré vêm logo depois.
-    Campeão da Copa já classificado de outro jeito: o vice herda a vaga direta.
+    Os dois finalistas da Copa do Brasil já estão garantidos: o campeão na fase de grupos e o vice na pré
+    (rebaixado fica de fora). Se algum deles também entra pela tabela, a vaga da tabela desce para o próximo.
+    Final já jogada entra com o resultado real.
     """
     N, n = pos.shape
     ix = {c: i for i, c in enumerate(clubes)}
     R = dict(modelo["ratings_todos"]); R.update(modelo["ratings"])
     p = modelo["placar"]
-    jogos = pd.read_sql("""SELECT competicao, data_hora_utc, mandante, visitante FROM outras_partidas
-                           WHERE competicao IN ('Libertadores', 'Sul-Americana', 'Copa do Brasil') AND mandante_gols IS NULL
+    jogos = pd.read_sql("""SELECT competicao, data_hora_utc, mandante, visitante, mandante_gols, visitante_gols, espn_id FROM outras_partidas
+                           WHERE competicao IN ('Libertadores', 'Sul-Americana', 'Copa do Brasil')
                              AND substr(data_hora_utc, 1, 4) = (SELECT MAX(substr(data_hora_utc, 1, 4)) FROM outras_partidas)
                            ORDER BY data_hora_utc""", con).groupby("competicao").tail(1)
     camp, vice, linhas = {}, {}, []
-    for comp, data, a, b in jogos.itertuples(index=False):
+    for comp, data, a, b, ga, gb, eid in jogos.itertuples(index=False):
+        if pd.notna(ga):  # final já jogada: resultado real (pênaltis pela marca de vencedor da ESPN)
+            v = a if ga > gb else b if gb > ga else None
+            if v is None:
+                pasta = {"Libertadores": "conmebol.libertadores", "Sul-Americana": "conmebol.sudamericana", "Copa do Brasil": "bra.copa_do_brazil"}[comp]
+                h = json.load(gzip.open(ROOT / "data" / "raw" / "espn_outras" / pasta / "summary" / f"{eid}.json.gz"))["header"]["competitions"][0]["competitors"]
+                v = a if next(c for c in h if c.get("winner"))["homeAway"] == "home" else b
+            camp[comp] = np.full(N, v, dtype=object); vice[comp] = np.full(N, b if v == a else a, dtype=object)
+            linhas.append({"competicao": comp, "data": data[:10], "time_a": a, "time_b": b, "elo_a": None, "elo_b": None,
+                           "p_a": 100.0 if v == a else 0.0, "p_empate_90": None, "estimado": f"{v} campeão ({int(ga)} a {int(gb)}{', nos pênaltis' if ga == gb else ''})"})
+            continue
         ra, na = (R[a], None) if a in R else rating_estrangeiro(con, a, R, modelo["mando"])
         rb, nb = (R[b], None) if b in R else rating_estrangeiro(con, b, R, modelo["mando"])
         x = np.array([(ra - rb) / 400])  # campo neutro
@@ -155,12 +168,8 @@ def libertadores(pos, clubes, modelo, con, rng):
                 D.append(c)
         n_dir = 5 + len(D)
         cc, vv = camp.get("Copa do Brasil", [None] * N)[s], vice.get("Copa do Brasil", [None] * N)[s]
-        top4 = {clubes[i] for i in ordem[s, :4]}
-        if cc is not None and ok(cc):
-            if cc not in D and cc not in top4:
-                D.append(cc)
-            elif ok(vv) and vv not in D and vv not in top4:
-                D.append(vv)
+        if cc is not None and ok(cc) and cc not in D:
+            D.append(cc)
         for i in ordem[s]:
             if len(D) >= n_dir:
                 break

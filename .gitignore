@@ -4,3 +4,6 @@ __pycache__/
 # regenerável com scripts/build_db.py
 data/
 .preview/
+
+# chaves de API (nunca versionar)
+.env

@@ -54,9 +54,9 @@ GRUPO = {"Goleiro": "Goleiro", "Zagueiro": "Defensor", "Lateral": "Defensor", "V
 PESOS = {
     "Atacante": {"g90": 2, "a90": 1, "alvo90": 1, "conv": 1, "fs90": 0.5, "pg90": 1.5, "part": 1, "impacto": 1},
     "Meia": {"a90": 2, "g90": 1.5, "ch90": 0.5, "fs90": 1, "pg90": 1, "part": 1, "impacto": 1, "cart90": -0.5},
-    "Volante": {"impacto": 1.5, "defesa_rel": 1.5, "gs90": -1, "uso": 1, "a90": 0.75, "g90": 0.5, "fs90": 0.5, "cart90": -0.75},
-    "Lateral": {"a90": 1.25, "defesa_rel": 1, "gs90": -1, "impacto": 1, "uso": 0.75, "fs90": 0.5, "g90": 0.25, "cart90": -0.5},
-    "Zagueiro": {"gs90": -2, "defesa_rel": 1.5, "impacto": 1.5, "uso": 1, "g90": 0.75, "cart90": -0.75, "fc90": -0.25},
+    "Volante": {"ds90": 1.5, "pe90": -0.5, "impacto": 1.5, "defesa_rel": 1.5, "gs90": -1, "uso": 1, "a90": 0.75, "g90": 0.5, "fs90": 0.5, "cart90": -0.75},
+    "Lateral": {"ds90": 1, "a90": 1.25, "defesa_rel": 1, "gs90": -1, "impacto": 1, "uso": 0.75, "fs90": 0.5, "g90": 0.25, "cart90": -0.5},
+    "Zagueiro": {"ds90": 1, "gs90": -2, "defesa_rel": 1.5, "impacto": 1.5, "uso": 1, "g90": 0.75, "cart90": -0.75, "fc90": -0.25},
     "Goleiro": {"pctdef": 2, "gs90": -1.5, "impacto": 1, "uso": 0.5},
 }
 
@@ -254,10 +254,20 @@ Na liga, {1 - liga[0]:.0%} dos gols saem de fora da área e {liga[1]:.0%} são d
     tp = jc.merge(e[["partida_id", "clube"]].drop_duplicates(), on=["partida_id", "clube"]) \
         .merge(pd.read_sql("SELECT partida_id, temporada FROM partidas", con), on="partida_id").groupby(["clube", "temporada"]).agg(pts=("pts_time", "sum"), j=("pts_time", "size"))
     a["ppj_com"] = a.pts_com / a.j_com.replace(0, np.nan)
-    a["impacto"] = [(pc / jc_ - (tp.loc[(c, t), "pts"] - pc) / max(1, tp.loc[(c, t), "j"] - jc_)) * jc_ / (jc_ + 15)
+    # puxado para zero pelos dois lados: poucos jogos com ele OU poucos jogos sem ele (titular absoluto) = pouca informação
+    a["impacto"] = [(pc / jc_ - (tp.loc[(c, t), "pts"] - pc) / max(1, tp.loc[(c, t), "j"] - jc_)) * jc_ / (jc_ + 15) * (tp.loc[(c, t), "j"] - jc_) / (tp.loc[(c, t), "j"] - jc_ + 8)
                     if (c, t) in tp.index and jc_ > 0 else np.nan for c, t, pc, jc_ in zip(a.clube, a.temporada, a.pts_com, a.j_com)]
     a["uso"] = [mi / (90 * tp.loc[(c, t), "j"]) if (c, t) in tp.index else np.nan for c, t, mi in zip(a.clube, a.temporada, a["min"])]
     a["grupo"] = a.funcao.map(GRUPO)
+    # desarmes e passes errados do Cartola FC (scripts/cartola.py; 2014-2026 sem 2021; passe errado só até 2019)
+    cf = ROOT / "data" / "processed" / "cartola_temporada.csv"
+    if cf.exists():
+        ca = pd.read_csv(cf)[["jogador_id", "temporada", "DS", "PE"]]
+        a = a.merge(ca, on=["jogador_id", "temporada"], how="left")
+        a["ds90"] = a.DS / (a["min"] / 90)
+        a["pe90"] = np.where(a.temporada <= 2019, a.PE / (a["min"] / 90), np.nan)
+    else:
+        a["ds90"] = a["pe90"] = np.nan
     METR = PESOS
     a["indice"] = np.nan
     for f, mt in METR.items():
@@ -269,6 +279,10 @@ Na liga, {1 - liga[0]:.0%} dos gols saem de fora da área e {liga[1]:.0%} são d
                 mt2 = mt
             pc = sum(w * a.loc[sel, k].rank(pct=True).fillna(0.5) if w > 0 else -w * (1 - a.loc[sel, k].rank(pct=True).fillna(0.5)) for k, w in mt2.items())  # sem a medida: neutro
             a.loc[sel, "indice"] = 100 * pc / sum(abs(w) for w in mt2.values())
+    # percentis de cada medida contra os do mesmo papel no ano (para o comparador do painel); maior = melhor
+    for k in ["g90", "a90", "alvo90", "fs90", "pg90", "part", "impacto", "defesa_rel", "uso", "gs90", "cart90", "pctdef", "ds90"]:
+        r = a.groupby(["funcao", "temporada"])[k].rank(pct=True)
+        a["p_" + k] = (100 * ((1 - r) if k in ("gs90", "cart90") else r)).round()
     def alertas(r):
         al = []
         if r.g >= 5 and r.pen / max(r.g, 1) >= 0.35:
@@ -325,7 +339,7 @@ fontes abertas que usamos.
                  + tr.nlargest(10, "pontos_por_milhao")[["nome", "clube_br", "data", "mi_eur", "pontos", "pontos_por_milhao"]].round(1).to_markdown(index=False)
                  + "\n\n**Palmeiras:**\n\n" + tr[tr.clube_br == "Palmeiras"].sort_values("pontos_por_milhao", ascending=False)[["nome", "data", "mi_eur", "pontos", "pontos_por_milhao"]].round(1).to_markdown(index=False))
 
-    a[["jogador_id", "nome", "temporada", "clube", "funcao", "grupo", "min", "indice", "g", "a", "pg", "part", "impacto", "defesa_rel", "uso", "gs90", "alertas"]].round(3).to_sql("indice_jogador", con, if_exists="replace", index=False)
+    a[["jogador_id", "nome", "temporada", "clube", "funcao", "grupo", "min", "indice", "g", "a", "pg", "part", "impacto", "defesa_rel", "uso", "gs90", "ds90", "alertas"] + [c for c in a.columns if c.startswith("p_")]].round(3).to_sql("indice_jogador", con, if_exists="replace", index=False)
     (ROOT / "relatorios" / "historias_jogadores.md").write_text(
         "# Histórias dos jogadores da Série A\n\nGerado por `scripts/historias.py` (eventos lance a lance e escalações da ESPN, transferências do Transfermarkt). "
         "Foco no Palmeiras, depois Flamengo e Corinthians. Gráficos nas cores dos clubes.\n\n" + "\n\n".join(s) + "\n")

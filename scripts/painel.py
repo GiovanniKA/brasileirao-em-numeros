@@ -19,7 +19,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(os.environ.get("BRASILEIRAO_DB", ROOT / "data" / "brasileirao.db"))
 
-    s = pd.read_sql("""SELECT s.clube, c.posicao, s.pontos_hoje, s.jogos_restantes, s.pontos_medio,
+    s = pd.read_sql("""SELECT s.clube, c.posicao, s.pontos_hoje, c.jogos, s.jogos_restantes, s.pontos_medio,
                               s.pontos_p5, s.pontos_p95, s.pos_p5, s.pos_p95, s.titulo, s.top4, s.top5, s.top6, s.rebaixamento,
                               s.lib_direta, s.lib_pre, s.lib_total
                        FROM simulacao s JOIN classificacao c ON c.clube = s.clube AND c.temporada = s.temporada

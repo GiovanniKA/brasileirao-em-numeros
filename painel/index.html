@@ -107,6 +107,14 @@
   .bn-meus input { width: 18px; height: 18px; accent-color: var(--bn-acc); margin: 0; }
   .bn-btn { border: 0; border-radius: 999px; padding: 8px 16px; min-height: 36px; font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; background: rgba(118, 118, 128, 0.12); color: var(--bn-acc); }
   .bn-cob td:first-child { font-weight: 600; }
+  .bn-t th.bn-ord { cursor: pointer; user-select: none; }
+  .bn-t th.bn-ord:hover { color: var(--bn-label); }
+  .bn-t th[aria-sort="descending"]::after { content: " ↓"; color: var(--bn-acc); }
+  .bn-t th[aria-sort="ascending"]::after { content: " ↑"; color: var(--bn-acc); }
+  .bn-link { border: 0; background: none; padding: 0; font: inherit; color: var(--bn-acc); cursor: pointer; text-align: left; }
+  .bn-link:hover { text-decoration: underline; }
+  .bn-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: var(--bn-label2); margin-top: 6px; }
+  .bn-leg i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
   @media print { .bn [data-secao][hidden] { display: flex !important; } .bn [data-secao] { break-before: page; } .bn-abas { display: none; } }
 </style>
 
@@ -124,6 +132,7 @@
       <button class="bn-aba" role="tab" data-aba="times" aria-selected="false">Times</button>
       <button class="bn-aba" role="tab" data-aba="temporadas" aria-selected="false">Temporadas</button>
       <button class="bn-aba" role="tab" data-aba="jogadores" aria-selected="false">Jogadores</button>
+      <button class="bn-aba" role="tab" data-aba="copas" aria-selected="false">Copas</button>
       <button class="bn-aba" role="tab" data-aba="epocas" aria-selected="false">Épocas</button>
       <button class="bn-aba" role="tab" data-aba="modelo" aria-selected="false">Modelo</button>
       <button class="bn-aba" role="tab" data-aba="meus" aria-selected="false">Meus times</button>
@@ -143,7 +152,7 @@
       <div class="bn-scroll">
         <table class="bn-t" data-source="sim" data-row-key="clube" aria-label="Simulação 2026">
           <thead><tr>
-            <th data-field="posicao" class="n">#</th><th data-field="clube">Clube</th><th data-field="pontos_hoje" class="n">Pts</th>
+            <th data-field="posicao" class="n">#</th><th data-field="clube">Clube</th><th data-field="pontos_hoje" class="n">Pts</th><th data-field="jogos" class="n">J</th>
             <th data-field="pontos_medio" class="n">Projeção</th><th>Faixa de pontos</th><th>Posição provável</th>
             <th data-field="titulo">Título</th><th data-field="top4">G4</th><th data-field="lib_direta">Liberta direta</th><th data-field="lib_pre">Pré-Liberta</th><th data-field="rebaixamento">Cai</th>
           </tr></thead>
@@ -273,6 +282,158 @@
   <!-- ===================== JOGADORES ===================== -->
   <section class="bn-sec" id="jogadores" data-secao hidden>
     <h2 class="bn-h2">Jogadores</h2>
+    <div class="bn-seg bn-sub" role="group" aria-label="Seção de jogadores">
+      <button type="button" data-sub-bt="ficha" aria-pressed="true">Ficha</button>
+      <button type="button" data-sub-bt="ranking" aria-pressed="false">Ranking</button>
+      <button type="button" data-sub-bt="detalhe" aria-pressed="false">Detalhado</button>
+      <button type="button" data-sub-bt="comparar" aria-pressed="false">Comparar</button>
+      <button type="button" data-sub-bt="elencos" aria-pressed="false">Elencos 2026</button>
+      <button type="button" data-sub-bt="mercado" aria-pressed="false">Mercado</button>
+    </div>
+
+    <!-- FICHA -->
+    <div class="bn-sec" data-sub="ficha">
+      <div class="bn-linha">
+        <input class="bn-busca" type="search" id="bn-ficha" list="dl-jogadores" placeholder="Buscar jogador" aria-label="Buscar jogador para a ficha" autocomplete="off">
+        <datalist id="dl-jogadores" data-draw="dl-jogadores" data-source="jog_info"></datalist>
+        <span class="bn-rot">Qualquer jogador com minutos na Série A desde 2006</span>
+      </div>
+      <div id="ficha-topo">
+        <p class="bn-lede" data-draw="ficha-nome">—</p>
+        <p class="bn-nota" data-draw="ficha-dados" data-source="jog_info"></p>
+      </div>
+      <div class="bn-kpis" data-draw="ficha-kpis" data-source="fichas"></div>
+      <div class="bn-grid2">
+        <div class="bn-card" id="ficha-indice">
+          <div class="bn-cab"><h3 class="bn-h3">Índice por temporada</h3><span class="bn-data">Série A, 2008 até <span data-draw="d-f1">—</span>, temporadas com 900+ minutos · cor do clube</span></div>
+          <div class="bn-chart" data-draw="ficha-graf" data-source="fichas"></div>
+        </div>
+        <div class="bn-card" id="ficha-perfil">
+          <div class="bn-cab"><h3 class="bn-h3">Perfil contra os do mesmo papel</h3><span class="bn-data" data-draw="ficha-perfil-ano">—</span></div>
+          <div class="bn-chart" data-draw="ficha-radar" data-source="fichas"></div>
+          <p class="bn-nota" style="margin-top: 6px">Percentil: 80 quer dizer melhor que 80% dos jogadores do mesmo papel naquele ano. Gols sofridos e cartões já estão invertidos (mais alto = melhor).</p>
+        </div>
+      </div>
+      <div class="bn-card" id="ficha-carreira">
+        <div class="bn-cab"><h3 class="bn-h3">Carreira na Série A</h3><span class="bn-data">2006 até <span data-draw="d-f2">—</span></span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="fichas" data-row-key="jogador_id,temporada,clube" aria-label="Carreira na Série A">
+            <thead><tr><th data-field="temporada" class="n">Ano</th><th data-field="clube">Clube</th><th data-field="funcao">Papel</th><th data-field="jogos" class="n">J</th><th data-field="titular" class="n">Tit.</th>
+              <th data-field="minutos" class="n">Min</th><th data-field="gols" class="n">G</th><th data-field="assistencias" class="n">A</th><th data-field="pg" class="n">Pontos gerados</th><th data-field="ds90" class="n">Desarmes/90</th><th data-field="impacto" class="n">Impacto</th><th data-field="indice" class="n">Índice</th></tr></thead>
+            <tbody data-draw="ficha-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bn-card" id="ficha-detalhe" data-draw="ficha-detalhe" data-source="detalhe"></div>
+      <div class="bn-grid2">
+        <div class="bn-card" id="ficha-mapa">
+          <div class="bn-cab"><h3 class="bn-h3">De onde saíram os gols</h3><span class="bn-data">Série A, 2010 em diante, sem pênaltis · círculo maior = gol que valeu mais pontos</span></div>
+          <div class="bn-chart" data-draw="ficha-mapa" data-source="gols_mapa"></div>
+        </div>
+        <div class="bn-card" id="ficha-copas">
+          <div class="bn-cab"><h3 class="bn-h3">Nas outras competições</h3><span class="bn-data">ESPN, 2007 até <span data-draw="d-f3">—</span></span></div>
+          <div class="bn-scroll">
+            <table class="bn-t" data-source="fichas_copas" data-row-key="jogador_id,temporada,competicao,clube" aria-label="Outras competições">
+              <thead><tr><th data-field="competicao">Competição</th><th>Anos</th><th data-field="jogos" class="n">J</th><th data-field="minutos" class="n">Min</th><th data-field="gols" class="n">G</th><th data-field="assistencias" class="n">A</th></tr></thead>
+              <tbody data-draw="ficha-copas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETALHADO -->
+    <div class="bn-sec" data-sub="detalhe" hidden>
+      <div class="bn-linha">
+        <div class="bn-seg" role="group" aria-label="Ano dos dados detalhados">
+          <button type="button" data-dano="2026" aria-pressed="true">2026</button>
+          <button type="button" data-dano="2024" aria-pressed="false">2024</button>
+        </div>
+        <div class="bn-seg" role="group" aria-label="Papel no detalhado">
+          <button type="button" data-dpos="Atacante" aria-pressed="false">Atacantes</button>
+          <button type="button" data-dpos="Meia" aria-pressed="false">Meias</button>
+          <button type="button" data-dpos="Volante" aria-pressed="false">Volantes</button>
+          <button type="button" data-dpos="Lateral" aria-pressed="false">Laterais</button>
+          <button type="button" data-dpos="Zagueiro" aria-pressed="true">Zagueiros</button>
+          <button type="button" data-dpos="Goleiro" aria-pressed="false">Goleiros</button>
+        </div>
+      </div>
+      <div class="bn-card" id="detalhe-ranking">
+        <div class="bn-cab"><h3 class="bn-h3">Índice detalhado: o que o jogador faz em campo</h3><span class="bn-data" data-draw="det-fonte">—</span></div>
+        <p class="bn-nota" style="margin-bottom: 8px" data-draw="det-pesos"></p>
+        <div class="bn-scroll"><table class="bn-t" data-source="detalhe" data-row-key="jogador_id,temporada" aria-label="Índice detalhado"><thead data-draw="det-cab"></thead><tbody data-draw="det-tabela"></tbody></table></div>
+        <p class="bn-nota" style="margin-top: 10px">Valores por 90 minutos, salvo porcentagens e nota. Dados de repositórios públicos de terceiros (Sofascore para 2026, coletado até 13/10; FBref para 2024), ligados aos nossos jogadores pelo nome e clube. Papel e minutos mínimos: 600 em 2026, 900 em 2024. Clique num nome para abrir a ficha.</p>
+      </div>
+    </div>
+
+    <!-- COMPARAR -->
+    <div class="bn-sec" data-sub="comparar" hidden>
+      <div class="bn-linha">
+        <input class="bn-busca" type="search" id="bn-cmp-a" list="dl-jogadores" placeholder="Jogador 1" aria-label="Primeiro jogador" autocomplete="off">
+        <input class="bn-busca" type="search" id="bn-cmp-b" list="dl-jogadores" placeholder="Jogador 2" aria-label="Segundo jogador" autocomplete="off">
+      </div>
+      <div class="bn-grid2">
+        <div class="bn-card" id="cmp-radar">
+          <div class="bn-cab"><h3 class="bn-h3">Perfil lado a lado</h3><span class="bn-data">Percentis médios da carreira na Série A, ponderados pelos minutos (2008 em diante)</span></div>
+          <div class="bn-chart" data-draw="cmp-radar" data-source="fichas"></div>
+        </div>
+        <div class="bn-card" id="cmp-tabela">
+          <div class="bn-cab"><h3 class="bn-h3">Números da carreira</h3><span class="bn-data">Série A, 2006 até <span data-draw="d-c1">—</span></span></div>
+          <div class="bn-scroll" data-draw="cmp-tabela" data-source="fichas"></div>
+          <p class="bn-nota" style="margin-top: 8px">Compare jogadores do mesmo papel: um zagueiro e um atacante são medidos em coisas diferentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELENCOS 2026 -->
+    <div class="bn-sec" data-sub="elencos" hidden>
+      <div class="bn-linha">
+        <input class="bn-busca" type="search" id="bn-elenco" list="dl-clubes26" placeholder="Buscar clube" aria-label="Clube do elenco" autocomplete="off">
+        <datalist id="dl-clubes26" data-draw="dl-clubes26" data-source="rodizio"></datalist>
+      </div>
+      <div class="bn-kpis" data-draw="elenco-kpis" data-source="rodizio"></div>
+      <div class="bn-card" id="elenco-tabela">
+        <div class="bn-cab"><h3 class="bn-h3">Quem joga</h3><span class="bn-data">Série A 2026, dados até <span data-draw="d-e1">—</span> · em ordem de minutos</span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="elenco26" data-row-key="clube,jogador_id" aria-label="Elenco 2026">
+            <thead><tr><th data-field="nome">Jogador</th><th data-field="idade" class="n">Idade</th><th data-field="funcao">Papel</th><th data-field="jogos" class="n">J</th><th data-field="titular" class="n">Tit.</th>
+              <th data-field="minutos" class="n">Min</th><th data-field="uso">Uso</th><th data-field="gols" class="n">G</th><th data-field="assistencias" class="n">A</th><th data-field="impacto" class="n">Impacto</th><th data-field="indice" class="n">Índice</th><th data-field="alertas"><span class="bn-rot">Aviso</span></th></tr></thead>
+            <tbody data-draw="elenco-tabela"></tbody>
+          </table>
+        </div>
+        <p class="bn-nota" style="margin-top: 10px">Uso: fração dos minutos do time. Impacto: pontos por jogo com ele (45+ min) menos sem ele. Índice só para quem passou de 900 minutos. Clique num nome para abrir a ficha.</p>
+      </div>
+      <div class="bn-card" id="elenco-dep">
+        <div class="bn-cab"><h3 class="bn-h3">De quem o time depende</h3><span class="bn-data">Participação de cada jogador nos gols do time (gols + assistências), 2026</span></div>
+        <div class="bn-chart" data-draw="elenco-dep" data-source="elenco26"></div>
+      </div>
+    </div>
+
+    <!-- MERCADO -->
+    <div class="bn-sec" data-sub="mercado" hidden>
+      <div class="bn-linha">
+        <input class="bn-busca" type="search" id="bn-merc" list="dl-mclubes" placeholder="Todos os clubes" aria-label="Clube comprador" autocomplete="off">
+        <datalist id="dl-mclubes" data-draw="dl-mclubes" data-source="mercado"></datalist>
+      </div>
+      <div class="bn-card" id="mercado-tabela">
+        <div class="bn-cab"><h3 class="bn-h3">Contratações e o que renderam</h3><span class="bn-data">Valores do Transfermarkt (milhões de euros, 0,5+), desempenho na Série A pelo clube que comprou</span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="mercado" data-row-key="jogador_id,clube,data" aria-label="Contratações">
+            <thead><tr><th data-field="nome">Jogador</th><th data-field="de_clube">De</th><th data-field="clube">Para</th><th data-field="ano" class="n">Ano</th><th data-field="valor_mi" class="n">€ mi</th>
+              <th data-field="temporadas" class="n">Temp.</th><th data-field="minutos" class="n">Min</th><th data-field="gols" class="n">G</th><th data-field="assistencias" class="n">A</th><th data-field="indice_medio" class="n">Índice</th><th data-field="pontos_gerados" class="n">Pontos</th></tr></thead>
+            <tbody data-draw="mercado-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bn-card" id="mercado-graf">
+        <div class="bn-cab"><h3 class="bn-h3">Valor pago × índice no clube novo</h3><span class="bn-data">Cada ponto é uma contratação com 900+ minutos depois de chegar · cor do clube comprador</span></div>
+        <div class="bn-chart" data-draw="mercado-graf" data-source="mercado"></div>
+        <p class="bn-nota" style="margin-top: 6px">Acima e à esquerda: rendeu muito e custou pouco. Abaixo e à direita: custou caro e rendeu pouco.</p>
+      </div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="bn-sec" data-sub="ranking" hidden>
     <div class="bn-linha">
       <div class="bn-seg" role="group" aria-label="Papel">
         <button type="button" data-pos="Atacante" aria-pressed="true">Atacantes</button>
@@ -316,6 +477,66 @@
             <tbody data-draw="duplas-tabela"></tbody>
           </table>
         </div>
+      </div>
+    </div>
+    </div>
+    <p class="bn-nota">Passes, dribles, desarmes, duelos e mapa de calor por jogador não estão nos dados: veja "Dados" na aba Modelo para o que falta e como trazer.</p>
+  </section>
+
+  <!-- ===================== COPAS ===================== -->
+  <section class="bn-sec" id="copas" data-secao hidden>
+    <h2 class="bn-h2">Outras competições</h2>
+    <div class="bn-seg" role="group" aria-label="Competição">
+      <button type="button" data-comp="Libertadores" aria-pressed="true">Libertadores</button>
+      <button type="button" data-comp="Copa do Brasil" aria-pressed="false">Copa do Brasil</button>
+      <button type="button" data-comp="Sul-Americana" aria-pressed="false">Sul-Americana</button>
+      <button type="button" data-comp="Série B" aria-pressed="false">Série B</button>
+      <button type="button" data-comp="Paulista" aria-pressed="false">Paulista</button>
+      <button type="button" data-comp="Carioca" aria-pressed="false">Carioca</button>
+      <button type="button" data-comp="Mineiro" aria-pressed="false">Mineiro</button>
+      <button type="button" data-comp="Gaúcho" aria-pressed="false">Gaúcho</button>
+      <button type="button" data-comp="Copa do Nordeste" aria-pressed="false">Nordeste</button>
+    </div>
+    <p class="bn-nota" data-draw="copa-nota"></p>
+    <div class="bn-grid2">
+      <div class="bn-card" id="copa-campeoes">
+        <div class="bn-cab"><h3 class="bn-h3">Campeões</h3><span class="bn-data" data-draw="copa-periodo">—</span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="copa_camp" data-row-key="competicao,temporada" aria-label="Campeões">
+            <thead><tr><th data-field="temporada" class="n">Ano</th><th data-field="campeao">Campeão</th><th data-field="vice">Vice</th><th data-field="final">Final</th></tr></thead>
+            <tbody data-draw="copa-campeoes"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bn-card" id="copa-clubes">
+        <div class="bn-cab"><h3 class="bn-h3">Clubes brasileiros na competição</h3><span class="bn-data">Somando todas as edições nos dados · títulos, finais e aproveitamento</span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="copa_clubes" data-row-key="competicao,clube" aria-label="Clubes na competição">
+            <thead><tr><th data-field="clube">Clube</th><th data-field="titulos" class="n">Títulos</th><th data-field="finais" class="n">Finais</th><th data-field="temporadas" class="n">Edições</th><th data-field="jogos" class="n">J</th><th data-field="aproveitamento" class="n">Aproveit. %</th></tr></thead>
+            <tbody data-draw="copa-clubes"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="bn-linha">
+      <input class="bn-busca" type="search" id="bn-copa-clube" list="dl-copa-clubes" placeholder="Buscar clube" aria-label="Clube na competição" autocomplete="off">
+      <datalist id="dl-copa-clubes" data-draw="dl-copa-clubes" data-source="copa_clubes"></datalist>
+      <input class="bn-busca curta" type="search" id="bn-copa-ano" list="dl-copa-anos" placeholder="Ano" aria-label="Ano da competição" autocomplete="off" inputmode="numeric">
+      <datalist id="dl-copa-anos" data-draw="dl-copa-anos" data-source="copa_jogos"></datalist>
+    </div>
+    <div class="bn-grid2">
+      <div class="bn-card" id="copa-jogos">
+        <div class="bn-cab"><h3 class="bn-h3" data-draw="copa-jogos-tit">—</h3><span class="bn-data">Dados até <span data-draw="d-cp">—</span></span></div>
+        <div class="bn-scroll">
+          <table class="bn-t" data-source="copa_jogos" aria-label="Jogos do clube">
+            <thead><tr><th data-field="data">Data</th><th data-field="fase">Fase</th><th data-field="mandante">Jogo</th><th data-field="placar">Placar</th></tr></thead>
+            <tbody data-draw="copa-jogos"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bn-card" id="copa-art">
+        <div class="bn-cab"><h3 class="bn-h3">Artilheiros do ano</h3><span class="bn-data">Só os jogos de clubes brasileiros que estão nos dados</span></div>
+        <div class="bn-scroll" data-draw="copa-art" data-source="copa_art"></div>
       </div>
     </div>
   </section>
@@ -417,7 +638,8 @@
               <tr><td>Série B, Copa do Brasil, Libertadores, Sul-Americana, estaduais</td><td>2007–2026 (Série B desde 2008)</td><td>ESPN</td><td>Elo de todas as competições, finais</td></tr>
               <tr><td>Transferências e valor de mercado</td><td>vários</td><td>Transfermarkt</td><td>custo-benefício</td></tr>
               <tr><td>Odds</td><td>vários</td><td>football-data.co.uk e ESPN (DraftKings)</td><td>régua de comparação</td></tr>
-              <tr><td>Passes, dribles, desarmes, duelos, erros e mapa de calor por jogador</td><td>não temos</td><td>existem no Sofascore (2016–2026 completo, 2015 parcial)</td><td>bloqueado: o site impede coleta automática</td></tr>
+              <tr><td>Desarmes, finalizações, faltas, defesas e passes errados por jogador (scouts do Cartola FC)</td><td>2014–2026, sem 2021 (passe errado até 2019)</td><td>repositório público caRtola (licença MIT)</td><td>índice (zagueiro, lateral, volante), ficha</td></tr>
+              <tr><td>Passes, dribles, desarmes, duelos, erros e nota por jogador</td><td>2026 (até 13/10) e 2024</td><td>repositórios públicos no GitHub: Sofascore 2026 (wiUl) e FBref 2024 (azziromulo, eduardopfbp); sem licença declarada, uso pessoal</td><td>índice detalhado, ficha</td></tr>
             </tbody>
           </table>
         </div>
@@ -487,9 +709,9 @@
             <tbody>
               <tr><td>Atacante</td><td>gols (2), pontos gerados (1,5), assistências, chutes no alvo, conversão sem pênaltis, participação nos gols do time, impacto (1 cada), faltas sofridas (0,5)</td></tr>
               <tr><td>Meia</td><td>assistências (2), gols (1,5), pontos gerados, faltas sofridas, participação, impacto (1 cada), chutes (0,5), cartões (−0,5)</td></tr>
-              <tr><td>Volante</td><td>impacto e defesa relativa (1,5 cada), poucos gols sofridos em campo, uso (1 cada), assistências (0,75), gols e faltas sofridas (0,5), cartões (−0,75)</td></tr>
-              <tr><td>Lateral</td><td>assistências (1,25), defesa relativa, poucos gols sofridos, impacto (1 cada), uso (0,75), faltas sofridas (0,5), gols (0,25), cartões (−0,5)</td></tr>
-              <tr><td>Zagueiro</td><td>poucos gols sofridos em campo (2), defesa relativa e impacto (1,5 cada), uso (1), gols (0,75), cartões (−0,75), faltas (−0,25)</td></tr>
+              <tr><td>Volante</td><td>desarmes por 90 do Cartola, impacto e defesa relativa (1,5 cada), passes errados (−0,5, até 2019), poucos gols sofridos em campo, uso (1 cada), assistências (0,75), gols e faltas sofridas (0,5), cartões (−0,75)</td></tr>
+              <tr><td>Lateral</td><td>assistências (1,25), desarmes por 90 do Cartola (1), defesa relativa, poucos gols sofridos, impacto (1 cada), uso (0,75), faltas sofridas (0,5), gols (0,25), cartões (−0,5)</td></tr>
+              <tr><td>Zagueiro</td><td>poucos gols sofridos em campo (2), desarmes por 90 do Cartola (1), defesa relativa e impacto (1,5 cada), uso (1), gols (0,75), cartões (−0,75), faltas (−0,25)</td></tr>
               <tr><td>Goleiro</td><td>% de defesas (2), poucos gols sofridos (1,5), impacto (1), uso (0,5)</td></tr>
             </tbody>
           </table>
@@ -539,14 +761,14 @@
 
 <script>
   window.bn = window.bn || {};
-  bn.estado = { clube: 'Palmeiras', ano: null, jogos: '', pos: 'Atacante', jnome: '', jclube: '', jano: '', era: '2022–2026', meusFiltro: '' };
+  bn.estado = { clube: 'Palmeiras', ano: null, jogos: '', pos: 'Atacante', jnome: '', jclube: '', jano: '', era: '2022–2026', meusFiltro: '', sub: 'ficha', ficha: null, cmpA: null, cmpB: null, elenco: 'Palmeiras', merc: '', comp: 'Libertadores', copaClube: 'Palmeiras', copaAno: '' };
   // ---------------- meus times (só neste navegador)
   bn.lerMeus = () => { try { const v = JSON.parse(localStorage.getItem('bn-meus') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   bn.meus = bn.lerMeus();
   bn.foco = (c) => bn.meus.includes(c);
   bn.salvarMeus = () => { try { localStorage.setItem('bn-meus', JSON.stringify(bn.meus)); } catch (e) { /* sem armazenamento: vale só nesta visita */ } };
   bn.redesenhar = (lista) => lista.forEach((x) => dash.draw(x));
-  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista'];
+  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista', 'copa-clubes', 'copa-campeoes'];
 
   bn.pct = (v) => { const n = +v; if (v === null || v === '' || Number.isNaN(n)) return '–'; if (n > 0 && n < 0.1) return '<0,1%'; if (n > 99.9 && n < 100) return '>99,9%'; return d3.format('.1f')(n).replace('.', ',') + '%'; };
   bn.dec = (v, k = 1) => (v === null || v === '' || Number.isNaN(+v)) ? '–' : d3.format('.' + k + 'f')(+v).replace('.', ',').replace('-', '−');
@@ -567,6 +789,22 @@
   bn.ordAlfa = (a, b) => bn.nome(a).localeCompare(bn.nome(b), 'pt-BR');
   bn.td = (txt, num, cls) => { const td = document.createElement('td'); td.textContent = txt; if (num) td.className = 'n'; if (cls) td.classList.add(cls); return td; };
   bn.tdClube = (clube) => { const td = document.createElement('td'); const s = document.createElement('span'); s.className = 'bn-dot'; s.style.background = bn.cor(clube); td.append(s, document.createTextNode(bn.nome(clube))); return td; };
+  // ordenar tabelas: clique no título da coluna ordena do maior para o menor; clicar de novo inverte
+  bn.ordem = {};
+  bn.num = (t) => { const s = String(t ?? '').trim(); if (!/\d/.test(s) || /[a-zA-ZÀ-ú]{3,}/.test(s.replace(/º|pts|mi/g, ''))) return null;
+    const n = parseFloat(s.replace(/\./g, '').replace(',', '.').replace('−', '-').replace(/[^0-9.\-]/g, '')); return Number.isNaN(n) ? null : n; };
+  bn.compara = (a, b) => { const x = bn.num(a), y = bn.num(b); if (x !== null && y !== null) return x - y; if (x === null && y !== null) return -1; if (x !== null && y === null) return 1; return String(a).localeCompare(String(b), 'pt-BR'); };
+  bn.ordenarDom = (tb, name) => { const st = bn.ordem[name]; if (!st) return; const rs = [...tb.rows]; if (rs.length < 2 || rs[0].cells.length <= st.col) return;
+    const v = (r) => { const c = r.cells[st.col]; return c ? c.textContent.replace('–', '') : ''; };
+    rs.sort((a, b) => { const va = v(a), vb = v(b); if (va === '' && vb !== '') return 1; if (vb === '' && va !== '') return -1; return st.dir === 'desc' ? bn.compara(vb, va) : bn.compara(va, vb); }); tb.append(...rs); };
+  bn.porCampo = (name, rows, campos) => { const st = bn.ordem[name]; const f = st && campos[st.col]; if (!f) return rows;
+    const vazio = (x) => x === '' || x == null; return rows.slice().sort((a, b) => { if (vazio(a[f]) && !vazio(b[f])) return 1; if (vazio(b[f]) && !vazio(a[f])) return -1; const c = bn.compara(a[f], b[f]); return st.dir === 'desc' ? -c : c; }); };
+  bn.ligarOrdem = (thead, name) => { const ths = [...thead.querySelectorAll('th')]; ths.forEach((th, i) => { th.tabIndex = 0; th.classList.add('bn-ord');
+    const st0 = bn.ordem[name]; th.setAttribute('aria-sort', st0 && st0.col === i ? (st0.dir === 'desc' ? 'descending' : 'ascending') : 'none');
+    const f = () => { const st = bn.ordem[name]; bn.ordem[name] = st && st.col === i ? { col: i, dir: st.dir === 'desc' ? 'asc' : 'desc' } : { col: i, dir: 'desc' };
+      ths.forEach((x, j) => x.setAttribute('aria-sort', j === i ? (bn.ordem[name].dir === 'desc' ? 'descending' : 'ascending') : 'none')); dash.draw(name); };
+    th.addEventListener('click', f); th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); }); };
+  bn.draw = (name, fn) => dash.draw(name, (el) => { fn(el); if (el.tagName === 'TBODY') bn.ordenarDom(el, name); });
   bn.falha = (el, st) => { el.replaceChildren(); const p = document.createElement('p'); p.className = 'bn-falha'; p.textContent = st === 'loading' ? '—' : 'Não foi possível carregar este gráfico.'; el.append(p); };
   bn.tip = (el) => d3.select(el).append('div').attr('class', 'bn-tip').style('display', 'none');
   bn.posTip = (el, tip, px, py) => { const tw = tip.node().offsetWidth, cw = el.clientWidth; tip.style('left', Math.min(cw - tw - 4, Math.max(4, px + 12)) + 'px').style('top', Math.max(0, py - 10) + 'px'); };
@@ -638,6 +876,7 @@
   document.querySelectorAll('#bn-meus-busca').forEach((el) => el.addEventListener('input', () => { bn.estado.meusFiltro = el.value.trim().toLowerCase(); dash.draw('meus-lista'); }));
   document.querySelectorAll('#bn-meus-limpar').forEach((el) => el.addEventListener('click', () => { bn.meus = []; bn.salvarMeus(); bn.redesenhar(bn.DEP_MEUS); }));
 
+  document.querySelectorAll('table.bn-t').forEach((t) => { const tb = t.querySelector('tbody[data-draw]'); const th = t.querySelector('thead:not([data-draw])'); if (tb && th) bn.ligarOrdem(th, tb.dataset.draw); });
   // ---------------- topo e datas
   const txt = (name, id, field, row, fmt) => dash.draw(name, (el) => { const d = dash.data(id); el.textContent = d.status === 'ok' && d.data[row] ? fmt(d.data[row][field]) : '—'; });
   txt('meta-n', 'meta', 'n_simulacoes', 0, bn.int); txt('meta-jogos', 'meta', 'jogos_disputados', 0, bn.int); txt('meta-resto', 'meta', 'jogos_restantes', 0, bn.int);
@@ -660,7 +899,7 @@
       c.append(a, v, t); return c;
     }));
   });
-  dash.draw('sim-tabela', (tb) => {
+  bn.draw('sim-tabela', (tb) => {
     const d = dash.data('sim');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => {
@@ -669,7 +908,7 @@
       if (+r.posicao >= 17) tr.classList.add('bn-z4'); else if (+r.posicao <= 5) tr.classList.add('bn-lib');
       const pos = bn.td(r.posicao, true, 'bn-pos');
       const p5 = +r.pos_p5, p95 = +r.pos_p95;
-      tr.append(pos, bn.tdClube(r.clube), bn.td(r.pontos_hoje, true), bn.td(bn.dec(r.pontos_medio), true),
+      tr.append(pos, bn.tdClube(r.clube), bn.td(r.pontos_hoje, true), bn.td(r.jogos, true), bn.td(bn.dec(r.pontos_medio), true),
         bn.td(`${bn.int(r.pontos_p5)}–${bn.int(r.pontos_p95)}`, false, 'fx'), bn.td(p5 === p95 ? `${p5}º` : `${p5}º a ${p95}º`, false, 'fx'));
       [['titulo', 'var(--bn-ok)'], ['top4', 'var(--bn-acc)'], ['lib_direta', 'var(--bn-acc)'], ['lib_pre', 'var(--bn-acc)'], ['rebaixamento', 'var(--bn-bad)']].forEach(([f, c]) => {
         const td = document.createElement('td'); td.className = 'bn-bar';
@@ -704,7 +943,7 @@
     const rows = d.data.filter((r) => +r.prob >= 0.05).map((r) => ({ rot: `até o ${r.ate_posicao}º`, v: +r.prob, cor: 'var(--bn-acc)', tip: [`A zona vai até o ${r.ate_posicao}º`, `em ${bn.pct(r.prob)} das simulações`] }));
     bn.barras(el, rows, bn.pct, 'Chance de a zona da Libertadores ir até cada posição');
   });
-  dash.draw('finais-tabela', (tb) => {
+  bn.draw('finais-tabela', (tb) => {
     const d = dash.data('finais');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.competicao);
@@ -713,7 +952,7 @@
   dash.draw('finais-nota', (el) => {
     const d = dash.data('finais');
     const e = d.status === 'ok' ? d.data.map((r) => r.estimado).filter(Boolean) : [];
-    el.textContent = e.length ? 'Força estimada: ' + e.join('; ') + '.' : '';
+    el.textContent = e.length ? e.join('; ') + '.' : '';
   });
   dash.draw('dif-grafico', (el) => {
     const d = dash.data('dif_resto'), s = dash.data('sim');
@@ -723,7 +962,7 @@
       .map((r) => ({ rot: `${pos.get(r.clube)}º ${bn.nome(r.clube)}`, v: +r.dificuldade_media, cor: bn.cor(r.clube), tip: [bn.nome(r.clube), `dificuldade média ${bn.dec(r.dificuldade_media)} em ${r.jogos} jogo(s)`] }));
     bn.barras(el, rows, (v) => bn.dec(v), 'Dificuldade média dos jogos que faltam, por clube');
   });
-  dash.draw('prev-tabela', (tb) => {
+  bn.draw('prev-tabela', (tb) => {
     const d = dash.data('prev');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const so = bn.estado.jogos === 'meus';
@@ -847,7 +1086,7 @@
         tip.style('display', null).selectAll('div').data(desc(p)).join('div').text((v) => v); bn.posTip(el, tip, (px / W) * el.clientWidth, 14); })
       .on('pointerleave', () => tip.style('display', 'none'));
   });
-  dash.draw('art-tabela', (tb) => {
+  bn.draw('art-tabela', (tb) => {
     const d = dash.data('art_total');
     if (d.status !== 'ok' || !d.data) { tb.replaceChildren(); return; }
     const rows = d.data.filter((r) => r.clube === bn.estado.clube).sort((a, b) => b.gols - a.gols).slice(0, 12);
@@ -896,7 +1135,7 @@
       k.append(a, v); return k;
     }));
   });
-  dash.draw('hist-tabela', (tb) => {
+  bn.draw('hist-tabela', (tb) => {
     const d = dash.data('hist');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rows = d.data.filter((r) => String(r.temporada) === bn.estado.ano).sort((a, b) => a.posicao - b.posicao);
@@ -906,14 +1145,14 @@
       tr.append(bn.td(r.posicao, true, 'bn-pos'), bn.tdClube(r.clube), bn.td(r.pontos, true), bn.td(r.jogos, true), bn.td(r.vitorias, true), bn.td(r.empates, true), bn.td(r.derrotas, true), bn.td(r.saldo, true), bn.td(bn.dec(r.aproveitamento), true));
       return tr; }));
   });
-  dash.draw('art-ano', (tb) => {
+  bn.draw('art-ano', (tb) => {
     const d = dash.data('art');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rows = d.data.filter((r) => String(r.temporada) === bn.estado.ano).sort((a, b) => b.gols - a.gols).slice(0, 10);
     tb.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.temporada, r.nome, r.clube].map(encodeURIComponent).join(',');
       tr.append(bn.td(r.nome), bn.tdClube(r.clube), bn.td(r.gols, true)); return tr; }));
   });
-  dash.draw('dest-ano', (tb) => {
+  bn.draw('dest-ano', (tb) => {
     const d = dash.data('indice');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rs = d.data.filter((r) => String(r.temporada) === bn.estado.ano);
@@ -940,12 +1179,12 @@
     Zagueiro: 'Zagueiros: poucos gols sofridos em campo (peso maior), defesa relativa, impacto, uso e gols; cartões e faltas contam contra.',
     Goleiro: 'Goleiros: % de defesas, poucos gols sofridos, impacto e uso.' };
   dash.draw('pesos-nota', (el) => { el.textContent = bn.PESOS[bn.estado.pos] + ' Os pesos completos estão na aba Modelo.'; });
-  dash.draw('indice-tabela', (tb) => {
+  bn.draw('indice-tabela', (tb) => {
     const d = dash.data('indice');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const e = bn.estado;
-    const rows = d.data.filter((r) => r.funcao === e.pos && (!e.jclube || r.clube === e.jclube) && (!e.jano || String(r.temporada) === e.jano) && (!e.jnome || String(r.nome).toLowerCase().includes(e.jnome)))
-      .sort((a, b) => +b.indice - +a.indice || +b.minutos - +a.minutos).slice(0, 25);
+    const rows = bn.porCampo('indice-tabela', d.data.filter((r) => r.funcao === e.pos && (!e.jclube || r.clube === e.jclube) && (!e.jano || String(r.temporada) === e.jano) && (!e.jnome || String(r.nome).toLowerCase().includes(e.jnome)))
+      .sort((a, b) => +b.indice - +a.indice || +b.minutos - +a.minutos), [null, 'nome', 'clube', 'temporada', 'indice', 'minutos', 'gols', 'assistencias', 'impacto', 'uso', null]).slice(0, 25);
     if (!rows.length) { const tr = document.createElement('tr'); const td = bn.td('Nenhum jogador neste filtro.'); td.colSpan = 11; tr.append(td); tb.replaceChildren(tr); return; }
     tb.replaceChildren(...rows.map((r, i) => { const tr = document.createElement('tr'); tr.dataset.key = [r.nome, r.temporada, r.clube].map(encodeURIComponent).join(',');
       if (bn.foco(r.clube)) tr.classList.add('bn-foco');
@@ -963,7 +1202,7 @@
       .map((r) => ({ rot: `${r.nome} (${bn.nome(r.clube)})`, v: +r.pontos, cor: bn.cor(r.clube), tip: [r.nome, `${bn.nome(r.clube)}, ${r.de}–${r.ate}`, `${r.pontos} pontos em ${r.gols} gols`, `${r.decisivos_fim} gols decisivos do 80' em diante`] }));
     bn.barras(el, rows, (v) => bn.int(v) + ' pts', 'Jogadores que mais geraram pontos com gols');
   });
-  dash.draw('duplas-tabela', (tb) => {
+  bn.draw('duplas-tabela', (tb) => {
     const d = dash.data('duplas');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rows = d.data.filter((r) => !bn.estado.jclube || r.clube === bn.estado.jclube).slice(0, 12);
@@ -971,8 +1210,345 @@
       tr.append(bn.td(r.dupla), bn.tdClube(r.clube), bn.td(r.gols, true), bn.td(r.pontos, true)); return tr; }));
   });
 
+  // ---------------- JOGADORES: sub-seções, ficha, comparador, elencos, mercado
+  bn.POSICAO = { 'Goalkeeper': 'Goleiro', 'Centre-Back': 'Zagueiro', 'Left-Back': 'Lateral esquerdo', 'Right-Back': 'Lateral direito', 'Defensive Midfield': 'Volante',
+    'Central Midfield': 'Meio-campo', 'Attacking Midfield': 'Meia', 'Left Midfield': 'Meia esquerda', 'Right Midfield': 'Meia direita', 'Left Winger': 'Ponta esquerda',
+    'Right Winger': 'Ponta direita', 'Centre-Forward': 'Centroavante', 'Second Striker': 'Segundo atacante' };
+  bn.abrirSub = (id) => {
+    bn.estado.sub = id;
+    document.querySelectorAll('[data-sub]').forEach((d) => { d.hidden = d.dataset.sub !== id; });
+    document.querySelectorAll('[data-sub-bt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.subBt === id)));
+  };
+  document.querySelectorAll('[data-sub-bt]').forEach((b) => b.addEventListener('click', () => bn.abrirSub(b.dataset.subBt)));
+  bn.rotJog = (r) => `${r.nome} · ${bn.nome(r.clube_principal)} ${r.de === r.ate ? r.de : r.de + '–' + r.ate}`;
+  bn.jogInfo = () => { const d = dash.data('jog_info'); return d.status === 'ok' ? d.data : []; };
+  bn.acharJog = (txt) => { const t = (txt || '').trim().toLowerCase(); if (!t) return null; const js = bn.jogInfo();
+    return js.find((r) => bn.rotJog(r).toLowerCase() === t) || js.filter((r) => r.nome.toLowerCase() === t).sort((a, b) => b.minutos_a - a.minutos_a)[0] || null; };
+  bn.FICHA = ['ficha-detalhe', 'ficha-nome', 'ficha-dados', 'ficha-kpis', 'ficha-graf', 'ficha-radar', 'ficha-perfil-ano', 'ficha-tabela', 'ficha-mapa', 'ficha-copas'];
+  bn.verFicha = (id) => { bn.estado.ficha = String(id); bn.abrirSub('ficha'); document.querySelectorAll('#bn-ficha').forEach((el) => { const r = bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.ficha); el.value = r ? bn.rotJog(r) : ''; }); bn.redesenhar(bn.FICHA); };
+  const buscaJog = (id, fn) => document.querySelectorAll('#' + id).forEach((el) => {
+    const ap = () => { const r = bn.acharJog(el.value); if (r) { fn(String(r.jogador_id)); el.blur(); } };
+    el.addEventListener('change', ap); el.addEventListener('input', () => { if (el.list && [...el.list.options].some((o) => o.value === el.value)) ap(); });
+  });
+  buscaJog('bn-ficha', (id) => { bn.estado.ficha = id; bn.redesenhar(bn.FICHA); });
+  buscaJog('bn-cmp-a', (id) => { bn.estado.cmpA = id; bn.redesenhar(['cmp-radar', 'cmp-tabela']); });
+  buscaJog('bn-cmp-b', (id) => { bn.estado.cmpB = id; bn.redesenhar(['cmp-radar', 'cmp-tabela']); });
+  busca('bn-elenco', (el) => { const d = dash.data('rodizio'); const c = d.status === 'ok' ? bn.deNome(el.value, d.data.map((r) => r.clube)) : null; if (c) { bn.estado.elenco = c; bn.redesenhar(['elenco-kpis', 'elenco-tabela', 'elenco-dep']); el.blur(); } });
+  busca('bn-merc', (el) => { const d = dash.data('mercado'); const v = (el.value || '').trim(); const c = v === '' ? '' : (d.status === 'ok' ? bn.deNome(v, d.data.map((r) => r.clube)) : null); if (c != null) { bn.estado.merc = c; bn.redesenhar(['mercado-tabela', 'mercado-graf']); } });
+  bn.estado.dano = '2026'; bn.estado.dpos = 'Zagueiro';
+  ['d-f1', 'd-f2', 'd-f3', 'd-c1', 'd-e1', 'd-cp'].forEach((n) => dash.draw(n, (el) => { const m = bn.meta(); el.textContent = m ? bn.data(m.dados_ate) : '—'; }));
+
+  dash.draw('dl-jogadores', (dl) => {
+    const js = bn.jogInfo().slice().sort((a, b) => b.minutos_a - a.minutos_a);
+    dl.replaceChildren(...js.map((r) => new Option(bn.rotJog(r))));
+    if (!bn.estado.ficha && js.length) {  // começa no jogador do Palmeiras com mais minutos em 2026
+      const f = dash.data('fichas');
+      const p = f.status === 'ok' ? f.data.filter((r) => r.clube === 'Palmeiras' && +r.temporada === 2026).sort((a, b) => b.minutos - a.minutos)[0] : null;
+      if (p) { bn.estado.ficha = String(p.jogador_id); bn.redesenhar(bn.FICHA); }
+    }
+    document.querySelectorAll('#bn-ficha').forEach((el) => { const r = js.find((x) => String(x.jogador_id) === bn.estado.ficha); if (r && document.activeElement !== el) el.value = bn.rotJog(r); });
+  });
+  bn.fichaRows = () => { const d = dash.data('fichas'); return d.status === 'ok' ? d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha).sort((a, b) => a.temporada - b.temporada) : []; };
+  dash.draw('ficha-nome', (el) => { const r = bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.ficha);
+    el.textContent = r ? r.nome : '—'; el.style.fontSize = '1.5rem'; el.style.fontWeight = '700'; el.style.color = r ? bn.cor(r.clube_principal) : ''; });
+  dash.draw('ficha-dados', (el) => {
+    const r = bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.ficha);
+    if (!r) { el.textContent = ''; return; }
+    const idade = r.nascimento ? Math.floor((Date.now() - new Date(r.nascimento + 'T12:00:00Z')) / 3.15576e10) : null;
+    el.textContent = [bn.POSICAO[r.posicao] || r.posicao, idade ? `${idade} anos` : null, r.nacionalidade, r.altura_cm ? `${bn.dec(r.altura_cm / 100, 2)} m` : null,
+      r.pe ? `pé ${({ right: 'direito', left: 'esquerdo', both: 'os dois' })[r.pe] || r.pe}` : null, r.valor_mi ? `valor de mercado € ${bn.dec(r.valor_mi)} mi (Transfermarkt)` : null].filter(Boolean).join(' · ');
+  });
+  dash.draw('ficha-kpis', (el) => {
+    const rs = bn.fichaRows();
+    if (!rs.length) { el.replaceChildren(); return; }
+    const com = rs.filter((r) => r.indice !== '' && r.indice != null);
+    const cor = bn.cor(rs[rs.length - 1].clube);
+    const itens = [['temporadas na Série A', new Set(rs.map((r) => r.temporada)).size], ['jogos', d3.sum(rs, (r) => +r.jogos)], ['gols', d3.sum(rs, (r) => +r.gols)],
+      ['assistências (desde 2014)', d3.sum(rs, (r) => +r.assistencias)], ['pontos gerados', d3.sum(rs, (r) => +r.pg || 0)],
+      ['melhor índice', com.length ? `${bn.int(d3.max(com, (r) => +r.indice))} (${com.sort((a, b) => b.indice - a.indice)[0].temporada})` : '–']];
+    el.replaceChildren(...itens.map(([rot, v]) => { const c = document.createElement('div'); c.className = 'bn-kpi'; c.style.setProperty('--bn-cor', cor);
+      const a = document.createElement('div'); a.className = 'bn-kpi-rot'; a.textContent = rot; const b = document.createElement('div'); b.className = 'bn-kpi-val'; b.textContent = typeof v === 'number' ? bn.int(v) : v;
+      if (String(v).length > 7) b.style.fontSize = '1.25rem'; c.append(a, b); return c; }));
+  });
+  dash.draw('ficha-graf', (el) => {
+    const f = dash.data('fichas');
+    if (f.status !== 'ok') { bn.falha(el, f.status); return; }
+    el.replaceChildren();
+    const rs = bn.fichaRows().filter((r) => r.indice !== '' && r.indice != null);
+    if (!rs.length) { const p = document.createElement('p'); p.className = 'bn-falha'; p.textContent = 'Nenhuma temporada com 900+ minutos desde 2008.'; el.append(p); return; }
+    const W = el.clientWidth || 400, H = 200, ml = 30, mb = 22;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Índice por temporada');
+    const x = d3.scaleBand().domain(rs.map((r) => r.temporada + '|' + r.clube)).range([ml, W - 6]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - mb, 8]);
+    [0, 50, 100].forEach((v) => { svg.append('line').attr('x1', ml).attr('x2', W - 6).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', ml - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(v); });
+    const g = svg.append('g').selectAll('g').data(rs).join('g');
+    g.append('rect').attr('x', (r) => x(r.temporada + '|' + r.clube)).attr('width', x.bandwidth()).attr('y', (r) => y(+r.indice)).attr('height', (r) => y(0) - y(+r.indice)).attr('rx', 4).style('fill', (r) => bn.cor(r.clube));
+    if (x.bandwidth() > 18) g.append('text').attr('x', (r) => x(r.temporada + '|' + r.clube) + x.bandwidth() / 2).attr('y', (r) => y(+r.indice) - 4).attr('text-anchor', 'middle').text((r) => bn.int(r.indice)).style('fill', 'var(--bn-label)');
+    const passo = Math.ceil(rs.length / Math.max(1, Math.floor(W / 44)));
+    g.filter((r, i) => i % passo === 0).append('text').attr('x', (r) => x(r.temporada + '|' + r.clube) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => r.temporada);
+    const tip = bn.tip(el);
+    g.on('pointerenter', (ev, r) => { tip.style('display', null).selectAll('div').data([`${r.temporada} · ${bn.nome(r.clube)}`, `${r.funcao}, índice ${bn.int(r.indice)}`, `${bn.int(r.minutos)} min, ${r.gols} G, ${r.assistencias} A`]).join('div').text((t) => t);
+      bn.posTip(el, tip, (x(r.temporada + '|' + r.clube) / W) * el.clientWidth, 10); }).on('pointerleave', () => tip.style('display', 'none'));
+  });
+  bn.EIXOS = { campo: [['p_g90', 'Gols'], ['p_a90', 'Assist.'], ['p_alvo90', 'No alvo'], ['p_pg90', 'Pontos gerados'], ['p_fs90', 'Faltas sofridas'], ['p_impacto', 'Impacto'], ['p_defesa_rel', 'Defesa'], ['p_ds90', 'Desarmes'], ['p_gs90', 'Gols sofridos'], ['p_uso', 'Uso'], ['p_cart90', 'Disciplina']],
+    gol: [['p_pctdef', '% defesas'], ['p_gs90', 'Gols sofridos'], ['p_impacto', 'Impacto'], ['p_uso', 'Uso'], ['p_cart90', 'Disciplina']] };
+  bn.radar = (el, series, eixos) => {
+    el.replaceChildren();
+    if (!series.length) { const p = document.createElement('p'); p.className = 'bn-falha'; p.textContent = 'Escolha um jogador com temporada de 900+ minutos desde 2008.'; el.append(p); return; }
+    const W = Math.min(el.clientWidth || 360, 440), H = W * 0.9, cx = W / 2, cy = H / 2 + 4, R = Math.min(W, H) / 2 - 66;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('max-width', W + 'px').attr('role', 'img').attr('aria-label', 'Perfil em percentis');
+    const ang = (i) => -Math.PI / 2 + (2 * Math.PI * i) / eixos.length;
+    [25, 50, 75, 100].forEach((v) => svg.append('polygon').attr('points', eixos.map((e, i) => [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100].join(',')).join(' ')).style('fill', 'none').style('stroke', 'var(--cds-chart-grid)'));
+    eixos.forEach(([k, rot], i) => { svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx + Math.cos(ang(i)) * R).attr('y2', cy + Math.sin(ang(i)) * R).style('stroke', 'var(--cds-chart-grid)');
+      const tx = cx + Math.cos(ang(i)) * (R + 14), ty = cy + Math.sin(ang(i)) * (R + 14);
+      svg.append('text').attr('x', tx).attr('y', ty + 4).attr('text-anchor', Math.abs(Math.cos(ang(i))) < 0.2 ? 'middle' : Math.cos(ang(i)) > 0 ? 'start' : 'end').text(rot); });
+    series.forEach((s) => {
+      const pts = eixos.map(([k], i) => { const v = +s.vals[k] || 0; return [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100]; });
+      svg.append('polygon').attr('points', pts.map((p) => p.join(',')).join(' ')).style('fill', s.cor).style('fill-opacity', 0.16).style('stroke', s.cor).attr('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (p) => p[0]).attr('cy', (p) => p[1]).attr('r', 3).style('fill', s.cor);
+    });
+    const tip = bn.tip(el);
+    svg.append('g').selectAll('circle').data(eixos).join('circle').attr('cx', (e, i) => cx + Math.cos(ang(i)) * R * 0.6).attr('cy', (e, i) => cy + Math.sin(ang(i)) * R * 0.6).attr('r', R * 0.35).attr('fill', 'transparent')
+      .on('pointerenter', (ev, e) => { tip.style('display', null).selectAll('div').data([e[1], ...series.map((s) => `${s.nome}: ${s.vals[e[0]] == null || s.vals[e[0]] === '' ? '–' : bn.int(s.vals[e[0]])}`)]).join('div').text((t) => t); bn.posTip(el, tip, 8, 8); })
+      .on('pointerleave', () => tip.style('display', 'none'));
+    if (series.length > 1) { const l = document.createElement('div'); l.className = 'bn-leg';
+      series.forEach((s) => { const i = document.createElement('span'); const m = document.createElement('i'); m.style.background = s.cor; i.append(m, document.createTextNode(s.nome)); l.append(i); }); el.append(l); }
+  };
+  bn.carreiraPct = (rs) => { const com = rs.filter((r) => r.indice !== '' && r.indice != null); if (!com.length) return null;
+    const w = com.map((r) => +r.minutos); const out = {}; Object.keys(com[0]).filter((k) => k.startsWith('p_')).forEach((k) => { const ok = com.map((r, i) => [r[k], w[i]]).filter(([v]) => v !== '' && v != null);
+      out[k] = ok.length ? d3.sum(ok, ([v, m]) => v * m) / d3.sum(ok, ([, m]) => m) : null; }); return { vals: out, funcao: d3.rollups(com, (v) => d3.sum(v, (r) => +r.minutos), (r) => r.funcao).sort((a, b) => b[1] - a[1])[0][0] }; };
+  dash.draw('ficha-perfil-ano', (el) => { const rs = bn.fichaRows().filter((r) => r.indice !== '' && r.indice != null); const u = rs[rs.length - 1];
+    el.textContent = u ? `Última temporada com 900+ minutos: ${u.temporada}, ${bn.nome(u.clube)}, como ${u.funcao.toLowerCase()}` : 'Sem temporada com 900+ minutos desde 2008'; });
+  dash.draw('ficha-radar', (el) => {
+    const f = dash.data('fichas');
+    if (f.status !== 'ok') { bn.falha(el, f.status); return; }
+    const rs = bn.fichaRows().filter((r) => r.indice !== '' && r.indice != null); const u = rs[rs.length - 1];
+    const inf = bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.ficha);
+    bn.radar(el, u ? [{ nome: inf ? inf.nome : '', cor: bn.cor(u.clube), vals: u }] : [], u && u.funcao === 'Goleiro' ? bn.EIXOS.gol : bn.EIXOS.campo);
+  });
+  bn.draw('ficha-tabela', (tb) => {
+    const rs = bn.fichaRows();
+    tb.replaceChildren(...rs.slice().reverse().map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.jogador_id, r.temporada, r.clube].map(encodeURIComponent).join(',');
+      tr.append(bn.td(r.temporada, true), bn.tdClube(r.clube), bn.td(r.funcao || '–'), bn.td(r.jogos, true), bn.td(r.titular, true), bn.td(bn.int(r.minutos), true), bn.td(bn.int(r.gols), true),
+        bn.td(+r.temporada < 2014 ? '–' : bn.int(r.assistencias), true), bn.td(r.pg === '' || r.pg == null ? '–' : bn.int(r.pg), true), bn.td(r.ds90 === '' || r.ds90 == null ? '–' : bn.dec(r.ds90, 2), true), bn.td(r.impacto === '' || r.impacto == null ? '–' : bn.dec(r.impacto, 2), true),
+        bn.td(r.indice === '' || r.indice == null ? '–' : bn.int(r.indice), true)); return tr; }));
+  });
+  dash.draw('ficha-mapa', (el) => {
+    const d = dash.data('gols_mapa');
+    if (d.status !== 'ok') { bn.falha(el, d.status); return; }
+    el.replaceChildren();
+    const gs = d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha);
+    const W = Math.min(el.clientWidth || 360, 460), H = W * 0.66;
+    const x = d3.scaleLinear().domain([-34, 34]).range([6, W - 6]), y = d3.scaleLinear().domain([0, 40]).range([8, H - 6]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('max-width', W + 'px').attr('role', 'img').attr('aria-label', `Mapa de ${gs.length} gols`);
+    const linha = (x1, y1, x2, y2) => svg.append('rect').attr('x', x(x1)).attr('y', y(y1)).attr('width', x(x2) - x(x1)).attr('height', y(y2) - y(y1)).style('fill', 'none').style('stroke', 'rgba(0,100,40,0.25)');
+    svg.append('rect').attr('x', 2).attr('y', 2).attr('width', W - 4).attr('height', H - 4).attr('rx', 10).style('fill', '#EEF6EF');
+    linha(-20.16, 0, 20.16, 16.5); linha(-9.16, 0, 9.16, 5.5);
+    svg.append('line').attr('x1', x(-3.66)).attr('x2', x(3.66)).attr('y1', y(0)).attr('y2', y(0)).style('stroke', '#1D1D1F').attr('stroke-width', 3);
+    if (!gs.length) { svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').text('Sem gols com local registrado (fora pênaltis) desde 2010'); return; }
+    const tip = bn.tip(el);
+    svg.append('g').selectAll('circle').data(gs).join('circle').attr('cx', (r) => x(+r.lat)).attr('cy', (r) => y(+r.dist)).attr('r', (r) => 3 + 2 * (+r.pontos_gerados || 0))
+      .style('fill', (r) => bn.cor(r.clube)).style('fill-opacity', 0.75).style('stroke', '#FFFFFF')
+      .on('pointerenter', (ev, r) => { tip.style('display', null).selectAll('div').data([`${r.temporada} · ${bn.nome(r.clube)}`, `${bn.dec(r.dist, 0)} m do gol, ${r.minuto}'${+r.cabeca ? ', de cabeça' : ''}`, `valeu ${r.pontos_gerados} ponto(s)`]).join('div').text((t) => t);
+        bn.posTip(el, tip, (x(+r.lat) / W) * el.clientWidth, (y(+r.dist) / H) * el.clientHeight + 10); }).on('pointerleave', () => tip.style('display', 'none'));
+    const fora = gs.filter((r) => +r.dist > 16.5 || Math.abs(+r.lat) > 20.16).length, cab = gs.filter((r) => +r.cabeca).length;
+    const p = document.createElement('p'); p.className = 'bn-nota'; p.style.marginTop = '6px';
+    p.textContent = `${gs.length} gols: ${fora} de fora da área, ${cab} de cabeça, distância média ${bn.dec(d3.mean(gs, (r) => +r.dist), 1)} m.`; el.append(p);
+  });
+  bn.draw('ficha-copas', (tb) => {
+    const d = dash.data('fichas_copas');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha);
+    const g = d3.rollups(rs, (v) => ({ j: d3.sum(v, (r) => +r.jogos), m: d3.sum(v, (r) => +r.minutos), g: d3.sum(v, (r) => +r.gols), a: d3.sum(v, (r) => +r.assistencias), de: d3.min(v, (r) => +r.temporada), ate: d3.max(v, (r) => +r.temporada) }), (r) => r.competicao).sort((a, b) => b[1].m - a[1].m);
+    if (!g.length) { const tr = document.createElement('tr'); const td = bn.td('Sem jogos nas outras competições dos dados.'); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...g.map(([c, x]) => { const tr = document.createElement('tr'); tr.append(bn.td(c), bn.td(x.de === x.ate ? x.de : `${x.de}–${x.ate}`), bn.td(x.j, true), bn.td(bn.int(x.m), true), bn.td(x.g, true), bn.td(x.a, true)); return tr; }));
+  });
+  // detalhado (Sofascore 2026, FBref 2024)
+  bn.DET = { nota: ['Nota Sofascore', 2], gols: ['Gols', 2], gols_sem_pen: ['Gols sem pênalti', 2], xg: ['xG (gols esperados)', 2], xg_sem_pen: ['xG sem pênalti', 2], xa: ['xA (assistências esperadas)', 2],
+    no_alvo: ['Chutes no alvo', 2], grandes_chances: ['Grandes chances criadas', 2], chances_perdidas: ['Grandes chances perdidas', 2], passes_decisivos: ['Passes decisivos', 2],
+    passes_ultimo_terco: ['Passes certos no último terço', 1], passes_campo_ataque: ['Passes certos no campo de ataque', 1], passe_pct: ['Acerto de passe %', 0], lancamentos: ['Lançamentos certos', 2],
+    lancamentos_pct: ['Acerto de lançamento %', 0], cruzamentos_certos: ['Cruzamentos certos', 2], dribles: ['Dribles certos', 2], desarmes_int: ['Desarmes + interceptações', 2], cortes: ['Cortes', 2],
+    recuperacoes: ['Bolas recuperadas', 2], aereos_g: ['Duelos aéreos ganhos', 2], aereos_pct: ['Duelos aéreos ganhos %', 0], duelos_pct: ['Duelos no chão ganhos %', 0], driblado: ['Vezes driblado', 2],
+    perdas: ['Perdas de posse', 1], erros: ['Erros que viraram chute ou gol (gol vale 3)', 2], gols_evitados: ['Gols evitados', 2], defesas_pct: ['% de defesas', 0], saidas: ['Saídas do gol certas', 2],
+    acoes_chute: ['Ações que geram chute', 2], bloqueios: ['Bloqueios', 2], passes_prog: ['Passes progressivos', 2], conducoes_prog: ['Conduções progressivas', 2] };
+  bn.DPESOS = { 2026: { Zagueiro: ['aereos_g', 'aereos_pct', 'desarmes_int', 'cortes', 'duelos_pct', 'passe_pct', 'lancamentos', 'driblado', 'erros', 'nota'], Lateral: ['passes_decisivos', 'cruzamentos_certos', 'xa', 'desarmes_int', 'dribles', 'duelos_pct', 'driblado', 'erros', 'nota'],
+      Volante: ['desarmes_int', 'recuperacoes', 'passe_pct', 'passes_campo_ataque', 'duelos_pct', 'lancamentos', 'perdas', 'erros', 'nota'], Meia: ['passes_decisivos', 'xa', 'grandes_chances', 'dribles', 'passes_ultimo_terco', 'gols', 'perdas', 'nota'],
+      Atacante: ['gols_sem_pen', 'xg', 'no_alvo', 'dribles', 'passes_decisivos', 'grandes_chances', 'aereos_g', 'chances_perdidas', 'nota'], Goleiro: ['gols_evitados', 'defesas_pct', 'saidas', 'lancamentos_pct', 'erros', 'nota'] },
+    2024: { Zagueiro: ['desarmes_int', 'bloqueios', 'passe_pct', 'passes_prog', 'conducoes_prog'], Lateral: ['passes_prog', 'conducoes_prog', 'xa', 'acoes_chute', 'desarmes_int', 'dribles'],
+      Volante: ['desarmes_int', 'passes_prog', 'passe_pct', 'conducoes_prog', 'bloqueios'], Meia: ['acoes_chute', 'xa', 'passes_prog', 'conducoes_prog', 'dribles', 'xg'],
+      Atacante: ['xg_sem_pen', 'gols', 'acoes_chute', 'xa', 'conducoes_prog', 'dribles'], Goleiro: ['passe_pct', 'passes_prog'] } };
+  const segDet = (attr, chaveE) => document.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+    bn.estado[chaveE] = b.getAttribute(attr); delete bn.ordem['det-tabela']; document.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); bn.redesenhar(['det-fonte', 'det-pesos', 'det-cab', 'det-tabela']); }));
+  segDet('data-dano', 'dano'); segDet('data-dpos', 'dpos');
+  dash.draw('det-fonte', (el) => { el.textContent = bn.estado.dano === '2026' ? 'Sofascore, Série A 2026 até 13/10 · 600+ minutos' : 'FBref, Série A 2024 completa · 900+ minutos'; });
+  dash.draw('det-pesos', (el) => { el.textContent = 'Entra no índice: ' + bn.DPESOS[bn.estado.dano][bn.estado.dpos].map((k) => bn.DET[k][0].toLowerCase()).join(', ') + '. Vezes driblado, perdas e erros contam contra.'; });
+  bn.detCols = () => bn.DPESOS[bn.estado.dano][bn.estado.dpos].slice(0, 6);
+  dash.draw('det-cab', (th) => { const tr = document.createElement('tr'); ['#', 'Jogador', 'Clube', 'Índice', 'Min', ...bn.detCols().map((k) => bn.DET[k][0])].forEach((t, i) => {
+    const h = document.createElement('th'); h.textContent = t; if (i === 0 || i >= 3) h.className = 'n'; h.style.whiteSpace = i > 4 ? 'normal' : ''; if (i === 3) h.dataset.field = 'indice_det'; if (i === 1) h.dataset.field = 'nome'; tr.append(h); }); th.replaceChildren(tr); bn.ligarOrdem(th, 'det-tabela'); });
+  bn.draw('det-tabela', (tb) => {
+    const d = dash.data('detalhe'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const cols = bn.detCols();
+    const rs = bn.porCampo('det-tabela', d.data.filter((r) => String(r.temporada) === bn.estado.dano && r.funcao === bn.estado.dpos).sort((a, b) => b.indice_det - a.indice_det), [null, 'nome', 'clube', 'indice_det', 'minutos', ...cols]).slice(0, 30);
+    tb.replaceChildren(...rs.map((r, i) => { const tr = document.createElement('tr'); tr.dataset.key = [r.jogador_id, r.temporada].map(encodeURIComponent).join(',');
+      if (bn.foco(r.clube)) tr.classList.add('bn-foco');
+      const n = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'bn-link'; b.textContent = r.nome; b.addEventListener('click', () => bn.verFicha(r.jogador_id)); n.append(b);
+      tr.append(bn.td(i + 1, true), n, bn.tdClube(r.clube), bn.td(bn.int(r.indice_det), true), bn.td(bn.int(r.minutos), true), ...cols.map((k) => bn.td(r[k] === '' ? '–' : bn.dec(r[k], bn.DET[k][1]), true))); return tr; }));
+  });
+  dash.draw('ficha-detalhe', (el) => {
+    const d = dash.data('detalhe'); el.replaceChildren();
+    const rs = d.status === 'ok' ? d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha).sort((a, b) => b.temporada - a.temporada) : [];
+    if (!rs.length) { const p0 = document.createElement('p'); p0.className = 'bn-nota'; p0.textContent = 'Números detalhados (passes, duelos, desarmes) só existem para 2024 e 2026, com o mínimo de minutos.'; el.append(p0); return; }
+    const cab = document.createElement('div'); cab.className = 'bn-cab'; const h = document.createElement('h3'); h.className = 'bn-h3'; h.textContent = 'O que ele faz em campo';
+    const sp = document.createElement('span'); sp.className = 'bn-data'; sp.textContent = rs.map((r) => `${r.temporada}: ${r.fonte}, ${bn.int(r.minutos)} min, índice detalhado ${bn.int(r.indice_det)} entre os ${r.funcao.toLowerCase()}s`).join(' · ');
+    cab.append(h, sp); el.append(cab);
+    const w = document.createElement('div'); w.className = 'bn-scroll'; const t = document.createElement('table'); t.className = 'bn-t';
+    const hr = t.createTHead().insertRow(); ['Medida', ...rs.flatMap((r) => [`${r.temporada} (por 90)`, 'Percentil'])].forEach((x, i) => { const th = document.createElement('th'); th.textContent = x; if (i) th.className = 'n'; hr.append(th); });
+    const ks = [...new Set(rs.flatMap((r) => bn.DPESOS[r.temporada][r.funcao] || []))];
+    const b = t.createTBody(); ks.forEach((k) => { const tr = b.insertRow(); tr.append(bn.td(bn.DET[k][0])); rs.forEach((r) => { tr.append(bn.td(r[k] === '' || r[k] == null ? '–' : bn.dec(r[k], bn.DET[k][1]), true));
+      const p = r['p_' + k]; const td = document.createElement('td'); td.className = 'bn-bar n'; if (p !== '' && p != null) { const i = document.createElement('i'); i.style.width = p + '%'; i.style.background = bn.cor(r.clube); const s2 = document.createElement('span'); s2.textContent = bn.int(p); td.append(i, s2); } else td.textContent = '–'; tr.append(td); }); });
+    w.append(t); el.append(w);
+  });
+
+  // comparador
+  bn.cmpSeries = () => { const f = dash.data('fichas'); if (f.status !== 'ok') return [];
+    const cores = ['var(--bn-acc)', '#E9152D'];
+    return [bn.estado.cmpA, bn.estado.cmpB].filter(Boolean).map((id, i) => { const rs = f.data.filter((r) => String(r.jogador_id) === id); const c = bn.carreiraPct(rs); const inf = bn.jogInfo().find((x) => String(x.jogador_id) === id);
+      return c ? { id, nome: inf ? inf.nome : id, cor: i === 0 ? bn.cor(inf ? inf.clube_principal : '') : (bn.cor(inf ? inf.clube_principal : '') === bn.cor(bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.cmpA)?.clube_principal) ? cores[1] : bn.cor(inf ? inf.clube_principal : '')), vals: c.vals, funcao: c.funcao, rs } : null; }).filter(Boolean); };
+  dash.draw('cmp-radar', (el) => {
+    const f = dash.data('fichas'); if (f.status !== 'ok') { bn.falha(el, f.status); return; }
+    if (!bn.estado.cmpA && !bn.estado.cmpB) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'bn-falha'; p.textContent = 'Escolha dois jogadores nas buscas acima.'; el.append(p); return; }
+    const s = bn.cmpSeries(); bn.radar(el, s, s.every((x) => x.funcao === 'Goleiro') && s.length ? bn.EIXOS.gol : bn.EIXOS.campo);
+  });
+  dash.draw('cmp-tabela', (el) => {
+    el.replaceChildren(); const s = bn.cmpSeries(); if (!s.length) return;
+    const t = document.createElement('table'); t.className = 'bn-t'; const h = t.createTHead().insertRow();
+    ['', ...s.map((x) => x.nome)].forEach((v) => { const th = document.createElement('th'); th.textContent = v; h.append(th); });
+    const linhas = [['Papel', (x) => x.funcao], ['Temporadas', (x) => new Set(x.rs.map((r) => r.temporada)).size], ['Minutos', (x) => bn.int(d3.sum(x.rs, (r) => +r.minutos))],
+      ['Gols', (x) => bn.int(d3.sum(x.rs, (r) => +r.gols))], ['Gols por 90', (x) => bn.dec(90 * d3.sum(x.rs, (r) => +r.gols) / d3.sum(x.rs, (r) => +r.minutos), 2)],
+      ['Assistências', (x) => bn.int(d3.sum(x.rs, (r) => +r.assistencias))], ['Pontos gerados', (x) => bn.int(d3.sum(x.rs, (r) => +r.pg || 0))],
+      ['Índice médio', (x) => { const c = x.rs.filter((r) => r.indice !== '' && r.indice != null); return c.length ? bn.int(d3.sum(c, (r) => r.indice * r.minutos) / d3.sum(c, (r) => +r.minutos)) : '–'; }],
+      ['Melhor índice', (x) => { const c = x.rs.filter((r) => r.indice !== '' && r.indice != null); return c.length ? bn.int(d3.max(c, (r) => +r.indice)) : '–'; }]];
+    const b = t.createTBody(); linhas.forEach(([rot, fn]) => { const tr = b.insertRow(); tr.append(bn.td(rot)); s.forEach((x) => tr.append(bn.td(fn(x), true))); });
+    el.append(t);
+  });
+  // elencos 2026
+  dash.draw('dl-clubes26', (dl) => { const d = dash.data('rodizio'); dl.replaceChildren(...(d.status === 'ok' ? d.data.map((r) => r.clube).sort(bn.ordAlfa) : []).map((c) => new Option(bn.nome(c))));
+    document.querySelectorAll('#bn-elenco').forEach((el) => { if (document.activeElement !== el) el.value = bn.nome(bn.estado.elenco); }); });
+  dash.draw('elenco-kpis', (el) => {
+    const d = dash.data('rodizio'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const r = d.data.find((x) => x.clube === bn.estado.elenco); if (!r) { el.replaceChildren(); return; }
+    const liga = (k) => d3.mean(d.data, (x) => +x[k]);
+    const itens = [['jogadores usados', r.jogadores_usados, `média da liga ${bn.dec(liga('jogadores_usados'), 0)}`], ['escalações diferentes', r.escalacoes_diferentes, `em ${r.jogos} jogos`],
+      ['trocas de titular por jogo', bn.dec(r.trocas_por_jogo), `média da liga ${bn.dec(liga('trocas_por_jogo'))}`], ['idade média', bn.dec(r.idade_media), 'ponderada pelos minutos']];
+    el.replaceChildren(...itens.map(([rot, v, det]) => { const c = document.createElement('div'); c.className = 'bn-kpi'; c.style.setProperty('--bn-cor', bn.cor(r.clube));
+      const a = document.createElement('div'); a.className = 'bn-kpi-rot'; a.textContent = rot; const b = document.createElement('div'); b.className = 'bn-kpi-val'; b.textContent = v;
+      b.dataset.source = 'rodizio'; b.dataset.where = 'clube=' + encodeURIComponent(r.clube);
+      const t = document.createElement('div'); t.className = 'bn-kpi-det'; t.textContent = det; c.append(a, b, t); return c; }));
+  });
+  bn.draw('elenco-tabela', (tb) => {
+    const d = dash.data('elenco26'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = bn.porCampo('elenco-tabela', d.data.filter((r) => r.clube === bn.estado.elenco).sort((a, b) => b.minutos - a.minutos), ['nome', 'idade', 'funcao', 'jogos', 'titular', 'minutos', 'uso', 'gols', 'assistencias', 'impacto', 'indice', null]);
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.clube, r.jogador_id].map(encodeURIComponent).join(',');
+      const n = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'bn-link'; b.textContent = r.nome; b.addEventListener('click', () => bn.verFicha(r.jogador_id)); n.append(b);
+      const uso = document.createElement('td'); uso.className = 'bn-bar'; const i = document.createElement('i'); i.style.width = Math.min(100, +r.uso || 0) + '%'; i.style.background = bn.cor(r.clube); const sp = document.createElement('span'); sp.textContent = r.uso === '' ? '–' : bn.int(r.uso) + '%'; uso.append(i, sp);
+      const av = document.createElement('td'); if (r.alertas) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'bn-info'; bt.textContent = 'i'; bt.setAttribute('aria-label', 'Aviso: ' + r.alertas); const s = document.createElement('span'); s.textContent = 'O número pode enganar: ' + r.alertas + '.'; bt.append(s); av.append(bt); }
+      tr.append(n, bn.td(r.idade === '' ? '–' : bn.int(r.idade), true), bn.td(r.funcao || '–'), bn.td(r.jogos, true), bn.td(r.titular, true), bn.td(bn.int(r.minutos), true), uso, bn.td(bn.int(r.gols), true), bn.td(bn.int(r.assistencias), true),
+        bn.td(r.impacto === '' ? '–' : bn.dec(r.impacto, 2), true), bn.td(r.indice === '' ? '–' : bn.int(r.indice), true), av); return tr; }));
+  });
+  dash.draw('elenco-dep', (el) => {
+    const d = dash.data('elenco26'); if (d.status !== 'ok') { bn.falha(el, d.status); return; }
+    const rs = d.data.filter((r) => r.clube === bn.estado.elenco); const tot = d3.sum(rs, (r) => +r.gols + +r.assistencias) || 1;
+    const rows = rs.map((r) => ({ rot: r.nome, v: 100 * (+r.gols + +r.assistencias) / tot, cor: bn.cor(r.clube), tip: [r.nome, `${r.gols} gols e ${r.assistencias} assistências`, `${bn.dec(100 * (+r.gols + +r.assistencias) / tot)}% das participações do time`] }))
+      .filter((r) => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 10);
+    bn.barras(el, rows, (v) => bn.dec(v, 0) + '%', 'Participação de cada jogador nos gols do time');
+  });
+  // mercado
+  dash.draw('dl-mclubes', (dl) => { const d = dash.data('mercado'); dl.replaceChildren(...(d.status === 'ok' ? [...new Set(d.data.map((r) => r.clube))].sort(bn.ordAlfa) : []).map((c) => new Option(bn.nome(c)))); });
+  bn.draw('mercado-tabela', (tb) => {
+    const d = dash.data('mercado'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = bn.porCampo('mercado-tabela', d.data.filter((r) => !bn.estado.merc || r.clube === bn.estado.merc), ['nome', 'de_clube', 'clube', 'ano', 'valor_mi', 'temporadas', 'minutos', 'gols', 'assistencias', 'indice_medio', 'pontos_gerados']).slice(0, 60);
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.jogador_id, r.clube, r.data].map(encodeURIComponent).join(',');
+      if (bn.foco(r.clube)) tr.classList.add('bn-foco');
+      const n = document.createElement('td'); const b = document.createElement('button'); b.type = 'button'; b.className = 'bn-link'; b.textContent = r.nome; b.addEventListener('click', () => bn.verFicha(r.jogador_id)); n.append(b);
+      tr.append(n, bn.td(r.de_clube), bn.tdClube(r.clube), bn.td(r.ano, true), bn.td(bn.dec(r.valor_mi), true), bn.td(r.temporadas, true), bn.td(bn.int(r.minutos), true), bn.td(bn.int(r.gols), true), bn.td(bn.int(r.assistencias), true),
+        bn.td(r.indice_medio === '' ? '–' : bn.int(r.indice_medio), true), bn.td(bn.int(r.pontos_gerados), true)); return tr; }));
+  });
+  dash.draw('mercado-graf', (el) => {
+    const d = dash.data('mercado'); if (d.status !== 'ok') { bn.falha(el, d.status); return; }
+    el.replaceChildren();
+    const rs = d.data.filter((r) => (!bn.estado.merc || r.clube === bn.estado.merc) && r.indice_medio !== '' && +r.minutos >= 900);
+    if (!rs.length) { bn.falha(el, 'vazio'); return; }
+    const W = el.clientWidth || 500, H = 260, ml = 34, mb = 28;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Valor pago e índice no clube novo');
+    const x = d3.scaleLog().domain([0.5, Math.max(2, d3.max(rs, (r) => +r.valor_mi))]).range([ml, W - 10]).nice(), y = d3.scaleLinear().domain([0, 100]).range([H - mb, 8]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(5, '~g').tickSize(3)).call((g) => g.select('.domain').remove());
+    [0, 50, 100].forEach((v) => { svg.append('line').attr('x1', ml).attr('x2', W - 10).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', ml - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(v); });
+    svg.append('text').attr('x', W - 10).attr('y', H - 2).attr('text-anchor', 'end').text('milhões de euros (escala log)');
+    const tip = bn.tip(el);
+    svg.append('g').selectAll('circle').data(rs).join('circle').attr('cx', (r) => x(Math.max(0.5, +r.valor_mi))).attr('cy', (r) => y(+r.indice_medio)).attr('r', 5)
+      .style('fill', (r) => bn.cor(r.clube)).style('fill-opacity', 0.8).style('stroke', '#FFFFFF')
+      .on('pointerenter', (ev, r) => { tip.style('display', null).selectAll('div').data([r.nome, `${r.de_clube} → ${bn.nome(r.clube)} (${r.ano})`, `€ ${bn.dec(r.valor_mi)} mi · índice ${bn.int(r.indice_medio)} · ${r.pontos_gerados} pontos gerados`]).join('div').text((t) => t);
+        bn.posTip(el, tip, (x(Math.max(0.5, +r.valor_mi)) / W) * el.clientWidth, (y(+r.indice_medio) / H) * el.clientHeight + 10); })
+      .on('pointerleave', () => tip.style('display', 'none')).on('click', (ev, r) => bn.verFicha(r.jogador_id)).style('cursor', 'pointer');
+  });
+
+  // ---------------- COPAS
+  document.querySelectorAll('[data-comp]').forEach((b) => b.addEventListener('click', () => {
+    bn.estado.comp = b.dataset.comp; bn.estado.copaAno = '';
+    document.querySelectorAll('[data-comp]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('#bn-copa-ano').forEach((el) => { el.value = ''; });
+    bn.redesenhar(['copa-nota', 'copa-periodo', 'copa-campeoes', 'copa-clubes', 'dl-copa-clubes', 'dl-copa-anos', 'copa-jogos', 'copa-jogos-tit', 'copa-art']);
+  }));
+  busca('bn-copa-clube', (el) => { const d = dash.data('copa_clubes'); const c = d.status === 'ok' ? bn.deNome(el.value, [...new Set(d.data.map((r) => r.clube))]) : null; if (c) { bn.estado.copaClube = c; bn.redesenhar(['copa-jogos', 'copa-jogos-tit', 'copa-clubes']); el.blur(); } });
+  busca('bn-copa-ano', (el) => { const v = (el.value || '').trim(); if (v === '' || /^\d{4}$/.test(v)) { bn.estado.copaAno = v; bn.redesenhar(['copa-jogos', 'copa-jogos-tit', 'copa-art']); } });
+  dash.draw('copa-nota', (el) => {
+    const c = bn.estado.comp;
+    el.textContent = c === 'Libertadores' || c === 'Sul-Americana' ? 'Os dados guardam só os jogos com clube brasileiro: a lista de campeões mostra as finais que tiveram um brasileiro, e a artilharia conta só esses jogos.'
+      : c === 'Série B' ? 'Campeão e acesso pela tabela calculada dos jogos (pontos, vitórias, saldo, gols pró). Os 4 primeiros sobem.'
+      : 'Campeão pela partida (ou partidas) da final como a ESPN a nomeia. Anos em que a fase final não veio nomeada ficam de fora.';
+  });
+  dash.draw('copa-periodo', (el) => { const d = dash.data('copa_jogos'); const as = d.status === 'ok' ? d.data.filter((r) => r.competicao === bn.estado.comp).map((r) => +r.temporada) : [];
+    el.textContent = as.length ? `Dados de ${d3.min(as)} a ${d3.max(as)}` : '—'; });
+  bn.draw('copa-campeoes', (tb) => {
+    const d = dash.data('copa_camp'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = d.data.filter((r) => r.competicao === bn.estado.comp).sort((a, b) => b.temporada - a.temporada);
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.competicao, r.temporada].map(encodeURIComponent).join(',');
+      if (bn.foco(r.campeao)) tr.classList.add('bn-foco');
+      const f = bn.td(r.final); f.style.whiteSpace = 'normal'; f.style.minWidth = '14rem'; f.className = 'fx';
+      tr.append(bn.td(r.temporada, true), bn.tdClube(r.campeao), bn.td(bn.nome(r.vice)), f); return tr; }));
+  });
+  bn.draw('copa-clubes', (tb) => {
+    const d = dash.data('copa_clubes'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = d.data.filter((r) => r.competicao === bn.estado.comp).sort((a, b) => b.titulos - a.titulos || b.finais - a.finais || b.aproveitamento - a.aproveitamento).slice(0, 20);
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.competicao, r.clube].map(encodeURIComponent).join(',');
+      if (bn.foco(r.clube) || r.clube === bn.estado.copaClube) tr.classList.add('bn-foco');
+      tr.append(bn.tdClube(r.clube), bn.td(r.titulos, true), bn.td(r.finais, true), bn.td(r.temporadas, true), bn.td(r.jogos, true), bn.td(bn.dec(r.aproveitamento), true)); return tr; }));
+  });
+  dash.draw('dl-copa-clubes', (dl) => { const d = dash.data('copa_clubes'); dl.replaceChildren(...(d.status === 'ok' ? d.data.filter((r) => r.competicao === bn.estado.comp).map((r) => r.clube).sort(bn.ordAlfa) : []).map((c) => new Option(bn.nome(c))));
+    document.querySelectorAll('#bn-copa-clube').forEach((el) => { if (document.activeElement !== el) el.value = bn.nome(bn.estado.copaClube); }); });
+  dash.draw('dl-copa-anos', (dl) => { const d = dash.data('copa_jogos'); dl.replaceChildren(...(d.status === 'ok' ? [...new Set(d.data.filter((r) => r.competicao === bn.estado.comp).map((r) => String(r.temporada)))].sort().reverse() : []).map((a) => new Option(a))); });
+  dash.draw('copa-jogos-tit', (el) => { el.textContent = `Jogos do ${bn.nome(bn.estado.copaClube)}${bn.estado.copaAno ? ' em ' + bn.estado.copaAno : ' (mais recentes)'}`; });
+  bn.draw('copa-jogos', (tb) => {
+    const d = dash.data('copa_jogos'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const c = bn.estado.copaClube, a = bn.estado.copaAno;
+    const rs = d.data.filter((r) => r.competicao === bn.estado.comp && (r.mandante === c || r.visitante === c) && (!a || String(r.temporada) === a)).sort((x, y) => y.data.localeCompare(x.data)).slice(0, 40);
+    if (!rs.length) { const tr = document.createElement('tr'); const td = bn.td('Nenhum jogo deste clube nesta competição nos dados.'); td.colSpan = 4; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr');
+      const pl = bn.td(r.placar || 'a jogar'); if (r.venc === c) pl.style.color = 'var(--bn-ok)'; else if (r.venc && r.venc !== c) pl.style.color = 'var(--bn-bad)'; pl.style.fontWeight = '600';
+      tr.append(bn.td(bn.data(r.data)), bn.td(r.fase || '–'), bn.td(`${bn.nome(r.mandante)} × ${bn.nome(r.visitante)}`), pl); return tr; }));
+  });
+  dash.draw('copa-art', (el) => {
+    const d = dash.data('copa_art'); el.replaceChildren(); if (d.status !== 'ok') { bn.falha(el, d.status); return; }
+    const rs0 = d.data.filter((r) => r.competicao === bn.estado.comp); if (!rs0.length) { bn.falha(el, 'vazio'); return; }
+    const ano = bn.estado.copaAno || String(d3.max(rs0, (r) => +r.temporada));
+    const rs = rs0.filter((r) => String(r.temporada) === ano).sort((a, b) => b.gols - a.gols).slice(0, 10);
+    const h = document.createElement('p'); h.className = 'bn-nota'; h.style.marginBottom = '6px'; h.textContent = `Edição ${ano}`; el.append(h);
+    const t = document.createElement('table'); t.className = 'bn-t'; const hr = t.createTHead().insertRow(); ['Jogador', 'Clube', 'Gols'].forEach((v, i) => { const th = document.createElement('th'); th.textContent = v; if (i === 2) th.className = 'n'; hr.append(th); });
+    const b = t.createTBody(); rs.forEach((r) => { const tr = b.insertRow(); tr.append(bn.td(r.nome), bn.tdClube(r.clube), bn.td(r.gols, true)); }); el.append(t);
+  });
+
   // ---------------- ÉPOCAS
-  dash.draw('era-clubes', (tb) => {
+  bn.draw('era-clubes', (tb) => {
     const d = dash.data('era_clubes');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.filter((r) => r.epoca === bn.estado.era).map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.epoca, r.clube].map(encodeURIComponent).join(',');
@@ -1013,7 +1589,7 @@
     g.append('text').attr('y', 22).attr('text-anchor', 'middle').text((s) => s.r.nome.split(' ').slice(-1)[0].length > 2 ? s.r.nome.split(' ').slice(0, 2).join(' ') : s.r.nome).style('fill', 'var(--bn-label)').style('font-weight', 600)
       .style('paint-order', 'stroke').style('stroke', '#EEF6EF').style('stroke-width', 3);
   });
-  dash.draw('eras-tabela', (tb) => {
+  bn.draw('eras-tabela', (tb) => {
     const d = dash.data('eras');
     if (d.status !== 'ok' || !d.data) { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.epoca);

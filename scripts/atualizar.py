@@ -21,12 +21,17 @@ PASSOS = [
     ["jogadores.py"],
     ["destaques.py"],
     ["dificuldade.py"],               # escalação provável e dificuldade 0-100
+    ["atualizar_fontes.py"],          # rodadas novas do caRtola e do Sofascore (wiUl), só se mudaram
+    ["cartola.py"],                   # desarmes e passes errados do Cartola (repositório caRtola, MIT)
     ["historias.py"],                 # índice por posição e histórias de jogadores
     ["incerteza.py"],
     ["epocas.py"],
     ["prever.py"],
     ["panorama.py"],
     ["painel.py"],
+    ["painel_extra.py"],
+    ["externos.py"],                  # estatística detalhada de repositórios públicos (2024 e 2026)
+    ["base_jogadores.py"],            # base própria: todas as fontes + correções de manual/
 ]
 
 for passo in PASSOS:
