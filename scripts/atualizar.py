@@ -22,6 +22,9 @@ PASSOS = [
     ["destaques.py"],
     ["dificuldade.py"],               # escalação provável e dificuldade 0-100
     ["atualizar_fontes.py"],          # rodadas novas do caRtola e do Sofascore (wiUl), só se mudaram
+    ["coletar_cartola.py"],           # scouts da API do Cartola (autorizado), só rodadas novas
+    ["coletar_fotmob.py", "2026", "--max", "60"],  # estatística por jogo do FotMob (autorizado), só jogos novos
+    ["coletar_transfermarkt.py"],     # lesionados da liga no Transfermarkt (autorizado), 1 página
     ["cartola.py"],                   # desarmes e passes errados do Cartola (repositório caRtola, MIT)
     ["historias.py"],                 # índice por posição e histórias de jogadores
     ["incerteza.py"],
@@ -32,6 +35,7 @@ PASSOS = [
     ["painel_extra.py"],
     ["externos.py"],                  # estatística detalhada de repositórios públicos (2024 e 2026)
     ["base_jogadores.py"],            # base própria: todas as fontes + correções de manual/
+    ["painel_fotmob.py"],             # xG dos times, chutes de cada jogador e lesionados para o painel
 ]
 
 for passo in PASSOS:

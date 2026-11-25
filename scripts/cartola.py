@@ -8,6 +8,7 @@ Scouts usados: DS desarme (RB "roubada de bola" até 2019), FS falta sofrida, FC
 defendida/fora/trave, DE defesa (DD "defesa difícil" até 2019), PE passe errado (até 2019), I impedimento.
 Saída: data/processed/cartola_temporada.csv (jogador_id nosso, temporada, clube, scouts).
 """
+import json
 import sqlite3
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ from externos import chave, ligar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "externos" / "cartola" / "data" / "01_raw"
+API = ROOT / "data" / "raw" / "cartola_api"  # coletar_cartola.py (API oficial, autorizada em 24/11/2026)
 SC = {"RB": "DS", "DD": "DE"}  # nomes antigos -> atuais
 SIGLA = {"REM": "Remo", "MIR": "Mirassol", "CHA": "Chapecoense", "CFC": "Coritiba", "CSA": "CSA", "FOR": "Fortaleza", "CUI": "Cuiaba",
          "RBB": "Bragantino", "JUV": "Juventude", "SPT": "Sport", "CEA": "Ceara", "GOI": "Goias", "AVA": "Avai", "ACG": "Atletico-GO"}  # completado pelos arquivos
@@ -36,10 +38,49 @@ def nome_clube(n, nossos: set) -> str | None:
     return next((c for c in nossos if chave(c) == k), None)
 
 
+def ler_api(ano: int, id_clube: dict) -> pd.DataFrame:
+    """Rodadas da API do Cartola: cada arquivo traz os scouts só daquela rodada."""
+    linhas = []
+    for f in (API / str(ano)).glob("rodada-*.json"):
+        d = json.loads(f.read_text())
+        sig = {int(k): v["abreviacao"] for k, v in d["clubes"].items()}
+        for k, a in d["atletas"].items():
+            cid = a.get("clube_id")
+            linhas.append({"atleta_id": int(k), "nome": a.get("apelido"), "rodada": d["rodada"], **(a.get("scout") or {}),
+                           "clube_nome": id_clube.get(cid) or SIGLA.get(sig.get(cid))})
+    return pd.DataFrame(linhas)
+
+
 def ler_ano(ano: int, id_clube: dict) -> pd.DataFrame | None:
     pasta = RAW / str(ano)
-    if not pasta.exists():
+    n_api = len(list((API / str(ano)).glob("rodada-*.json")))
+    n_repo = len(list(pasta.glob("rodada-*.csv"))) if pasta.exists() else 0
+    if n_api and n_api > n_repo:
+        d, acumulado = ler_api(ano, id_clube), False
+    elif not pasta.exists():
         return None
+    else:
+        d, acumulado = ler_repo(ano, pasta, id_clube), None
+        if d is None:
+            return None
+    d = d.rename(columns=SC)
+    for c in COLS:
+        d[c] = pd.to_numeric(d[c], errors="coerce").fillna(0) if c in d else 0
+    d = d.dropna(subset=["atleta_id", "nome"])
+    d["rodada"] = pd.to_numeric(d.rodada, errors="coerce")
+    # acumulado ou por rodada?
+    g = d.sort_values("rodada").groupby("atleta_id")
+    if acumulado is None:
+        cresce = g.DS.apply(lambda v: v.is_monotonic_increasing).mean() if len(d) else 1
+        acumulado = ano >= 2017 or cresce > 0.97
+    agg = g[COLS].max() if acumulado else g[COLS].sum()
+    meta = g[["nome", "clube_nome"]].last()
+    out = agg.join(meta).reset_index()
+    out["temporada"] = ano
+    return out[(out[COLS[:8]].sum(axis=1) > 0)]
+
+
+def ler_repo(ano: int, pasta: Path, id_clube: dict) -> pd.DataFrame | None:
     if ano <= 2016:
         s = pd.read_csv(pasta / f"{ano}_scouts_raw.csv")
         j = pd.read_csv(pasta / f"{ano}_jogadores.csv")
@@ -73,20 +114,7 @@ def ler_ano(ano: int, id_clube: dict) -> pd.DataFrame | None:
                                for k, g in zip(pd.to_numeric(cid, errors="coerce"), sig)]
         elif full is not None:
             d["clube_nome"] = full
-    d = d.rename(columns=SC)
-    for c in COLS:
-        d[c] = pd.to_numeric(d[c], errors="coerce").fillna(0) if c in d else 0
-    d = d.dropna(subset=["atleta_id", "nome"])
-    d["rodada"] = pd.to_numeric(d.rodada, errors="coerce")
-    # acumulado ou por rodada?
-    g = d.sort_values("rodada").groupby("atleta_id")
-    cresce = g.DS.apply(lambda v: v.is_monotonic_increasing).mean() if len(d) else 1
-    acumulado = ano >= 2017 or cresce > 0.97
-    agg = g[COLS].max() if acumulado else g[COLS].sum()
-    meta = g[["nome", "clube_nome"]].last()
-    out = agg.join(meta).reset_index()
-    out["temporada"] = ano
-    return out[(out[COLS[:8]].sum(axis=1) > 0)]
+    return d
 
 
 def main():

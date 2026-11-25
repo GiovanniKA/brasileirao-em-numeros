@@ -23,6 +23,7 @@ import pandas as pd
 
 from cores import cor
 from destaques import SEM_DEFESAS, funcao
+from externos import PESOSFM, fotmob_medidas
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "relatorios" / "img"
@@ -59,6 +60,9 @@ PESOS = {
     "Zagueiro": {"ds90": 1, "gs90": -2, "defesa_rel": 1.5, "impacto": 1.5, "uso": 1, "g90": 0.75, "cart90": -0.75, "fc90": -0.25},
     "Goleiro": {"pctdef": 2, "gs90": -1.5, "impacto": 1, "uso": 0.5},
 }
+
+
+FM_JOGOS_MIN = 300  # temporada "completa" no FotMob: pelo menos 300 dos 380 jogos baixados
 
 
 def moda(x):
@@ -237,6 +241,27 @@ Na liga, {1 - liga[0]:.0%} dos gols saem de fora da área e {liga[1]:.0%} são d
     a["nome"] = a.jogador_id.map(nomes)
     gen = a.funcao == "Meio"
     a.loc[gen, "funcao"] = np.where((a.g + a.a)[gen] / (a["min"][gen] / 90) >= 0.25, "Meia", "Volante")
+    # FotMob: onde ele jogou de fato. O código da ESPN confunde volante e meia; com 5+ jogos de titular no FotMob,
+    # quem fica na linha do meio (sem muita produção ofensiva) é volante e quem joga mais à frente é meia.
+    fm = fotmob_medidas(con)
+    pos_arq = ROOT / "data" / "processed" / "fotmob_posicoes.csv"
+    if len(fm) and pos_arq.exists():
+        ps = pd.read_csv(pos_arq).dropna(subset=["x"])
+        ps = ps[ps.posicao_id != 11]  # goleiro
+        ps["meio"] = (ps.x >= 0.38) & (ps.x < 0.6)
+        ps["frente"] = ps.x >= 0.6
+        lin = ps.groupby(["temporada", "jogador_fm"]).agg(n=("x", "size"), meio=("meio", "mean"), frente=("frente", "mean")).reset_index()
+        lin = lin.merge(fm[["temporada", "jogador_fm", "jogador_id"]].drop_duplicates(), on=["temporada", "jogador_fm"])
+        lin = lin[lin.n >= 5].groupby(["jogador_id", "temporada"])[["meio", "frente"]].mean()
+        k = list(zip(a.jogador_id, a.temporada))
+        meio = pd.Series([lin.meio.get(x) for x in k], index=a.index)
+        frente = pd.Series([lin.frente.get(x) for x in k], index=a.index)
+        ofens = (a.g + a.a) / (a["min"] / 90)
+        vira_vol = (a.funcao == "Meia") & (meio >= 0.6) & (ofens < 0.25)
+        vira_meia = (a.funcao == "Volante") & (frente >= 0.6)
+        a.loc[vira_vol, "funcao"] = "Volante"
+        a.loc[vira_meia, "funcao"] = "Meia"
+        print(f"papel pelo FotMob: {vira_vol.sum()} meias viraram volantes, {vira_meia.sum()} volantes viraram meias")
     a["pg"] = [pgs.get((j, t), 0) for j, t in zip(a.jogador_id, a.temporada)]
     a["pen"] = [pen.get((j, t), 0) for j, t in zip(a.jogador_id, a.temporada)]
     m90 = a["min"] / 90
@@ -268,15 +293,29 @@ Na liga, {1 - liga[0]:.0%} dos gols saem de fora da área e {liga[1]:.0%} são d
         a["pe90"] = np.where(a.temporada <= 2019, a.PE / (a["min"] / 90), np.nan)
     else:
         a["ds90"] = a["pe90"] = np.nan
-    METR = PESOS
+    # FotMob (passes, duelos, desarmes, xG, nota por jogo): nas temporadas que ele cobre inteiras, metade do peso vai
+    # para essas medidas técnicas e metade para as de resultado e contexto acima (os desarmes do Cartola saem, o FotMob já mede)
+    FM_COMPLETA = set(fm.loc[fm.jogos_liga >= FM_JOGOS_MIN, "temporada"]) if len(fm) else set()
+    if len(fm):
+        cols = sorted({k for v in PESOSFM.values() for k in v})
+        w = fm.minutos.clip(lower=1)
+        fmx = fm[["jogador_id", "temporada"]].assign(**{"fm_" + k: fm[k] * w for k in cols}, _w=w).groupby(["jogador_id", "temporada"]).sum()
+        fmx = fmx[[c for c in fmx if c.startswith("fm_")]].div(fmx._w, axis=0).reset_index()  # média ponderada por minutos (troca de clube no ano)
+        a = a.merge(fmx, on=["jogador_id", "temporada"], how="left")
+
+    def pesos_fm(f):
+        base = {k: w for k, w in PESOS[f].items() if k not in ("ds90", "pe90")}
+        tec = {"fm_" + k: w for k, w in PESOSFM[f].items()}
+        sb, st = sum(map(abs, base.values())), sum(map(abs, tec.values()))
+        return {**{k: w * st / sb for k, w in base.items()}, **tec}
+
     a["indice"] = np.nan
-    for f, mt in METR.items():
+    for f, mt in PESOS.items():
         for t in a.temporada.unique():
             sel = (a.funcao == f) & (a.temporada == t)
+            mt2 = pesos_fm(f) if t in FM_COMPLETA else mt
             if f == "Goleiro" and t in SEM_DEFESAS:
-                mt2 = {k: w for k, w in mt.items() if k != "pctdef"}
-            else:
-                mt2 = mt
+                mt2 = {k: w for k, w in mt2.items() if k != "pctdef"}
             pc = sum(w * a.loc[sel, k].rank(pct=True).fillna(0.5) if w > 0 else -w * (1 - a.loc[sel, k].rank(pct=True).fillna(0.5)) for k, w in mt2.items())  # sem a medida: neutro
             a.loc[sel, "indice"] = 100 * pc / sum(abs(w) for w in mt2.values())
     # percentis de cada medida contra os do mesmo papel no ano (para o comparador do painel); maior = melhor
@@ -310,8 +349,9 @@ Cada jogador, em cada temporada (900+ minutos), recebe um índice de 0 a 100: a 
 do mesmo papel naquele ano. O papel vem do código de posição da ESPN em cada jogo (o mais frequente): zagueiro, lateral,
 volante, meia, atacante ou goleiro. Os pesos de cada papel estão em `PESOS` no script. Medidas novas: impacto (pontos por
 jogo do time com ele em campo 45+ min, menos sem ele, puxado para zero com poucos jogos), defesa relativa (gols sofridos
-por 90 com e sem ele) e uso (fração dos minutos do time). Passes, duelos, desarmes e erros por jogador não existem nas
-fontes abertas que usamos.
+por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes do Cartola FC. Nas temporadas que o FotMob cobre inteiras
+(hoje: {", ".join(map(str, sorted(FM_COMPLETA))) or "nenhuma"}), metade do peso vai para passes, duelos, desarmes, xG e nota do FotMob
+(`PESOSFM` em externos.py) e metade para as medidas acima.
 
 """ + "\n\n".join(partes) + f"""
 

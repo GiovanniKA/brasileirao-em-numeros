@@ -34,7 +34,8 @@ OUT = ROOT / "data" / "processed"
 # fonte: (prioridade, anos, nível, licença, descrição) -- prioridade menor vence
 FONTES = {
     "manual": (0, "qualquer", "correção", "própria", "correções feitas à mão (manual/correcoes.csv)"),
-    "sofascore_wiul": (1, "2026 até 13/10", "temporada", "não declarada", "github.com/wiUl/scrapping-brasileirao-sofascore"),
+    "fotmob": (1, "2020-2026, todos os jogos", "jogo", "uso pessoal autorizado (24/11/2026)", "fotmob.com (coletar_fotmob.py)"),
+    "sofascore_wiul": (1.5, "2026 até 13/10", "temporada", "não declarada", "github.com/wiUl/scrapping-brasileirao-sofascore"),
     "fbref_azzi": (2, "2024", "jogo", "não declarada", "github.com/azziromulo/Soccer-analytics (padrão FBref)"),
     "sofascore_chucks90": (3, "2024-2026, ~100 por ano", "temporada", "não declarada", "huggingface.co/datasets/Chucks90/football-sofascore-data"),
     "whoscored_scalioni": (4, "2025, poucos jogos", "jogo", "não declarada", "github.com/lucasscalioni/scraper-whoscored-brasileirao"),
@@ -71,7 +72,7 @@ def clube(n) -> str | None:
     if not isinstance(n, str):
         return None
     n = CLUBES.get(n, n)
-    return {"Sport Recife": "Sport", "Atletico Mineiro": "Atletico-MG"}.get(n) or CLUBE.get(chave(n), n)
+    return {"Sport Recife": "Sport", "Atletico Mineiro": "Atletico-MG", "RB Bragantino": "Bragantino"}.get(n) or CLUBE.get(chave(n), n)
 
 
 def cartola(nossos) -> pd.DataFrame:
@@ -163,6 +164,30 @@ def xg_turra(nossos) -> pd.DataFrame:
     return longo(t, "xg_turra", {"chutes_amostra": "chutes", "xg_amostra": "xg", "gols_amostra": "gols", "jogos_amostra": "jogos"})
 
 
+def fotmob(nossos) -> pd.DataFrame:
+    f = pd.read_csv(OUT / "fotmob_jogador_jogo.csv", low_memory=False)
+    f = f[f.minutes_played.fillna(0) > 0]
+    f = f.assign(nome=f.nome, clube=f.time.map(clube))
+    soma = {"minutos": "minutes_played", "gols": "goals", "assistencias": "assists", "xg": "expected_goals__xg", "xgot": "expected_goals_on_target__xgot",
+            "xg_sem_pen": "xg_non_penalty", "xa": "expected_assists__xa", "chutes": "total_shots", "chutes_alvo": "shots_on_target",
+            "passes_certos": "accurate_passes", "passes": "accurate_passes_tent", "passes_decisivos": "chances_created",
+            "passes_ultimo_terco": "passes_into_final_third", "passes_quebra_linha": "line_breaking_passes", "toques": "touches",
+            "toques_area": "touches_in_opposition_box", "dribles_certos": "successful_dribbles", "dribles": "successful_dribbles_tent",
+            "cruzamentos_certos": "accurate_crosses", "cruzamentos": "accurate_crosses_tent", "lancamentos_certos": "accurate_long_balls",
+            "lancamentos": "accurate_long_balls_tent", "perdas": "dispossessed", "impedimentos": "offsides", "desarmes": "tackles", "bloqueios": "blocks",
+            "cortes": "clearances", "interceptacoes": "interceptions", "recuperacoes": "recoveries", "driblado": "dribbled_past",
+            "duelos_ganhos": "duels_won", "duelos_perdidos": "duels_lost", "aereos_ganhos": "aerial_duels_won", "aereos": "aerial_duels_won_tent",
+            "faltas_sofridas": "was_fouled", "faltas_cometidas": "fouls_committed", "defesas": "saves", "gols_sofridos": "goals_conceded",
+            "gols_evitados": "goals_prevented", "acoes_defensivas": "defensive_actions"}
+    soma = {k: v for k, v in soma.items() if v in f}
+    for c in soma.values():
+        f[c] = pd.to_numeric(f[c], errors="coerce")
+    t = f.groupby(["nome", "clube", "temporada"]).agg(**{k: (v, "sum") for k, v in soma.items()}, nota=("fotmob_rating", "mean"),
+                                                     jogos=("jogo_id", "nunique")).reset_index()
+    t["jogador_id"] = pd.concat([ligar_ano(g, nossos, ano) for ano, g in t.groupby("temporada")])
+    return longo(t, "fotmob", {k: k for k in [*soma, "nota", "jogos"]})
+
+
 def manual_ligacoes(d: pd.DataFrame) -> pd.DataFrame:
     p = MAN / "ligacoes.csv"
     if not p.exists():
@@ -178,7 +203,7 @@ def main():
     con = sqlite3.connect(os.environ.get("BRASILEIRAO_DB", ROOT / "data" / "brasileirao.db"))
     nossos = pd.read_sql("""SELECT DISTINCT t.jogador_id, t.temporada, t.clube, j.nome FROM jogador_temporada t JOIN jogadores j USING (jogador_id)
                             WHERE t.minutos > 0""", con)
-    leitores = [cartola, sofascore26, fbref24, chucks90, whoscored25, xg_turra]
+    leitores = [fotmob, cartola, sofascore26, fbref24, chucks90, whoscored25, xg_turra]
     partes = []
     for f in leitores:
         try:
@@ -186,6 +211,8 @@ def main():
         except FileNotFoundError as e:
             print(f"{f.__name__}: arquivo ausente ({e.filename}), fonte pulada")
     d = manual_ligacoes(pd.concat(partes, ignore_index=True))
+    if (OUT / "fotmob_chutes.csv").exists():  # mapa de chutes com xG (FotMob), para consultas
+        pd.read_csv(OUT / "fotmob_chutes.csv").to_sql("chute_fotmob", con, if_exists="replace", index=False)
     di = d[d.medida.isin(["desarmes", "interceptacoes"]) & (d.fonte != "cartola")]
     di = di.groupby(["fonte", "temporada", "nome_fonte", "clube_fonte"], dropna=False).agg(jogador_id=("jogador_id", "first"), valor=("valor", "sum"),
                                                                                          n=("medida", "nunique")).reset_index()

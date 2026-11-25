@@ -178,6 +178,11 @@
         <p class="bn-nota" style="margin-top: 10px" data-draw="finais-nota"></p>
       </div>
     </div>
+    <div class="bn-card" id="xg-times">
+      <div class="bn-cab"><h3 class="bn-h3">Gols e chances: quem está acima ou abaixo do que cria</h3><span class="bn-data">FotMob · <span data-draw="d-xg" data-source="xg_times">—</span></span></div>
+      <p class="bn-nota" style="margin-bottom: 8px">xG soma a chance de gol de cada chute, de 0 a 1. Finalização = gols menos xG: positivo é quem marcou mais do que as chances indicavam. Defesa = xG contra menos gols sofridos: positivo é quem sofreu menos do que as chances do rival indicavam. Gols contra ficam de fora.</p>
+      <div class="bn-scroll"><table class="bn-t" data-source="xg_times" data-row-key="temporada,clube" aria-label="Gols e xG por time"><thead data-draw="xg-cab"></thead><tbody data-draw="xg-tabela"></tbody></table></div>
+    </div>
     <div class="bn-grid2">
       <div class="bn-card" id="dificuldade-restante">
         <div class="bn-cab"><h3 class="bn-h3">Dificuldade do que falta</h3><span class="bn-data">0 = vitória certa, 100 = derrota certa · dados até <span data-draw="d-dif">—</span></span></div>
@@ -326,11 +331,16 @@
       </div>
       <div class="bn-card" id="ficha-detalhe" data-draw="ficha-detalhe" data-source="detalhe"></div>
       <div class="bn-grid2">
+        <div class="bn-card" id="ficha-chutes">
+          <div class="bn-cab"><h3 class="bn-h3">Todos os chutes</h3><span class="bn-data" data-draw="d-chutes" data-source="chutes_jog">—</span></div>
+          <div class="bn-chart" data-draw="ficha-chutes" data-source="chutes_jog"></div>
+        </div>
         <div class="bn-card" id="ficha-mapa">
           <div class="bn-cab"><h3 class="bn-h3">De onde saíram os gols</h3><span class="bn-data">Série A, 2010 em diante, sem pênaltis · círculo maior = gol que valeu mais pontos</span></div>
           <div class="bn-chart" data-draw="ficha-mapa" data-source="gols_mapa"></div>
         </div>
-        <div class="bn-card" id="ficha-copas">
+      </div>
+      <div class="bn-card" id="ficha-copas">
           <div class="bn-cab"><h3 class="bn-h3">Nas outras competições</h3><span class="bn-data">ESPN, 2007 até <span data-draw="d-f3">—</span></span></div>
           <div class="bn-scroll">
             <table class="bn-t" data-source="fichas_copas" data-row-key="jogador_id,temporada,competicao,clube" aria-label="Outras competições">
@@ -338,17 +348,13 @@
               <tbody data-draw="ficha-copas"></tbody>
             </table>
           </div>
-        </div>
       </div>
     </div>
 
     <!-- DETALHADO -->
     <div class="bn-sec" data-sub="detalhe" hidden>
       <div class="bn-linha">
-        <div class="bn-seg" role="group" aria-label="Ano dos dados detalhados">
-          <button type="button" data-dano="2026" aria-pressed="true">2026</button>
-          <button type="button" data-dano="2024" aria-pressed="false">2024</button>
-        </div>
+        <div class="bn-seg" role="group" aria-label="Ano dos dados detalhados" data-draw="det-anos" data-source="detalhe"></div>
         <div class="bn-seg" role="group" aria-label="Papel no detalhado">
           <button type="button" data-dpos="Atacante" aria-pressed="false">Atacantes</button>
           <button type="button" data-dpos="Meia" aria-pressed="false">Meias</button>
@@ -362,7 +368,7 @@
         <div class="bn-cab"><h3 class="bn-h3">Índice detalhado: o que o jogador faz em campo</h3><span class="bn-data" data-draw="det-fonte">—</span></div>
         <p class="bn-nota" style="margin-bottom: 8px" data-draw="det-pesos"></p>
         <div class="bn-scroll"><table class="bn-t" data-source="detalhe" data-row-key="jogador_id,temporada" aria-label="Índice detalhado"><thead data-draw="det-cab"></thead><tbody data-draw="det-tabela"></tbody></table></div>
-        <p class="bn-nota" style="margin-top: 10px">Valores por 90 minutos, salvo porcentagens e nota. Dados de repositórios públicos de terceiros (Sofascore para 2026, coletado até 13/10; FBref para 2024), ligados aos nossos jogadores pelo nome e clube. Papel e minutos mínimos: 600 em 2026, 900 em 2024. Clique num nome para abrir a ficha.</p>
+        <p class="bn-nota" style="margin-top: 10px">Valores por 90 minutos, salvo porcentagens e nota. Dados do FotMob, todos os jogos (2025 e 2026 completos; 2020 a 2024 entram aos poucos), e do FBref para 2024, ligados aos nossos jogadores pelo nome e clube. Minutos mínimos: 600 no FotMob, 900 no FBref. Clique num nome para abrir a ficha.</p>
       </div>
     </div>
 
@@ -402,6 +408,11 @@
           </table>
         </div>
         <p class="bn-nota" style="margin-top: 10px">Uso: fração dos minutos do time. Impacto: pontos por jogo com ele (45+ min) menos sem ele. Índice só para quem passou de 900 minutos. Clique num nome para abrir a ficha.</p>
+      </div>
+      <div class="bn-card" id="elenco-les">
+        <div class="bn-cab"><h3 class="bn-h3">Fora por lesão</h3><span class="bn-data">Transfermarkt · coleta de <span data-draw="d-les" data-source="lesionados">—</span></span></div>
+        <div class="bn-scroll"><table class="bn-t" data-source="lesionados" data-row-key="tm_id" aria-label="Lesionados"><thead><tr><th data-field="nome">Jogador</th><th data-field="posicao">Posição</th><th data-field="lesao">Lesão</th><th data-field="ate">Volta prevista</th></tr></thead>
+          <tbody data-draw="elenco-les"></tbody></table></div>
       </div>
       <div class="bn-card" id="elenco-dep">
         <div class="bn-cab"><h3 class="bn-h3">De quem o time depende</h3><span class="bn-data">Participação de cada jogador nos gols do time (gols + assistências), 2026</span></div>
@@ -480,7 +491,7 @@
       </div>
     </div>
     </div>
-    <p class="bn-nota">Passes, dribles, desarmes, duelos e mapa de calor por jogador não estão nos dados: veja "Dados" na aba Modelo para o que falta e como trazer.</p>
+    <p class="bn-nota">Passes, dribles, desarmes, duelos, xG e chutes por jogador vêm do FotMob (2025 e 2026 completos; 2020 a 2024 chegando aos poucos) e do FBref (2024). Lesionados: Transfermarkt. Mapa de calor ainda não existe nos dados. Fontes e cobertura: "Dados", na aba Modelo.</p>
   </section>
 
   <!-- ===================== COPAS ===================== -->
@@ -638,8 +649,10 @@
               <tr><td>Série B, Copa do Brasil, Libertadores, Sul-Americana, estaduais</td><td>2007–2026 (Série B desde 2008)</td><td>ESPN</td><td>Elo de todas as competições, finais</td></tr>
               <tr><td>Transferências e valor de mercado</td><td>vários</td><td>Transfermarkt</td><td>custo-benefício</td></tr>
               <tr><td>Odds</td><td>vários</td><td>football-data.co.uk e ESPN (DraftKings)</td><td>régua de comparação</td></tr>
-              <tr><td>Desarmes, finalizações, faltas, defesas e passes errados por jogador (scouts do Cartola FC)</td><td>2014–2026, sem 2021 (passe errado até 2019)</td><td>repositório público caRtola (licença MIT)</td><td>índice (zagueiro, lateral, volante), ficha</td></tr>
-              <tr><td>Passes, dribles, desarmes, duelos, erros e nota por jogador</td><td>2026 (até 13/10) e 2024</td><td>repositórios públicos no GitHub: Sofascore 2026 (wiUl) e FBref 2024 (azziromulo, eduardopfbp); sem licença declarada, uso pessoal</td><td>índice detalhado, ficha</td></tr>
+              <tr><td>Desarmes, finalizações, faltas, defesas e passes errados por jogador (scouts do Cartola FC)</td><td>2014–2026, sem 2021 (passe errado até 2019)</td><td>repositório público caRtola (licença MIT) e, a partir de 2026, a API do Cartola FC rodada a rodada, com autorização</td><td>índice (zagueiro, lateral, volante), ficha</td></tr>
+              <tr><td>Passes, dribles, desarmes, duelos, xG, chutes e nota por jogador e por jogo</td><td>2025 e 2026 completos; 2020–2024 chegando aos poucos (até 400 jogos por dia)</td><td>FotMob, com autorização para uso pessoal (24/11/2026)</td><td>índice detalhado, ficha, mapa de chutes, xG dos times</td></tr>
+              <tr><td>Passes progressivos, xG e ações de chute por jogador</td><td>2024</td><td>FBref, pelos repositórios azziromulo e eduardopfbp (sem licença declarada, uso pessoal)</td><td>índice detalhado de 2024</td></tr>
+              <tr><td>Lesionados atuais</td><td>desde 24/11/2026, uma lista por atualização</td><td>Transfermarkt, com autorização para uso pessoal</td><td>elencos 2026</td></tr>
             </tbody>
           </table>
         </div>
@@ -659,6 +672,7 @@
           <li><b>Mando.</b> A vantagem da liga, medida nas duas temporadas anteriores, mais um desvio próprio de cada clube e um fator para quando o time não joga no seu estádio.</li>
         </ul>
         <p class="bn-nota">Testados e descartados porque não melhoraram a previsão: Elo de momento (K maior), mando por clube mais forte, contexto dos gols além do acima e gradient boosting.</p>
+        <p class="bn-nota" style="margin-top: 8px"><b>xG em teste.</b> Em 2026, o saldo de xG das primeiras rodadas previu os pontos do resto do campeonato tão bem quanto os próprios pontos, e somar saldo de gols com saldo de xG foi um pouco melhor em todos os cortes Com 2025 e 2026 juntos, a vantagem se manteve: na média de quatro cortes (10, 14, 19 e 24 rodadas), a correlação com os pontos do resto do campeonato foi 0,62 para gols + xG, contra 0,59 do saldo de gols e 0,57 dos pontos. O próximo teste é dentro do Elo, jogo a jogo, antes de mudar a previsão.</p>
       </div>
     </details>
 
@@ -702,7 +716,8 @@
     <details class="bn-det" id="m-ind">
       <summary>7. Índice de jogadores</summary>
       <div>
-        <p class="bn-p">Cada jogador, em cada temporada com 900+ minutos, é comparado com os do mesmo papel naquele ano. Cada medida vira um percentil (0 a 100) e o índice é a média ponderada desses percentis. O papel sai do código de posição da ESPN em cada jogo: zagueiro e lateral são medidos à parte (antes estavam juntos e os laterais ganhavam pelas assistências), assim como volante e meia.</p>
+        <p class="bn-p">Cada jogador, em cada temporada com 900+ minutos, é comparado com os do mesmo papel naquele ano. Cada medida vira um percentil (0 a 100) e o índice é a média ponderada desses percentis. O papel sai do código de posição da ESPN em cada jogo: zagueiro e lateral são medidos à parte (antes estavam juntos e os laterais ganhavam pelas assistências), assim como volante e meia. Desde 2026, a posição real em campo, tirada das escalações do FotMob, corrige a confusão entre volante e meia: quem joga na linha do meio sem muita produção ofensiva é volante, e quem joga mais à frente é meia.</p>
+        <p class="bn-p"><b>Temporadas que o FotMob cobre inteiras (hoje, 2025 e 2026):</b> metade do peso vai para as medidas abaixo, de resultado e contexto, sem os desarmes do Cartola. A outra metade vai para o que o jogador faz em campo, segundo o FotMob: duelos aéreos e no chão, desarmes e interceptações, cortes, passes que quebram linha, passes no último terço, passes decisivos, xG, xA, dribles, toques na área, vezes driblado, perdas de bola e a nota de cada jogo. São as mesmas medidas do índice detalhado (Jogadores > Detalhado). Os anos de 2020 a 2024 passam para essa regra conforme o histórico chega.</p>
         <div class="bn-scroll">
           <table class="bn-t" aria-label="Pesos por papel">
             <thead><tr><th>Papel</th><th>O que pesa (peso)</th></tr></thead>
@@ -716,7 +731,7 @@
             </tbody>
           </table>
         </div>
-        <p class="bn-nota" style="margin-top: 10px">O peso por função tática dentro de cada time (o camisa 10 que arma no Palmeiras e o que finaliza no Flamengo) precisa de passes, conduções e posição média por jogador. Com esses dados, o plano é agrupar os jogadores pelo que fazem em campo, e não pelo número da camisa, e pesar as medidas de cada grupo. Sem eles, o índice mede bem atacantes e meias e só de forma indireta zagueiros e volantes (pelo time com e sem o jogador).</p>
+        <p class="bn-nota" style="margin-top: 10px">Antes de 2020 não há passes nem duelos por jogador em fonte aberta: nesses anos o índice mede bem atacantes e meias e só de forma indireta zagueiros e volantes (pelo time com e sem o jogador e pelos desarmes do Cartola). Próximo passo, quando o histórico do FotMob estiver completo: agrupar os jogadores pelo que fazem em campo (posição média e tipo de passe), e não só pela posição, e pesar as medidas de cada grupo.</p>
       </div>
     </details>
 
@@ -1224,7 +1239,7 @@
   bn.jogInfo = () => { const d = dash.data('jog_info'); return d.status === 'ok' ? d.data : []; };
   bn.acharJog = (txt) => { const t = (txt || '').trim().toLowerCase(); if (!t) return null; const js = bn.jogInfo();
     return js.find((r) => bn.rotJog(r).toLowerCase() === t) || js.filter((r) => r.nome.toLowerCase() === t).sort((a, b) => b.minutos_a - a.minutos_a)[0] || null; };
-  bn.FICHA = ['ficha-detalhe', 'ficha-nome', 'ficha-dados', 'ficha-kpis', 'ficha-graf', 'ficha-radar', 'ficha-perfil-ano', 'ficha-tabela', 'ficha-mapa', 'ficha-copas'];
+  bn.FICHA = ['d-chutes', 'ficha-chutes', 'ficha-detalhe', 'ficha-nome', 'ficha-dados', 'ficha-kpis', 'ficha-graf', 'ficha-radar', 'ficha-perfil-ano', 'ficha-tabela', 'ficha-mapa', 'ficha-copas'];
   bn.verFicha = (id) => { bn.estado.ficha = String(id); bn.abrirSub('ficha'); document.querySelectorAll('#bn-ficha').forEach((el) => { const r = bn.jogInfo().find((x) => String(x.jogador_id) === bn.estado.ficha); el.value = r ? bn.rotJog(r) : ''; }); bn.redesenhar(bn.FICHA); };
   const buscaJog = (id, fn) => document.querySelectorAll('#' + id).forEach((el) => {
     const ap = () => { const r = bn.acharJog(el.value); if (r) { fn(String(r.jogador_id)); el.blur(); } };
@@ -1233,7 +1248,7 @@
   buscaJog('bn-ficha', (id) => { bn.estado.ficha = id; bn.redesenhar(bn.FICHA); });
   buscaJog('bn-cmp-a', (id) => { bn.estado.cmpA = id; bn.redesenhar(['cmp-radar', 'cmp-tabela']); });
   buscaJog('bn-cmp-b', (id) => { bn.estado.cmpB = id; bn.redesenhar(['cmp-radar', 'cmp-tabela']); });
-  busca('bn-elenco', (el) => { const d = dash.data('rodizio'); const c = d.status === 'ok' ? bn.deNome(el.value, d.data.map((r) => r.clube)) : null; if (c) { bn.estado.elenco = c; bn.redesenhar(['elenco-kpis', 'elenco-tabela', 'elenco-dep']); el.blur(); } });
+  busca('bn-elenco', (el) => { const d = dash.data('rodizio'); const c = d.status === 'ok' ? bn.deNome(el.value, d.data.map((r) => r.clube)) : null; if (c) { bn.estado.elenco = c; bn.redesenhar(['elenco-kpis', 'elenco-tabela', 'elenco-les', 'elenco-dep']); el.blur(); } });
   busca('bn-merc', (el) => { const d = dash.data('mercado'); const v = (el.value || '').trim(); const c = v === '' ? '' : (d.status === 'ok' ? bn.deNome(v, d.data.map((r) => r.clube)) : null); if (c != null) { bn.estado.merc = c; bn.redesenhar(['mercado-tabela', 'mercado-graf']); } });
   bn.estado.dano = '2026'; bn.estado.dpos = 'Zagueiro';
   ['d-f1', 'd-f2', 'd-f3', 'd-c1', 'd-e1', 'd-cp'].forEach((n) => dash.draw(n, (el) => { const m = bn.meta(); el.textContent = m ? bn.data(m.dados_ate) : '—'; }));
@@ -1363,26 +1378,37 @@
     if (!g.length) { const tr = document.createElement('tr'); const td = bn.td('Sem jogos nas outras competições dos dados.'); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); return; }
     tb.replaceChildren(...g.map(([c, x]) => { const tr = document.createElement('tr'); tr.append(bn.td(c), bn.td(x.de === x.ate ? x.de : `${x.de}–${x.ate}`), bn.td(x.j, true), bn.td(bn.int(x.m), true), bn.td(x.g, true), bn.td(x.a, true)); return tr; }));
   });
-  // detalhado (Sofascore 2026, FBref 2024)
-  bn.DET = { nota: ['Nota Sofascore', 2], gols: ['Gols', 2], gols_sem_pen: ['Gols sem pênalti', 2], xg: ['xG (gols esperados)', 2], xg_sem_pen: ['xG sem pênalti', 2], xa: ['xA (assistências esperadas)', 2],
+  // detalhado (FotMob desde 2020, FBref 2024)
+  bn.DET = { nota: ['Nota', 2], quebra_linha: ['Passes que quebram linha', 2], toques_area: ['Toques na área rival', 2], gols: ['Gols', 2], gols_sem_pen: ['Gols sem pênalti', 2], xg: ['xG (gols esperados)', 2], xg_sem_pen: ['xG sem pênalti', 2], xa: ['xA (assistências esperadas)', 2],
     no_alvo: ['Chutes no alvo', 2], grandes_chances: ['Grandes chances criadas', 2], chances_perdidas: ['Grandes chances perdidas', 2], passes_decisivos: ['Passes decisivos', 2],
     passes_ultimo_terco: ['Passes certos no último terço', 1], passes_campo_ataque: ['Passes certos no campo de ataque', 1], passe_pct: ['Acerto de passe %', 0], lancamentos: ['Lançamentos certos', 2],
     lancamentos_pct: ['Acerto de lançamento %', 0], cruzamentos_certos: ['Cruzamentos certos', 2], dribles: ['Dribles certos', 2], desarmes_int: ['Desarmes + interceptações', 2], cortes: ['Cortes', 2],
     recuperacoes: ['Bolas recuperadas', 2], aereos_g: ['Duelos aéreos ganhos', 2], aereos_pct: ['Duelos aéreos ganhos %', 0], duelos_pct: ['Duelos no chão ganhos %', 0], driblado: ['Vezes driblado', 2],
     perdas: ['Perdas de posse', 1], erros: ['Erros que viraram chute ou gol (gol vale 3)', 2], gols_evitados: ['Gols evitados', 2], defesas_pct: ['% de defesas', 0], saidas: ['Saídas do gol certas', 2],
     acoes_chute: ['Ações que geram chute', 2], bloqueios: ['Bloqueios', 2], passes_prog: ['Passes progressivos', 2], conducoes_prog: ['Conduções progressivas', 2] };
-  bn.DPESOS = { 2026: { Zagueiro: ['aereos_g', 'aereos_pct', 'desarmes_int', 'cortes', 'duelos_pct', 'passe_pct', 'lancamentos', 'driblado', 'erros', 'nota'], Lateral: ['passes_decisivos', 'cruzamentos_certos', 'xa', 'desarmes_int', 'dribles', 'duelos_pct', 'driblado', 'erros', 'nota'],
+  bn.DPESOS = { fotmob: { Zagueiro: ['aereos_g', 'aereos_pct', 'desarmes_int', 'cortes', 'duelos_pct', 'passe_pct', 'quebra_linha', 'driblado', 'nota'],
+      Lateral: ['passes_decisivos', 'cruzamentos_certos', 'xa', 'desarmes_int', 'dribles', 'passes_ultimo_terco', 'duelos_pct', 'driblado', 'nota'],
+      Volante: ['desarmes_int', 'recuperacoes', 'passe_pct', 'quebra_linha', 'passes_ultimo_terco', 'duelos_pct', 'perdas', 'nota'],
+      Meia: ['passes_decisivos', 'xa', 'dribles', 'passes_ultimo_terco', 'toques_area', 'gols', 'perdas', 'nota'],
+      Atacante: ['xg_sem_pen', 'gols', 'no_alvo', 'toques_area', 'dribles', 'passes_decisivos', 'aereos_g', 'nota'], Goleiro: ['gols_evitados', 'defesas_pct', 'lancamentos_pct', 'nota'] },
+    sofascore: { Zagueiro: ['aereos_g', 'aereos_pct', 'desarmes_int', 'cortes', 'duelos_pct', 'passe_pct', 'lancamentos', 'driblado', 'erros', 'nota'], Lateral: ['passes_decisivos', 'cruzamentos_certos', 'xa', 'desarmes_int', 'dribles', 'duelos_pct', 'driblado', 'erros', 'nota'],
       Volante: ['desarmes_int', 'recuperacoes', 'passe_pct', 'passes_campo_ataque', 'duelos_pct', 'lancamentos', 'perdas', 'erros', 'nota'], Meia: ['passes_decisivos', 'xa', 'grandes_chances', 'dribles', 'passes_ultimo_terco', 'gols', 'perdas', 'nota'],
       Atacante: ['gols_sem_pen', 'xg', 'no_alvo', 'dribles', 'passes_decisivos', 'grandes_chances', 'aereos_g', 'chances_perdidas', 'nota'], Goleiro: ['gols_evitados', 'defesas_pct', 'saidas', 'lancamentos_pct', 'erros', 'nota'] },
-    2024: { Zagueiro: ['desarmes_int', 'bloqueios', 'passe_pct', 'passes_prog', 'conducoes_prog'], Lateral: ['passes_prog', 'conducoes_prog', 'xa', 'acoes_chute', 'desarmes_int', 'dribles'],
+    fbref: { Zagueiro: ['desarmes_int', 'bloqueios', 'passe_pct', 'passes_prog', 'conducoes_prog'], Lateral: ['passes_prog', 'conducoes_prog', 'xa', 'acoes_chute', 'desarmes_int', 'dribles'],
       Volante: ['desarmes_int', 'passes_prog', 'passe_pct', 'conducoes_prog', 'bloqueios'], Meia: ['acoes_chute', 'xa', 'passes_prog', 'conducoes_prog', 'dribles', 'xg'],
       Atacante: ['xg_sem_pen', 'gols', 'acoes_chute', 'xa', 'conducoes_prog', 'dribles'], Goleiro: ['passe_pct', 'passes_prog'] } };
   const segDet = (attr, chaveE) => document.querySelectorAll(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
     bn.estado[chaveE] = b.getAttribute(attr); delete bn.ordem['det-tabela']; document.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); bn.redesenhar(['det-fonte', 'det-pesos', 'det-cab', 'det-tabela']); }));
-  segDet('data-dano', 'dano'); segDet('data-dpos', 'dpos');
-  dash.draw('det-fonte', (el) => { el.textContent = bn.estado.dano === '2026' ? 'Sofascore, Série A 2026 até 13/10 · 600+ minutos' : 'FBref, Série A 2024 completa · 900+ minutos'; });
-  dash.draw('det-pesos', (el) => { el.textContent = 'Entra no índice: ' + bn.DPESOS[bn.estado.dano][bn.estado.dpos].map((k) => bn.DET[k][0].toLowerCase()).join(', ') + '. Vezes driblado, perdas e erros contam contra.'; });
-  bn.detCols = () => bn.DPESOS[bn.estado.dano][bn.estado.dpos].slice(0, 6);
+  segDet('data-dpos', 'dpos');
+  bn.detRows = () => { const d = dash.data('detalhe'); return d.status === 'ok' ? d.data.filter((r) => String(r.temporada) === bn.estado.dano) : []; };
+  bn.detEsq = () => { const r = bn.detRows()[0]; return r ? r.esquema : 'fotmob'; };
+  dash.draw('det-anos', (el) => { const d = dash.data('detalhe'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const anos = [...new Set(d.data.map((r) => String(r.temporada)))].sort().reverse(); if (!anos.includes(bn.estado.dano)) bn.estado.dano = anos[0];
+    el.replaceChildren(...anos.map((a) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a; b.setAttribute('aria-pressed', String(a === bn.estado.dano));
+      b.addEventListener('click', () => { bn.estado.dano = a; delete bn.ordem['det-tabela']; bn.redesenhar(['det-anos', 'det-fonte', 'det-pesos', 'det-cab', 'det-tabela']); }); return b; })); });
+  dash.draw('det-fonte', (el) => { const r = bn.detRows()[0]; el.textContent = r ? `${r.fonte}, Série A ${r.temporada} · ${r.esquema === 'fbref' ? 900 : 600}+ minutos` : '—'; });
+  dash.draw('det-pesos', (el) => { el.textContent = 'Entra no índice: ' + bn.DPESOS[bn.detEsq()][bn.estado.dpos].map((k) => bn.DET[k][0].toLowerCase()).join(', ') + '. Vezes driblado, perdas e erros contam contra.'; });
+  bn.detCols = () => bn.DPESOS[bn.detEsq()][bn.estado.dpos].slice(0, 6);
   dash.draw('det-cab', (th) => { const tr = document.createElement('tr'); ['#', 'Jogador', 'Clube', 'Índice', 'Min', ...bn.detCols().map((k) => bn.DET[k][0])].forEach((t, i) => {
     const h = document.createElement('th'); h.textContent = t; if (i === 0 || i >= 3) h.className = 'n'; h.style.whiteSpace = i > 4 ? 'normal' : ''; if (i === 3) h.dataset.field = 'indice_det'; if (i === 1) h.dataset.field = 'nome'; tr.append(h); }); th.replaceChildren(tr); bn.ligarOrdem(th, 'det-tabela'); });
   bn.draw('det-tabela', (tb) => {
@@ -1397,16 +1423,64 @@
   dash.draw('ficha-detalhe', (el) => {
     const d = dash.data('detalhe'); el.replaceChildren();
     const rs = d.status === 'ok' ? d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha).sort((a, b) => b.temporada - a.temporada) : [];
-    if (!rs.length) { const p0 = document.createElement('p'); p0.className = 'bn-nota'; p0.textContent = 'Números detalhados (passes, duelos, desarmes) só existem para 2024 e 2026, com o mínimo de minutos.'; el.append(p0); return; }
+    if (!rs.length) { const p0 = document.createElement('p'); p0.className = 'bn-nota'; p0.textContent = 'Números detalhados (passes, duelos, desarmes) existem de 2020 em diante, pelo FotMob (os anos antigos chegam aos poucos), e em 2024 pelo FBref, com o mínimo de minutos.'; el.append(p0); return; }
     const cab = document.createElement('div'); cab.className = 'bn-cab'; const h = document.createElement('h3'); h.className = 'bn-h3'; h.textContent = 'O que ele faz em campo';
     const sp = document.createElement('span'); sp.className = 'bn-data'; sp.textContent = rs.map((r) => `${r.temporada}: ${r.fonte}, ${bn.int(r.minutos)} min, índice detalhado ${bn.int(r.indice_det)} entre os ${r.funcao.toLowerCase()}s`).join(' · ');
     cab.append(h, sp); el.append(cab);
     const w = document.createElement('div'); w.className = 'bn-scroll'; const t = document.createElement('table'); t.className = 'bn-t';
     const hr = t.createTHead().insertRow(); ['Medida', ...rs.flatMap((r) => [`${r.temporada} (por 90)`, 'Percentil'])].forEach((x, i) => { const th = document.createElement('th'); th.textContent = x; if (i) th.className = 'n'; hr.append(th); });
-    const ks = [...new Set(rs.flatMap((r) => bn.DPESOS[r.temporada][r.funcao] || []))];
+    const ks = [...new Set(rs.flatMap((r) => (bn.DPESOS[r.esquema] || {})[r.funcao] || []))];
     const b = t.createTBody(); ks.forEach((k) => { const tr = b.insertRow(); tr.append(bn.td(bn.DET[k][0])); rs.forEach((r) => { tr.append(bn.td(r[k] === '' || r[k] == null ? '–' : bn.dec(r[k], bn.DET[k][1]), true));
       const p = r['p_' + k]; const td = document.createElement('td'); td.className = 'bn-bar n'; if (p !== '' && p != null) { const i = document.createElement('i'); i.style.width = p + '%'; i.style.background = bn.cor(r.clube); const s2 = document.createElement('span'); s2.textContent = bn.int(p); td.append(i, s2); } else td.textContent = '–'; tr.append(td); }); });
     w.append(t); el.append(w);
+  });
+
+  // xG por time (FotMob)
+  bn.xgRows = () => { const d = dash.data('xg_times'); if (d.status !== 'ok' || !d.data.length) return []; const a = d3.max(d.data, (r) => +r.temporada); return d.data.filter((r) => +r.temporada === a); };
+  dash.draw('d-xg', (el) => { const rs = bn.xgRows(); el.textContent = rs.length ? `Série A ${rs[0].temporada}, ${d3.sum(rs, (r) => +r.jogos) / 2} jogos` : '—'; });
+  bn.XGC = [['Clube', 'clube'], ['J', 'jogos'], ['Gols', 'gols'], ['xG', 'xg'], ['Finalização', 'finalizacao'], ['Sofridos', 'gols_sofridos'], ['xG contra', 'xg_contra'], ['Defesa', 'goleiro_defesa'], ['Saldo de xG por jogo', 'saldo_xg']];
+  dash.draw('xg-cab', (th) => { const tr = document.createElement('tr'); bn.XGC.forEach(([t, f], i) => { const h = document.createElement('th'); h.textContent = t; h.dataset.field = f; if (i) h.className = 'n'; tr.append(h); }); th.replaceChildren(tr); bn.ligarOrdem(th, 'xg-tabela'); });
+  bn.draw('xg-tabela', (tb) => {
+    const rs = bn.porCampo('xg-tabela', bn.xgRows().slice().sort((a, b) => (b.saldo_xg / b.jogos) - (a.saldo_xg / a.jogos)), bn.XGC.map((c) => c[1]));
+    const sinal = (v, k = 1) => { const td = bn.td((+v > 0 ? '+' : '') + bn.dec(v, k), true); td.style.color = +v > 0.5 ? 'var(--bn-pos, #008932)' : (+v < -0.5 ? 'var(--bn-neg, #E9152D)' : ''); return td; };
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.temporada, r.clube].map(encodeURIComponent).join(','); if (bn.foco(r.clube)) tr.classList.add('bn-foco');
+      tr.append(bn.tdClube(r.clube), bn.td(r.jogos, true), bn.td(bn.int(r.gols), true), bn.td(bn.dec(r.xg), true), sinal(r.finalizacao), bn.td(bn.int(r.gols_sofridos), true), bn.td(bn.dec(r.xg_contra), true), sinal(r.goleiro_defesa),
+        sinal(r.saldo_xg / r.jogos, 2)); return tr; }));
+  });
+  // mapa de chutes do jogador (FotMob): campo de 105 x 68 m, gol em x = 105
+  bn.chutesJog = () => { const d = dash.data('chutes_jog'); if (d.status !== 'ok') return null; const rs = d.data.filter((r) => String(r.jogador_id) === bn.estado.ficha);
+    const a = d3.max(rs, (r) => +r.temporada); return { a, rs: rs.filter((r) => +r.temporada === a) }; };
+  dash.draw('d-chutes', (el) => { const c = bn.chutesJog(); el.textContent = c && c.rs.length ? `FotMob, Série A ${c.a} · círculo maior = chance melhor (xG)` : 'FotMob'; });
+  dash.draw('ficha-chutes', (el) => {
+    const d = dash.data('chutes_jog'); if (d.status !== 'ok') { bn.falha(el, d.status); return; }
+    el.replaceChildren(); const c = bn.chutesJog(); const rs = c.rs;
+    const W = Math.min(el.clientWidth || 360, 460), H = W * 0.66;
+    const x = d3.scaleLinear().domain([-34, 34]).range([6, W - 6]), y = d3.scaleLinear().domain([0, 40]).range([8, H - 6]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('max-width', W + 'px').attr('role', 'img').attr('aria-label', `Mapa de ${rs.length} chutes`);
+    const caixa = (x1, y1, x2, y2) => svg.append('rect').attr('x', x(x1)).attr('y', y(y1)).attr('width', x(x2) - x(x1)).attr('height', y(y2) - y(y1)).style('fill', 'none').style('stroke', 'rgba(0,100,40,0.25)');
+    svg.append('rect').attr('x', 2).attr('y', 2).attr('width', W - 4).attr('height', H - 4).attr('rx', 10).style('fill', '#EEF6EF');
+    caixa(-20.16, 0, 20.16, 16.5); caixa(-9.16, 0, 9.16, 5.5);
+    svg.append('line').attr('x1', x(-3.66)).attr('x2', x(3.66)).attr('y1', y(0)).attr('y2', y(0)).style('stroke', '#1D1D1F').attr('stroke-width', 3);
+    if (!rs.length) { svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').text('Sem chutes registrados pelo FotMob'); return; }
+    const cor = bn.cor(rs[0].clube), tip = bn.tip(el), px = (r) => x(34 - +r.y), py = (r) => y(105 - +r.x);
+    const vis = rs.filter((r) => 105 - +r.x <= 40).sort((a, b) => a.gol - b.gol);
+    svg.append('g').selectAll('circle').data(vis).join('circle').attr('cx', px).attr('cy', py).attr('r', (r) => 3 + 14 * Math.sqrt(+r.xg))
+      .style('fill', (r) => r.gol === 'True' || r.gol === true ? cor : 'transparent').style('fill-opacity', 0.8).style('stroke', cor).attr('stroke-width', 1.5)
+      .on('pointerenter', (ev, r) => { tip.style('display', null).selectAll('div').data([`${r.minuto}' contra ${bn.nome(r.rival_clube)}`, `xG ${bn.dec(r.xg, 2)} · ${{ Goal: 'gol', AttemptSaved: 'defendido', Miss: 'para fora', Post: 'na trave' }[r.tipo] || r.tipo}`, `${{ RightFoot: 'pé direito', LeftFoot: 'pé esquerdo', Header: 'cabeça' }[r.parte] || 'outro'}${r.situacao === 'Penalty' ? ', pênalti' : ''}`]).join('div').text((t) => t);
+        bn.posTip(el, tip, (px(r) / W) * el.clientWidth, (py(r) / H) * el.clientHeight + 10); }).on('pointerleave', () => tip.style('display', 'none'));
+    const g = rs.filter((r) => r.gol === 'True' || r.gol === true).length, xg = d3.sum(rs, (r) => +r.xg);
+    const p = document.createElement('p'); p.className = 'bn-nota'; p.style.marginTop = '6px';
+    p.textContent = `${rs.length} chutes, ${g} gols, xG ${bn.dec(xg, 1)}: ${g - xg >= 0 ? 'marcou ' + bn.dec(g - xg, 1) + ' a mais' : 'marcou ' + bn.dec(xg - g, 1) + ' a menos'} do que as chances indicavam. Cheio = gol; vazio = não entrou.`; el.append(p);
+  });
+  // lesionados (Transfermarkt)
+  dash.draw('d-les', (el) => { const d = dash.data('lesionados'); el.textContent = d.status === 'ok' && d.data[0] ? bn.data(d.data[0].data_coleta) : '—'; });
+  bn.draw('elenco-les', (tb) => {
+    const d = dash.data('lesionados'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = d.data.filter((r) => r.clube_nosso === bn.estado.elenco);
+    if (!rs.length) { const tr = document.createElement('tr'); const td = bn.td('Ninguém na lista de lesionados do Transfermarkt.'); td.colSpan = 4; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.tm_id);
+      const n = document.createElement('td'); if (r.jogador_id) { const b = document.createElement('button'); b.type = 'button'; b.className = 'bn-link'; b.textContent = r.nome; b.addEventListener('click', () => bn.verFicha(Math.round(+r.jogador_id))); n.append(b); } else n.textContent = r.nome;
+      tr.append(n, bn.td(r.posicao || '–'), bn.td(r.lesao || '–'), bn.td(r.ate || 'sem previsão')); return tr; }));
   });
 
   // comparador
