@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from elo import MAXG, matriz_placar, mult_margem
+from rebaixado import PENALIDADE
 
 ROOT = Path(__file__).resolve().parent.parent
 import os
@@ -51,9 +52,13 @@ def main() -> None:
     p, K, H = modelo["placar"], modelo["K"], modelo["mando"]
     margem = np.array([mult_margem(d) for d in range(2 * MAXG + 1)])
 
-    for m, v in zip(jogos.mandante, jogos.visitante):
+    resta = (38 - tab.jogos.values).astype(float)  # jogos que faltam de cada clube, para saber quem já caiu
+    n_cl = len(clubes)
+    caiu = lambda c: (pts > (pts[:, c] + 3 * resta[c])[:, None]).sum(1) >= n_cl - 3
+    for j, (m, v) in enumerate(zip(jogos.mandante, jogos.visitante)):
         a, b = ix[m], ix[v]
-        x = (R[:, a] + (H if v2 else 0) - R[:, b]) / 400
+        # quem já caiu rende bem abaixo do Elo (scripts/rebaixado.py): só na chance do jogo, o rating segue igual
+        x = (R[:, a] + (H if v2 else 0) - R[:, b] - PENALIDADE * caiu(a) + PENALIDADE * caiu(b)) / 400
         lm, lv = np.exp(p["a_m"] + p["b_m"] * x), np.exp(p["a_v"] + p["b_v"] * x)
         P = matriz_placar(lm, lv, p["theta"]).reshape(N, -1)
         k = (P.cumsum(1) < rng.random((N, 1))).sum(1).clip(max=P.shape[1] - 1)
@@ -63,6 +68,7 @@ def main() -> None:
         vit[:, a] += gm > gv; vit[:, b] += gv > gm
         sal[:, a] += gm - gv; sal[:, b] += gv - gm
         gp[:, a] += gm; gp[:, b] += gv
+        resta[a] -= 1; resta[b] -= 1
         e = 1 / (1 + 10 ** (-(R[:, a] + H - R[:, b]) / 400))
         d = K * margem[np.abs(gm - gv)] * (s - e)
         R[:, a] += d; R[:, b] -= d
@@ -78,7 +84,9 @@ def main() -> None:
         "rebaixamento": (pos > n - 4).mean(0), "posicao_media": pos.mean(0).round(1),
         "pos_p5": np.percentile(pos, 5, 0), "pos_p95": np.percentile(pos, 95, 0),
     })
-    vg, finais, cortes = libertadores(pos, clubes, modelo, con, rng)
+    vg, finais, cortes, direta, pre, camp = libertadores(pos, clubes, modelo, con, rng)
+    jogos.reset_index(drop=True).rename_axis("i").reset_index()[["i", "rodada", "data", "mandante", "visitante"]] \
+        .to_sql("sim_jogos", con, if_exists="replace", index=False)  # para a simulação à mão do painel
     res = res.join(vg, on="clube").sort_values(["pontos_medio", "titulo"], ascending=False)
     res.insert(0, "temporada", temporada)
     res.to_sql("simulacao", con, if_exists="replace", index=False)
@@ -191,7 +199,7 @@ def libertadores(pos, clubes, modelo, con, rng):
         if comp in camp:
             vg[f"campeao_{k}"] = [(camp[comp] == c).mean() for c in clubes]
     cortes = pd.Series(corte).value_counts(normalize=True).sort_index().rename_axis("ate_posicao").rename("prob").reset_index()
-    return vg, pd.DataFrame(linhas), cortes
+    return vg, pd.DataFrame(linhas), cortes, direta, pre, camp
 
 
 def relatorio(res, dist, jogos, temporada, N, modelo):

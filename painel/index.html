@@ -116,6 +116,69 @@
   .bn-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: var(--bn-label2); margin-top: 6px; }
   .bn-leg i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
   @media print { .bn [data-secao][hidden] { display: flex !important; } .bn [data-secao] { break-before: page; } .bn-abas { display: none; } }
+  .bn-sel { min-height: 36px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--bn-sep-forte); background: var(--bn-bg); color: var(--bn-label); font: inherit; font-size: 0.9375rem; max-width: 100%; }
+  .bn-bt { border: 0; background: transparent; color: var(--bn-acc); min-height: 36px; padding: 4px 0; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+  /* simulação à mão: cores de resultado discretas (verde, cinza e vermelho do sistema, bem claros) */
+  #sim-mao { --mao-v: rgba(52, 199, 89, 0.14); --mao-v-t: #008932; --mao-e: rgba(142, 142, 147, 0.16); --mao-e-t: #636366; --mao-d: rgba(255, 56, 60, 0.11); --mao-d-t: #D70015; }
+  .bn-mao-ctl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 16px; }
+  .bn-mao-lbl { font-size: 0.875rem; color: var(--bn-label2); }
+  .bn-mao-resumo { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-bottom: 20px; }
+  .bn-mao-kpi { flex: 1 1 240px; background: var(--bn-bg3); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--bn-cor, var(--bn-sep-forte)); }
+  .bn-mao-num { font-size: 2.25rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .bn-mao-rot { font-size: 0.9375rem; font-weight: 600; margin-top: 2px; }
+  .bn-mao-sub { color: var(--bn-label2); font-size: 0.8125rem; margin-top: 2px; }
+  .bn-mao-resumo > .bn-bt { align-self: center; }
+  .bn-mao-grade { display: grid; gap: 24px; }
+  .bn-mao-grade > *, .bn-mao-linha > *, .bn-mao-jogos { min-width: 0; }
+  @media (min-width: 1180px) { .bn-mao-grade { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } .bn-mao-lado { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; } }
+  .bn-mao-t tbody tr { will-change: transform; }
+  .bn-mao-op b, .bn-mao-t td, .bn-mao-num { transition: opacity 0.15s; }
+  #sim-mao.calc .bn-mao-op b, #sim-mao.calc .bn-mao-t td.n, #sim-mao.calc .bn-mao-ef b { opacity: 0.45; }
+  .bn-mao-rod { margin-bottom: 18px; }
+  .bn-mao-rod > .bn-h4 { margin: 0 0 6px; }
+  .bn-mao-linha { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--bn-sep); }
+  .bn-mao-linha.foco .bn-mao-jogo { box-shadow: inset 3px 0 0 var(--bn-acc); padding-left: 10px; }
+  .bn-mao-placar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); gap: 6px; align-items: center; font-weight: 600; font-size: 0.9375rem; }
+  .bn-mao-time { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 4px 8px; border-radius: 8px; }
+  .bn-mao-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bn-mao-time .bn-dot { flex: none; }
+  .bn-mao-time.lm { justify-self: start; } .bn-mao-time.lv { justify-self: end; }
+  .bn-mao-placar .bn-mao-time.v { background: var(--mao-v); color: var(--mao-v-t); }
+  .bn-mao-placar .bn-mao-time.e { background: var(--mao-e); color: var(--mao-e-t); }
+  .bn-mao-placar .bn-mao-time.d { background: var(--mao-d); color: var(--mao-d-t); }
+  .bn-mao-gol { width: 44px; height: 40px; text-align: center; border: 1px solid var(--bn-sep-forte); border-radius: 10px; background: var(--bn-bg3); color: var(--bn-label); font: inherit; font-size: 1.0625rem; font-weight: 600; -moz-appearance: textfield; }
+  .bn-mao-gol::-webkit-inner-spin-button, .bn-mao-gol::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .bn-mao-x { color: var(--bn-label3); font-weight: 400; }
+  .bn-mao-ops { display: flex; gap: 4px; margin-top: 8px; }
+  .bn-mao-op { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 6px; border: 0; border-radius: 10px; background: var(--bn-bg3); color: var(--bn-label); font: inherit; cursor: pointer; }
+  .bn-mao-op-rot { font-size: 0.75rem; color: var(--bn-label2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bn-mao-op b { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .bn-mao-op small { font-size: 0.6875rem; color: var(--bn-label2); font-variant-numeric: tabular-nums; }
+  .bn-mao-op:hover:not([aria-pressed="true"]) { background: rgba(118, 118, 128, 0.12); }
+  .bn-mao-op[aria-pressed="true"] { background: var(--bn-acc); color: #FFFFFF; }
+  .bn-mao-op[aria-pressed="true"] .bn-mao-op-rot { color: #FFFFFF; }
+  .bn-mao-jogo > .bn-mao-sub { margin-top: 6px; }
+  .bn-mao-pq { min-height: 132px; background: var(--bn-bg3); border-radius: 12px; padding: 10px 12px; font-size: 0.8125rem; line-height: 1.45; color: var(--bn-label); align-self: start; }
+  .bn-mao-pq-tit { font-weight: 600; font-size: 0.75rem; color: var(--bn-label2); margin-bottom: 2px; }
+  .bn-mao-pq p { margin: 0 0 6px; }
+  .bn-mao-ef { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+  .bn-mao-ef li { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+  .bn-mao-ef.antes b { color: var(--bn-label2); font-weight: 500; }
+  .bn-mao-ef li span { color: var(--bn-label2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bn-mao-t td small { color: var(--bn-label2); font-size: 0.75rem; }
+  .bn-mao-forma { white-space: nowrap; }
+  .bn-mao-r { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 2px; border-radius: 6px; font-size: 0.6875rem; font-weight: 700; }
+  .bn-mao-r.v { background: var(--mao-v); color: var(--mao-v-t); } .bn-mao-r.e { background: var(--mao-e); color: var(--mao-e-t); } .bn-mao-r.d { background: var(--mao-d); color: var(--mao-d-t); }
+  @media (max-width: 720px) {
+    .bn-mao-linha { grid-template-columns: 1fr; gap: 8px; }
+    .bn-mao-num { font-size: 1.875rem; }
+    .bn-mao-gol { width: 38px; height: 38px; }
+    .bn-mao-placar { gap: 4px; }
+    .bn-mao-time { padding: 4px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bn-mao-op b, .bn-mao-t td, .bn-mao-num { transition: none; } }
+  .bn-ult td.bn-ult-forte { font-weight: 700; }
+  .bn-t.bn-ult td:first-child { white-space: normal; min-width: 160px; }
 </style>
 
 <div class="bn" lang="pt-BR">
@@ -160,6 +223,52 @@
         </table>
       </div>
       <p class="bn-nota" style="margin-top: 10px">G4 é só a posição na tabela. "Liberta direta" e "Pré-Liberta" já contam as vagas que descem quando um campeão de copa já está classificado ou foi rebaixado.</p>
+    </div>
+    <div class="bn-card" id="rodada-final" data-draw="ult-card">
+      <div class="bn-cab"><h3 class="bn-h3">Rodada final: o que falta decidir</h3><span class="bn-data">200 mil cenários · modelo combinado com o mercado</span></div>
+      <p class="bn-nota" style="margin-bottom: 10px">Os jogos da última rodada são ao mesmo tempo, então cada um é sorteado à parte. O número principal é a média do nosso modelo com o mercado de apostas: nas últimas rodadas o mercado acertou mais, porque enxerga quem vai poupar titulares. A faixa mostra o menor e o maior valor entre seis versões (modelo, mercado, combinado, sem a penalidade de rebaixado e com mando de campo menor ou maior).</p>
+      <div class="bn-scroll"><table class="bn-t bn-ult" aria-label="Brigas abertas na rodada final">
+        <thead><tr><th>Clube</th><th>Briga</th><th class="n">Chance</th><th class="n">Faixa</th><th class="n">Modelo</th><th class="n">Mercado</th></tr></thead>
+        <tbody data-draw="ult-brigas"></tbody>
+      </table></div>
+      <h4 class="bn-h4" style="margin: 18px 0 4px">Os jogos</h4>
+      <div class="bn-scroll"><table class="bn-t bn-ult" aria-label="Jogos da rodada final">
+        <thead><tr><th>Jogo</th><th class="n">Modelo</th><th class="n">Mercado</th><th class="n">Combinado</th></tr></thead>
+        <tbody data-draw="ult-jogos"></tbody>
+      </table></div>
+      <p class="bn-nota" style="margin-top: 6px">Chance de vitória do mandante, empate e vitória do visitante.</p>
+      <h4 class="bn-h4" style="margin: 18px 0 4px">Quem cai em cada combinação</h4>
+      <p class="bn-nota" style="margin-bottom: 6px">Os três jogos que decidem o rebaixamento. Quando aparece uma porcentagem, a vaga sai no saldo de gols.</p>
+      <div class="bn-scroll"><table class="bn-t bn-ult" aria-label="Combinações do rebaixamento">
+        <thead><tr><th>Combinação</th><th class="n">Chance</th><th>Caem</th></tr></thead>
+        <tbody data-draw="ult-cen"></tbody>
+      </table></div>
+    </div>
+    <div class="bn-card" id="sim-mao">
+      <div class="bn-cab"><h3 class="bn-h3">Simulação à mão</h3><span class="bn-data">Modelo com dados até <span data-draw="d-mao">—</span></span></div>
+      <p class="bn-nota" style="margin-bottom: 12px">Escolha o resultado de cada jogo, ou digite o placar, e a tabela se monta. Diferente de um simulador comum, aqui cada resultado vem com a chance de acontecer, e as chances dos outros jogos e da tabela mudam conforme você escolhe.</p>
+      <div class="bn-mao-ctl">
+        <label class="bn-mao-lbl" for="bn-mao-clube">Explicar para</label>
+        <select class="bn-sel" id="bn-mao-clube" data-draw="mao-clubes"></select>
+        <div class="bn-seg" role="group" aria-label="Objetivo">
+          <button type="button" data-maoobj="titulo" aria-pressed="false">Título</button>
+          <button type="button" data-maoobj="g4" aria-pressed="false">G4</button>
+          <button type="button" data-maoobj="lib" aria-pressed="true">Libertadores</button>
+          <button type="button" data-maoobj="cai" aria-pressed="false">Cair</button>
+        </div>
+      </div>
+      <div class="bn-mao-resumo" data-draw="mao-resumo" aria-live="polite"></div>
+      <div class="bn-mao-grade">
+        <div class="bn-mao-jogos" data-draw="mao-jogos"></div>
+        <div class="bn-mao-lado">
+          <h4 class="bn-h4" data-draw="mao-tab-tit">Tabela</h4>
+          <div class="bn-scroll"><table class="bn-t bn-mao-t" aria-label="Tabela com os resultados escolhidos">
+            <thead><tr><th class="n">#</th><th>Clube</th><th class="n">Pts</th><th class="n">J</th><th>Seus jogos</th><th class="n">Título</th><th class="n">Liberta</th><th class="n">Cai</th></tr></thead>
+            <tbody data-draw="mao-tabela"></tbody>
+          </table></div>
+          <p class="bn-nota" style="margin-top: 8px">Chances com os seus resultados; o número pequeno é a mudança em relação a hoje. Seus jogos: V vitória, E empate, D derrota.</p>
+        </div>
+      </div>
     </div>
     <div class="bn-grid2">
       <div class="bn-card" id="zona-liberta">
@@ -869,6 +978,30 @@
     document.querySelectorAll('[data-era-txt]').forEach((x) => { x.hidden = x.dataset.eraTxt !== bn.estado.era; });
     bn.redesenhar(['era-clubes', 'era-campo', 'era-form']);
   }));
+  document.querySelectorAll('#bn-mao-clube').forEach((el) => el.addEventListener('change', () => { bn.estado.mao.clube = el.value; bn.redesenhar(bn.MAO); }));
+  document.querySelectorAll('[data-maoobj]').forEach((b) => b.addEventListener('click', () => {
+    bn.estado.mao.obj = b.dataset.maoobj;
+    document.querySelectorAll('[data-maoobj]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    bn.redesenhar(bn.MAO);
+  }));
+  document.querySelectorAll('#sim-mao').forEach((card) => {
+    card.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-limpar]')) { bn.estado.mao.fix = {}; bn.maoMudou(); return; }
+      const b = ev.target.closest('button[data-k]'); if (!b) return;
+      const f = bn.estado.mao.fix, k = b.dataset.k, v = b.dataset.v;
+      if (k[0] === 'f') { if (f[k] === v) delete f[k]; else f[k] = v; }
+      else if (f[k] && f[k].t === 'r' && f[k].v === v) delete f[k]; else f[k] = { t: 'r', v };
+      bn.maoMudou();
+    });
+    card.addEventListener('change', (ev) => {
+      const i = ev.target.closest('input.bn-mao-gol'); if (!i) return;
+      const k = i.dataset.k, irmaos = card.querySelectorAll(`input.bn-mao-gol[data-k="${k}"]`);
+      const gm = irmaos[0].value, gv = irmaos[1].value, f = bn.estado.mao.fix;
+      if (gm === '' && gv === '') { delete f[k]; bn.maoMudou(); return; }
+      if (gm === '' || gv === '') return; // espera o outro lado
+      f[k] = { t: 'p', gm: Math.max(0, Math.min(9, Math.round(+gm))), gv: Math.max(0, Math.min(9, Math.round(+gv))) }; bn.maoMudou();
+    });
+  });
   // buscas: o texto escolhido vira estado quando bate com uma opção
   const busca = (id, aplicar) => document.querySelectorAll('#' + id).forEach((el) => {
     el.addEventListener('change', () => aplicar(el)); el.addEventListener('input', () => { if (el.list && [...el.list.options].some((o) => o.value === el.value)) aplicar(el); });
@@ -891,7 +1024,7 @@
   document.querySelectorAll('#bn-meus-busca').forEach((el) => el.addEventListener('input', () => { bn.estado.meusFiltro = el.value.trim().toLowerCase(); dash.draw('meus-lista'); }));
   document.querySelectorAll('#bn-meus-limpar').forEach((el) => el.addEventListener('click', () => { bn.meus = []; bn.salvarMeus(); bn.redesenhar(bn.DEP_MEUS); }));
 
-  document.querySelectorAll('table.bn-t').forEach((t) => { const tb = t.querySelector('tbody[data-draw]'); const th = t.querySelector('thead:not([data-draw])'); if (tb && th) bn.ligarOrdem(th, tb.dataset.draw); });
+  document.querySelectorAll('table.bn-t:not(.bn-mao-t)').forEach((t) => { const tb = t.querySelector('tbody[data-draw]'); const th = t.querySelector('thead:not([data-draw])'); if (tb && th) bn.ligarOrdem(th, tb.dataset.draw); });
   // ---------------- topo e datas
   const txt = (name, id, field, row, fmt) => dash.draw(name, (el) => { const d = dash.data(id); el.textContent = d.status === 'ok' && d.data[row] ? fmt(d.data[row][field]) : '—'; });
   txt('meta-n', 'meta', 'n_simulacoes', 0, bn.int); txt('meta-jogos', 'meta', 'jogos_disputados', 0, bn.int); txt('meta-resto', 'meta', 'jogos_restantes', 0, bn.int);
@@ -968,6 +1101,344 @@
     const d = dash.data('finais');
     const e = d.status === 'ok' ? d.data.map((r) => r.estimado).filter(Boolean) : [];
     el.textContent = e.length ? e.join('; ') + '.' : '';
+  });
+  // ---------------- rodada final (scripts/ultima_rodada.py)
+  bn.ULTV = { comb: 'Combinado (principal)', mod: 'Só o modelo', mkt: 'Só o mercado' };
+  bn.ultBrigas = () => {
+    const d = dash.data('ult_sens'); if (d.status !== 'ok' || !d.data.length) return null;
+    const por = new Map(); d.data.forEach((r) => { if (!por.has(r.clube)) por.set(r.clube, {}); por.get(r.clube)[r.versao] = r; });
+    const out = [];
+    por.forEach((v, clube) => [['lib', 'Libertadores'], ['cai', 'Rebaixamento'], ['titulo', 'Título']].forEach(([f, nome]) => {
+      const c = v[bn.ULTV.comb]; if (!c) return; const x = +c[f];
+      if (x <= 0.001 || x >= 0.999) return;
+      const todos = Object.values(v).map((r) => +r[f]);
+      out.push({ clube, briga: nome, chance: x, min: Math.min(...todos), max: Math.max(...todos), mod: +(v[bn.ULTV.mod] || {})[f], mkt: +(v[bn.ULTV.mkt] || {})[f] });
+    }));
+    return out.sort((a, b) => (a.briga > b.briga ? 1 : a.briga < b.briga ? -1 : b.chance - a.chance));
+  };
+  dash.draw('ult-card', (el) => { const d = dash.data('ult_sens'); el.hidden = !(d.status === 'ok' && d.data.length); });
+  bn.draw('ult-brigas', (tb) => {
+    const rows = bn.ultBrigas(); if (!rows) { tb.replaceChildren(); return; }
+    const p = (v) => bn.pct(100 * v);
+    tb.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); if (bn.foco(r.clube)) tr.classList.add('bn-foco');
+      tr.append(bn.tdClube(r.clube), bn.td(r.briga), bn.td(p(r.chance), true, 'bn-ult-forte'), bn.td(`${p(r.min)} a ${p(r.max)}`, true), bn.td(p(r.mod), true), bn.td(p(r.mkt), true)); return tr; }));
+  });
+  dash.draw('ult-jogos', (tb) => {
+    const d = dash.data('ult_jogos'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const t = (a, b, c) => [a, b, c].map((v) => (v === '' || v == null ? '–' : d3.format('.0f')(100 * +v))).join(' / ');
+    tb.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); if (bn.foco(r.mandante) || bn.foco(r.visitante)) tr.classList.add('bn-foco');
+      tr.append(bn.td(`${bn.nome(r.mandante)} × ${bn.nome(r.visitante)}`), bn.td(t(r.casa, r.empate, r.fora), true), bn.td(t(r.mkt_casa, r.mkt_empate, r.mkt_fora), true), bn.td(t(r.comb_casa, r.comb_empate, r.comb_fora), true, 'bn-ult-forte')); return tr; }));
+  });
+  bn.draw('ult-cen', (tb) => {
+    const d = dash.data('ult_cen'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rs = d.data.filter((r) => r.briga === 'rebaixamento').sort((a, b) => +b.chance - +a.chance);
+    if (!rs.length) { tb.replaceChildren(); return; }
+    const fora = new Set(['briga', 'combinacao', 'chance']), clubes = Object.keys(rs[0]).filter((k) => !fora.has(k));
+    const verbo = (t) => t.split('; ').map((x) => x.replace(/^(.+?) (vence|empata com|perde para) (.+)$/, (m, a, v, b) => v === 'vence' ? `${bn.nome(a)} vence` : v === 'perde para' ? `${bn.nome(b)} vence` : `${bn.nome(a)} e ${bn.nome(b)} empatam`)).join(' · ');
+    tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr');
+      const caem = clubes.filter((c) => r[c] !== '' && +r[c] >= 0.01).sort((a, b) => +r[b] - +r[a]).map((c) => `${bn.nome(c)}${+r[c] < 0.99 ? ' (' + d3.format('.0f')(100 * +r[c]) + '%)' : ''}`).join(', ');
+      tr.append(bn.td(verbo(r.combinacao)), bn.td(bn.pct(100 * +r.chance), true), bn.td(caem)); return tr; }));
+  });
+  // ---------------- simulação à mão: o modelo de scripts/simular.py rodando no navegador
+  bn.estado.mao = { clube: 'Palmeiras', obj: 'lib', fix: {} };
+  bn.MAO = ['mao-resumo', 'mao-jogos', 'mao-tabela', 'mao-tab-tit'];
+  bn.MAOOBJ = ['titulo', 'g4', 'lib', 'cai'];
+  bn.MAOTXT = { titulo: 'título', g4: 'G4', lib: 'Libertadores', cai: 'cair' };
+  bn.MAON = 20000;
+  bn.maoDados = () => {
+    const j = dash.data('sim_jogos'), t = dash.data('sim_tab'), p = dash.data('sim_param'), f = dash.data('finais');
+    for (const d of [j, t, p, f]) if (d.status !== 'ok') return { status: d.status };
+    if (bn._maoD && bn._maoD.src === t.data && bn._maoD.srcJ === j.data && bn._maoD.srcF === f.data) return bn._maoD;
+    const par = Object.fromEntries(p.data.map((r) => [r.chave, +r.valor]));
+    const clubes = t.data.map((r) => r.clube), ix = new Map(clubes.map((c, i) => [c, i]));
+    const jogos = j.data.map((r) => ({ rodada: +r.rodada, data: r.data, m: r.mandante, v: r.visitante, a: ix.get(r.mandante), b: ix.get(r.visitante) }));
+    const fins = f.data.map((r) => {
+      const jog = r.elo_a === '' || r.elo_a == null;
+      return { comp: r.competicao, data: r.data, a: r.time_a, b: r.time_b, pa: +r.p_a / 100, jogada: jog, camp: jog ? (+r.p_a >= 50 ? r.time_a : r.time_b) : null };
+    });
+    bn._maoD = { status: 'ok', src: t.data, srcJ: j.data, srcF: f.data, par, clubes, ix, n: clubes.length, jogos, fins, abertas: fins.filter((x) => !x.jogada),
+      pts: t.data.map((r) => +r.pontos), vit: t.data.map((r) => +r.vitorias), sal: t.data.map((r) => +r.saldo), gp: t.data.map((r) => +r.gols_pro),
+      jg: t.data.map((r) => +r.jogos), elo: t.data.map((r) => +r.elo) };
+    bn._maoBase = null;
+    return bn._maoD;
+  };
+  bn.maoRng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  // ordem da tabela: pontos, vitórias, saldo, gols pró (como em simular.py)
+  bn.maoOrdem = (n, pts, vit, sal, gp) => [...Array(n).keys()].sort((x, y) => (pts[y] - pts[x]) || (vit[y] - vit[x]) || (sal[y] - sal[x]) || (gp[y] - gp[x]) || (x - y));
+  // vagas da Libertadores (mesma regra de libertadores() em simular.py): 0 fora, 1 pré, 2 direta
+  bn.maoLiberta = (D0, ordem, pos, camp, vice) => {
+    const { n, ix, clubes } = D0, caiu = (i) => pos[i] > n - 4, ok = (c) => ix.has(c) && !caiu(ix.get(c));
+    const D = [], Pq = [], lib = new Int8Array(n);
+    for (const comp of ['Libertadores', 'Sul-Americana']) { const c = camp[comp]; if (c && ok(c) && !D.includes(c)) D.push(c); }
+    const nDir = 5 + D.length, cc = camp['Copa do Brasil'], vv = vice['Copa do Brasil'];
+    if (cc && ok(cc) && !D.includes(cc)) D.push(cc);
+    for (const i of ordem) { if (D.length >= nDir) break; if (!caiu(i) && !D.includes(clubes[i])) D.push(clubes[i]); }
+    if (vv && ok(vv) && !D.includes(vv)) Pq.push(vv);
+    for (const i of ordem) { if (Pq.length >= 2) break; if (!caiu(i) && !D.includes(clubes[i]) && !Pq.includes(clubes[i])) Pq.push(clubes[i]); }
+    D.forEach((c) => { lib[ix.get(c)] = 2; }); Pq.forEach((c) => { lib[ix.get(c)] = 1; });
+    return lib;
+  };
+  // motor da simulação: acumula cenários aos poucos (passo), para a tela não travar
+  bn.maoMotor = (D0, fix) => {
+    const { n, jogos, fins, par } = D0, J = jogos.length, F = fins.length, G = J + F, M = par.maxg + 1, K4 = 4;
+    const rnd = bn.maoRng(2026);
+    const pm = new Float64Array(M), pv = new Float64Array(M), cel = new Float64Array(M * M);
+    const resta0 = D0.jg.map((x) => 2 * (n - 1) - x);
+    const res = { N: 0, W: 0, conj: 0, obj: new Float64Array(n * K4), outW: new Float64Array(G * 3), acc: new Float64Array(G * 3 * n * K4), sc: new Float64Array(J * M * M), M, J, F, n };
+    const { obj, outW, acc, sc } = res;
+    const outs = new Int8Array(G), cela = new Int16Array(J);
+    const pts = new Float64Array(n), vit = new Float64Array(n), sal = new Float64Array(n), gp = new Float64Array(n), R = new Float64Array(n), resta = new Float64Array(n);
+    const caiu = (c) => { const mx = pts[c] + 3 * resta[c]; let k = 0; for (let o = 0; o < n; o++) if (pts[o] > mx) k++; return k >= n - 3 ? 1 : 0; };
+    const margem = (d) => (d <= 1 ? 1 : d === 2 ? 1.5 : (11 + d) / 8);
+    const pos = new Int16Array(n), oc = new Uint8Array(n * K4), liga = new Int16Array(n * K4);
+    const passo = (N) => {
+      for (let s = 0; s < N; s++) {
+        for (let c = 0; c < n; c++) { pts[c] = D0.pts[c]; vit[c] = D0.vit[c]; sal[c] = D0.sal[c]; gp[c] = D0.gp[c]; R[c] = D0.elo[c]; resta[c] = resta0[c]; }
+        let w = 1;
+        for (let j = 0; j < J; j++) {
+          const { a, b } = jogos[j], f = fix['j' + j];
+          const x = (R[a] + par.mando - R[b] - par.penalidade * caiu(a) + par.penalidade * caiu(b)) / 400;
+          const lm = Math.exp(par.a_m + par.b_m * x), lv = Math.exp(par.a_v + par.b_v * x);
+          pm[0] = Math.exp(-lm); pv[0] = Math.exp(-lv); for (let k = 1; k < M; k++) { pm[k] = pm[k - 1] * lm / k; pv[k] = pv[k - 1] * lv / k; }
+          let tot = 0, sm = 0, se = 0, sv = 0;
+          for (let i = 0; i < M; i++) for (let k = 0; k < M; k++) { const q = pm[i] * pv[k] * (i === k ? 1 + par.theta : 1); cel[i * M + k] = q; tot += q; if (i > k) sm += q; else if (i === k) se += q; else sv += q; }
+          let gm, gv;
+          if (f && f.t === 'p') { gm = f.gm; gv = f.gv; w *= (gm < M && gv < M ? cel[gm * M + gv] : 0) / tot; }
+          else {
+            const alvo = f ? f.v : null, lim = alvo === 'm' ? sm : alvo === 'e' ? se : alvo === 'v' ? sv : tot;
+            if (alvo) w *= lim / tot;
+            let u = rnd() * lim; gm = 0; gv = 0;
+            busca: for (let i = 0; i < M; i++) for (let k = 0; k < M; k++) {
+              if (alvo && (alvo === 'm' ? !(i > k) : alvo === 'e' ? i !== k : !(i < k))) continue;
+              u -= cel[i * M + k]; gm = i; gv = k; if (u <= 0) break busca;
+            }
+          }
+          const r = gm > gv ? 0 : gm === gv ? 1 : 2; outs[j] = r; cela[j] = gm * M + gv;
+          pts[a] += r === 0 ? 3 : r === 1 ? 1 : 0; pts[b] += r === 2 ? 3 : r === 1 ? 1 : 0;
+          if (r === 0) vit[a]++; if (r === 2) vit[b]++;
+          sal[a] += gm - gv; sal[b] += gv - gm; gp[a] += gm; gp[b] += gv;
+          const e = 1 / (1 + 10 ** (-(R[a] + par.mando - R[b]) / 400)), d = par.K * margem(Math.abs(gm - gv)) * ((r === 0 ? 1 : r === 1 ? 0.5 : 0) - e);
+          R[a] += d; R[b] -= d; resta[a]--; resta[b]--;
+        }
+        const ordem = bn.maoOrdem(n, pts, vit, sal, gp); ordem.forEach((c, k) => { pos[c] = k + 1; });
+        const camp = {}, vice = {};
+        fins.forEach((f0, i) => {
+          let ga;
+          if (f0.jogada) ga = f0.camp === f0.a;
+          else { const fx = fix['f' + i]; if (fx) { ga = fx === 'a'; w *= ga ? f0.pa : 1 - f0.pa; } else ga = rnd() < f0.pa; }
+          camp[f0.comp] = ga ? f0.a : f0.b; vice[f0.comp] = ga ? f0.b : f0.a; outs[J + i] = ga ? 0 : 2;
+        });
+        const lib = bn.maoLiberta(D0, ordem, pos, camp, vice);
+        for (let c = 0; c < n; c++) { oc[c * 4] = pos[c] === 1; oc[c * 4 + 1] = pos[c] <= 4; oc[c * 4 + 2] = lib[c] > 0; oc[c * 4 + 3] = pos[c] > n - 4; }
+        res.W += w; for (let j = 0; j < J; j++) sc[j * M * M + cela[j]] += w;
+        let nq = 0; for (let q = 0; q < n * 4; q++) if (oc[q]) { obj[q] += w; liga[nq++] = q; }
+        for (let g = 0; g < G; g++) { const o = outs[g], base = (g * 3 + o) * n * K4; outW[g * 3 + o] += w; for (let z = 0; z < nq; z++) acc[base + liga[z]] += w; }
+      }
+      res.N += N; res.conj = res.W / res.N;
+    };
+    return { res, passo };
+  };
+  bn.maoSimular = (D0, fix, N) => { const m = bn.maoMotor(D0, fix); m.passo(N); return m.res; };
+  bn.maoChave = () => JSON.stringify(bn.estado.mao.fix);
+  // agenda: o resultado anterior fica na tela até o primeiro lote do novo ficar pronto; depois refina em lotes
+  bn.MAOLOTE = Array(20).fill(1000); // 20 lotes de 1.000 = 20.000 cenários; cada lote leva uns 45 ms
+  // dois cálculos em lotes: a base (sem escolhas, sempre termina) e o das suas escolhas (o mais novo vence)
+  bn.maoTick = () => {
+    bn._maoTimer = null;
+    const job = bn._maoJob, B = bn._maoBaseJob;
+    const alvo = job && job.lote < bn.MAOLOTE.length ? job : B && B.lote < bn.MAOLOTE.length ? B : null;
+    if (!alvo) return;
+    alvo.motor.passo(bn.MAOLOTE[alvo.lote++]);
+    const r = Object.assign(alvo.motor.res, { chave: alvo.chave, D0: alvo.D0 });
+    if (alvo === B) bn._maoBase = r;
+    if (alvo.chave === bn.maoChave()) { bn._maoRes = r; if (alvo.lote === 1) document.querySelectorAll('#sim-mao').forEach((c) => c.classList.remove('calc')); }
+    if (alvo === job && job.lote >= bn.MAOLOTE.length) bn._maoJob = null;
+    bn.redesenhar(bn.MAO);
+    bn._maoTimer = setTimeout(bn.maoTick, 0);
+  };
+  bn.maoMudou = () => {
+    const D0 = bn.maoDados(); if (D0.status !== 'ok') return;
+    if (!bn._maoBaseJob || bn._maoBaseJob.D0 !== D0) { bn._maoBaseJob = { chave: '{}', D0, motor: bn.maoMotor(D0, {}), lote: 0 }; bn._maoBase = null; bn._maoRes = null; bn._maoJob = null; }
+    const chave = bn.maoChave();
+    if (chave === '{}') { bn._maoJob = null; if (bn._maoBase) bn._maoRes = bn._maoBase; }
+    else if (!(bn._maoJob && bn._maoJob.chave === chave)) {
+      if (bn._maoRes && bn._maoRes.chave === chave && bn._maoRes.D0 === D0) bn._maoJob = null;
+      else { bn._maoJob = { chave, D0, motor: bn.maoMotor(D0, JSON.parse(chave)), lote: 0 }; document.querySelectorAll('#sim-mao').forEach((c) => c.classList.add('calc')); }
+    }
+    bn.redesenhar(bn.MAO); // resposta imediata: botões, placares e pontos da tabela
+    if (!bn._maoTimer) bn._maoTimer = setTimeout(bn.maoTick, 0);
+  };
+  bn.maoRodar = () => {
+    const D0 = bn.maoDados(); if (D0.status !== 'ok') return null;
+    if (!bn._maoBaseJob || bn._maoBaseJob.D0 !== D0) { if (bn._maoIni !== D0) { bn._maoIni = D0; setTimeout(bn.maoMudou, 0); } return null; }
+    return bn._maoBase && bn._maoRes ? bn._maoRes : null;
+  };
+  bn.maoPct = (v) => bn.pct(100 * v);
+  bn.maoChance = (res, c, k) => (res.W ? res.obj[c * 4 + k] / res.W : 0);
+  // pontos e jogos da tabela com os resultados escolhidos
+  bn.maoTabela = (D0) => {
+    const pts = [...D0.pts], vit = [...D0.vit], sal = [...D0.sal], gp = [...D0.gp], jg = [...D0.jg], forma = D0.clubes.map(() => []);
+    D0.jogos.forEach((g, j) => {
+      const f = bn.estado.mao.fix['j' + j]; if (!f) return;
+      const r = f.t === 'p' ? (f.gm > f.gv ? 'm' : f.gm === f.gv ? 'e' : 'v') : f.v;
+      pts[g.a] += r === 'm' ? 3 : r === 'e' ? 1 : 0; pts[g.b] += r === 'v' ? 3 : r === 'e' ? 1 : 0; jg[g.a]++; jg[g.b]++;
+      if (r === 'm') vit[g.a]++; if (r === 'v') vit[g.b]++;
+      if (f.t === 'p') { sal[g.a] += f.gm - f.gv; sal[g.b] += f.gv - f.gm; gp[g.a] += f.gm; gp[g.b] += f.gv; }
+      forma[g.a].push(r === 'm' ? 'v' : r === 'e' ? 'e' : 'd'); forma[g.b].push(r === 'v' ? 'v' : r === 'e' ? 'e' : 'd');
+    });
+    return { pts, jg, forma, ordem: bn.maoOrdem(D0.n, pts, vit, sal, gp) };
+  };
+  // texto da caixinha "por que esse jogo importa"
+  bn.maoPorque = (D0, res, base, g, ehFinal) => {
+    const C = D0.ix.get(bn.estado.mao.clube) ?? 0, nomeC = bn.nome(D0.clubes[C]), obj = bn.estado.mao.obj, k = bn.MAOOBJ.indexOf(obj), O = bn.MAOTXT[obj];
+    const T = bn.maoTabela(D0), pC = bn.maoChance(res, C, k), linhas = [];
+    const gi = ehFinal ? D0.jogos.length + g : g, fixo = !!bn.estado.mao.fix[(ehFinal ? 'f' : 'j') + g];
+    const fonte = fixo ? base : res; // jogo já escolhido: o efeito de cada resultado vem da simulação sem escolhas
+    const cond = (gi, o) => { const w = fonte.outW[gi * 3 + o]; return w > 0 ? fonte.acc[(gi * 3 + o) * D0.n * 4 + C * 4 + k] / w : null; };
+    if (ehFinal) {
+      const f = D0.fins[g];
+      if (obj !== 'lib') return { motivo: `Esta final só decide vagas na Libertadores. Não muda a chance de ${O} de ninguém.`, efeito: null };
+      const motivo = `O campeão da ${f.comp} ganha vaga direta. Se ele já estiver classificado pela tabela, a vaga que seria dele desce para o próximo colocado. Por isso a final mexe com quem está na beira da zona da Libertadores.`;
+      return { motivo, efeito: [[`${bn.nome(f.a)} campeão`, cond(gi, 0)], [`${bn.nome(f.b)} campeão`, cond(gi, 2)]] };
+    }
+    const j = D0.jogos[g], lados = [j.a, j.b];
+    if (lados.includes(C)) linhas.push(`O ${nomeC} joga. Vitória vale 3 pontos e empate, 1, na conta direta da ${obj === 'cai' ? 'fuga da queda' : 'briga por ' + O}.`);
+    else lados.forEach((t) => {
+      const pt = bn.maoChance(res, t, k), dif = T.pts[t] - T.pts[C], nome = bn.nome(D0.clubes[t]), restaC = 2 * (D0.n - 1) - T.jg[C];
+      if (pt > 0.01 && pt < 0.99 && pC > 0.01 && pC < 0.99 && Math.abs(dif) <= 3 * restaC + 3)
+        linhas.push(`O ${nome} briga com o ${nomeC} pela mesma coisa (${T.pts[t]} pontos, contra ${T.pts[C]}). Cada ponto do ${nome} ${obj === 'cai' ? 'deixa o ' + nomeC + ' mais perto da zona' : 'dificulta a vida do ' + nomeC}.`);
+      const depois = D0.jogos.find((x, xi) => xi !== g && !bn.estado.mao.fix['j' + xi] && x.data > j.data && ((x.a === t && x.b === C) || (x.b === t && x.a === C)));
+      if (depois) linhas.push(`O ${nome} ainda pega o ${nomeC} na ${depois.rodada}ª rodada. O resultado de agora muda a força dele nesse jogo${bn.maoChance(res, t, 3) > 0.01 && bn.maoChance(res, t, 3) < 0.99 ? ', e se ele já cair antes, rende bem menos (é a regra do rebaixado)' : ''}.`);
+    });
+    const ef = [['m', 0, `${bn.nome(j.m)} vence`], ['e', 1, 'Empate'], ['v', 2, `${bn.nome(j.v)} vence`]].map(([, o, rot]) => [rot, cond(gi, o)]);
+    const vals = ef.map((e) => e[1]).filter((v) => v !== null), spread = vals.length ? Math.max(...vals) - Math.min(...vals) : 0;
+    if (!linhas.length) linhas.push(spread < 0.02 ? `Nenhum dos dois briga com o ${nomeC} pela mesma coisa. O efeito na chance de ${O} é quase nulo.` : `Os dois não brigam diretamente com o ${nomeC}, mas o resultado mexe na tabela de quem está em volta.`);
+    return { motivo: linhas.join(' '), efeito: ef };
+  };
+  dash.draw('d-mao', (el) => { const m = bn.meta(); el.textContent = m ? bn.data(m.dados_ate) : '—'; });
+  dash.draw('mao-clubes', (sel) => {
+    const D0 = bn.maoDados(); if (D0.status !== 'ok') { sel.replaceChildren(); return; }
+    sel.replaceChildren(...[...D0.clubes].sort((x, y) => D0.pts[D0.ix.get(y)] - D0.pts[D0.ix.get(x)]).map((c) => { const o = new Option(bn.nome(c), c); o.selected = c === bn.estado.mao.clube; return o; }));
+  });
+  // os desenhos montam a estrutura uma vez e depois só trocam os números (nada pula na tela)
+  bn.mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  bn.setTxt = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  dash.draw('mao-resumo', (el) => {
+    const res = bn.maoRodar(); if (!res) { if (!el.firstChild) el.textContent = 'Calculando...'; return; }
+    let E = el._e;
+    if (!E) {
+      el.replaceChildren(); E = el._e = {};
+      E.a = bn.mk('div', 'bn-mao-kpi'); E.n1 = bn.mk('div', 'bn-mao-num'); E.r1 = bn.mk('div', 'bn-mao-rot'); E.s1 = bn.mk('div', 'bn-mao-sub'); E.a.append(E.n1, E.r1, E.s1);
+      E.b = bn.mk('div', 'bn-mao-kpi'); E.n2 = bn.mk('div', 'bn-mao-num'); E.r2 = bn.mk('div', 'bn-mao-rot'); E.s2 = bn.mk('div', 'bn-mao-sub'); E.b.append(E.n2, E.r2, E.s2);
+      E.lp = bn.mk('button', 'bn-bt', 'Limpar resultados'); E.lp.type = 'button'; E.lp.dataset.limpar = '1';
+      el.append(E.a, E.b, E.lp);
+    }
+    const n = Object.keys(bn.estado.mao.fix).length, D0 = res.D0, C = D0.ix.get(bn.estado.mao.clube) ?? 0, k = bn.MAOOBJ.indexOf(bn.estado.mao.obj);
+    const doNovo = bn._maoRes.chave === bn.maoChave();
+    bn.setTxt(E.n1, n ? (doNovo ? bn.maoPct(res.conj) : '…') : '100%');
+    bn.setTxt(E.r1, n ? (n === 1 ? 'chance de esse resultado acontecer' : `chance de esses ${n} resultados acontecerem juntos`) : 'Nenhum resultado escolhido ainda');
+    bn.setTxt(E.s1, !n ? 'Escolha resultados nos jogos abaixo ou digite placares.' : !doNovo ? 'calculando' : res.conj > 0 ? `mais ou menos 1 em ${bn.int(Math.max(1, 1 / res.conj))}` : 'o modelo não vê esse cenário acontecer');
+    E.b.style.setProperty('--bn-cor', bn.cor(D0.clubes[C]));
+    bn.setTxt(E.n2, bn.maoPct(bn.maoChance(res, C, k)));
+    bn.setTxt(E.r2, `${bn.nome(D0.clubes[C])}: chance de ${bn.MAOTXT[bn.estado.mao.obj]}`);
+    bn.setTxt(E.s2, n ? `sem escolhas: ${bn.maoPct(bn.maoChance(bn._maoBase, C, k))}` : `${bn.int(res.N)} simulações da reta final`);
+    E.lp.hidden = !n;
+  });
+  dash.draw('mao-jogos', (box) => {
+    const res = bn.maoRodar(); if (!res) return;
+    const D0 = res.D0, base = bn._maoBase, fix = bn.estado.mao.fix, C = D0.clubes[D0.ix.get(bn.estado.mao.clube) ?? 0], O = bn.MAOTXT[bn.estado.mao.obj];
+    const ek = `${D0.jogos.length}|${D0.fins.length}|${C}|${bn.estado.mao.obj}`;
+    let E = box._e;
+    if (!E || E.chave !== ek || E.D0 !== D0) {
+      box.replaceChildren(); E = box._e = { chave: ek, D0, itens: [] };
+      const op = (k, v, rot) => { const b = bn.mk('button', 'bn-mao-op'); b.type = 'button'; b.dataset.k = k; b.dataset.v = v; const t = bn.mk('span', 'bn-mao-op-rot', rot), q = bn.mk('b'), s = bn.mk('small'); b.append(t, q, s); return { b, q, s, rot }; };
+      const caixa = (it, n) => {
+        const a = bn.mk('aside', 'bn-mao-pq'); a.append(bn.mk('div', 'bn-mao-pq-tit', `Por que importa para o ${bn.nome(C)}`));
+        it.motivo = bn.mk('p'); it.cap = bn.mk('div', 'bn-mao-sub', `Chance de ${O} do ${bn.nome(C)} em cada caso:`); it.ul = bn.mk('ul', 'bn-mao-ef'); it.vals = [];
+        for (let i = 0; i < n; i++) { const li = bn.mk('li'), s = bn.mk('span'), b = bn.mk('b'); li.append(s, b); it.ul.append(li); it.vals.push([s, b]); }
+        a.append(it.motivo, it.cap, it.ul); return a;
+      };
+      let rodada = null, sec = null;
+      const grupo = (tit) => { sec = bn.mk('section', 'bn-mao-rod'); sec.append(bn.mk('h4', 'bn-h4', tit)); box.append(sec); };
+      D0.jogos.forEach((g, j) => {
+        if (g.rodada !== rodada) { rodada = g.rodada; grupo(`${g.rodada}ª rodada · ${bn.data(g.data).slice(0, 5)}`); }
+        const k = 'j' + j, it = { tipo: 'j', j, k, g };
+        const linha = bn.mk('div', 'bn-mao-linha' + (g.m === C || g.v === C ? ' foco' : '')), jg = bn.mk('div', 'bn-mao-jogo'), pl = bn.mk('div', 'bn-mao-placar');
+        const nm = (c, lado) => { const s = bn.mk('span', 'bn-mao-time l' + lado), d = bn.mk('span', 'bn-dot'), t = bn.mk('span', 'bn-mao-nm', bn.nome(c)); d.style.background = bn.cor(c); t.title = bn.nome(c); if (lado === 'm') s.append(d, t); else s.append(t, d); return s; };
+        const inp = (lado) => { const i = bn.mk('input', 'bn-mao-gol'); i.type = 'number'; i.min = '0'; i.max = '9'; i.inputMode = 'numeric'; i.dataset.k = k; i.dataset.lado = lado; i.setAttribute('aria-label', `Gols do ${bn.nome(lado === 'm' ? g.m : g.v)}`); return i; };
+        it.tm = nm(g.m, 'm'); it.tv = nm(g.v, 'v'); it.im = inp('m'); it.iv = inp('v');
+        pl.append(it.tm, it.im, bn.mk('span', 'bn-mao-x', '×'), it.iv, it.tv);
+        const ops = bn.mk('div', 'bn-mao-ops'); ops.setAttribute('role', 'group'); ops.setAttribute('aria-label', `Resultado de ${bn.nome(g.m)} × ${bn.nome(g.v)}`);
+        it.ops = [op(k, 'm', bn.nome(g.m)), op(k, 'e', 'Empate'), op(k, 'v', bn.nome(g.v))]; ops.append(...it.ops.map((o) => o.b));
+        it.dica = bn.mk('div', 'bn-mao-sub'); jg.append(pl, ops, it.dica);
+        linha.append(jg, caixa(it, 3)); sec.append(linha); E.itens.push(it);
+      });
+      if (D0.abertas.length) grupo('Finais das copas');
+      D0.fins.forEach((f, i) => {
+        if (f.jogada) return;
+        const k = 'f' + i, it = { tipo: 'f', i, k, f };
+        const linha = bn.mk('div', 'bn-mao-linha' + (f.a === C || f.b === C ? ' foco' : '')), jg = bn.mk('div', 'bn-mao-jogo');
+        const ops = bn.mk('div', 'bn-mao-ops'); it.ops = [op(k, 'a', `${bn.nome(f.a)} campeão`), op(k, 'b', `${bn.nome(f.b)} campeão`)]; ops.append(...it.ops.map((o) => o.b));
+        jg.append(bn.mk('div', 'bn-mao-placar', `Final da ${f.comp} · ${bn.data(f.data).slice(0, 5)}`), ops, bn.mk('div', 'bn-mao-sub', 'Jogo único; empate vai para os pênaltis.'));
+        linha.append(jg, caixa(it, 2)); sec.append(linha); E.itens.push(it);
+      });
+    }
+    // números e estados
+    const tinta = (el, r) => { el.classList.toggle('v', r === 'v'); el.classList.toggle('e', r === 'e'); el.classList.toggle('d', r === 'd'); };
+    E.itens.forEach((it) => {
+      const gi = it.tipo === 'j' ? it.j : D0.jogos.length + it.i, f = fix[it.k], fixo = !!f;
+      const ordemO = it.tipo === 'j' ? [0, 1, 2] : [0, 2], vals = it.tipo === 'j' ? ['m', 'e', 'v'] : ['a', 'b'];
+      it.ops.forEach((o, x) => {
+        const oo = ordemO[x], ativo = it.tipo === 'j' ? (f && (f.t === 'r' ? f.v === vals[x] : (f.gm > f.gv ? 'm' : f.gm === f.gv ? 'e' : 'v') === vals[x])) : f === vals[x];
+        const fonte = fixo ? base : res, p = fonte.W ? fonte.outW[gi * 3 + oo] / fonte.W : 0, d = fixo ? 0 : p - base.outW[gi * 3 + oo] / base.W;
+        o.b.setAttribute('aria-pressed', String(!!ativo)); bn.setTxt(o.q, bn.maoPct(p));
+        bn.setTxt(o.s, !fixo && Math.abs(d) >= 0.02 ? (d > 0 ? '+' : '−') + bn.dec(100 * Math.abs(d), 0) : ' ');
+        o.b.title = fixo ? 'Chance antes das suas escolhas' : Math.abs(d) >= 0.02 ? 'Mudança por causa dos resultados que você escolheu' : '';
+        o.b.setAttribute('aria-label', `${o.rot}: ${bn.maoPct(p)}${fixo ? ' antes das suas escolhas' : ''}`);
+      });
+      if (it.tipo === 'j') {
+        const r = f ? (f.t === 'p' ? (f.gm > f.gv ? 'm' : f.gm === f.gv ? 'e' : 'v') : f.v) : null;
+        tinta(it.tm, r === 'm' ? 'v' : r === 'e' ? 'e' : r === 'v' ? 'd' : null); tinta(it.tv, r === 'v' ? 'v' : r === 'e' ? 'e' : r === 'm' ? 'd' : null);
+        [[it.im, f && f.t === 'p' ? f.gm : ''], [it.iv, f && f.t === 'p' ? f.gv : '']].forEach(([i, v]) => { if (document.activeElement !== i && i.value !== String(v)) i.value = String(v); });
+        let best = 0, bi = 0; for (let q = 0; q < res.M * res.M; q++) { const v = res.sc[it.j * res.M * res.M + q]; if (v > best) { best = v; bi = q; } }
+        bn.setTxt(it.dica, f ? (f.t === 'p' ? 'Placar escolhido por você.' : 'Resultado escolhido; o placar sai do sorteio.') : `Placar mais provável: ${Math.floor(bi / res.M)}x${bi % res.M} (${bn.maoPct(best / res.W)})`);
+      }
+      const pq = bn.maoPorque(D0, res, base, it.tipo === 'j' ? it.j : it.i, it.tipo === 'f');
+      bn.setTxt(it.motivo, pq.motivo);
+      const tem = !!pq.efeito; it.cap.hidden = !tem; it.ul.hidden = !tem;
+      it.cap.title = fixo ? 'Números de antes das suas escolhas' : ''; it.ul.classList.toggle('antes', fixo);
+      if (tem) pq.efeito.forEach(([rot, v], x) => { bn.setTxt(it.vals[x][0], rot); bn.setTxt(it.vals[x][1], v === null ? '–' : bn.maoPct(v)); });
+    });
+  });
+  dash.draw('mao-tab-tit', (el) => { el.textContent = Object.keys(bn.estado.mao.fix).length ? 'Tabela com os seus resultados' : 'Tabela de hoje'; });
+  dash.draw('mao-tabela', (tb) => {
+    const res = bn.maoRodar(); if (!res) return;
+    const D0 = res.D0, T = bn.maoTabela(D0), base = bn._maoBase, tem = Object.keys(bn.estado.mao.fix).length;
+    let E = tb._e;
+    if (!E || E.D0 !== D0) {
+      tb.replaceChildren(); E = tb._e = { D0, linhas: new Map() };
+      D0.clubes.forEach((clube) => {
+        const tr = bn.mk('tr'), L = { tr, pos: bn.td('', true, 'bn-pos'), pts: bn.td('', true), jg: bn.td('', true), forma: bn.mk('td', 'bn-mao-forma'), ch: [0, 2, 3].map(() => { const td = bn.td('', true); const v = bn.mk('span'), s = bn.mk('small'); td.append(v, s); return { td, v, s }; }) };
+        tr.append(L.pos, bn.tdClube(clube), L.pts, L.jg, L.forma, ...L.ch.map((c) => c.td)); E.linhas.set(clube, L); tb.append(tr);
+      });
+    }
+    // posições antigas, para a linha deslizar até a nova (sem pular)
+    const antes = new Map(); const anima = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (anima) E.linhas.forEach((L, c) => antes.set(c, L.tr.getBoundingClientRect().top));
+    T.ordem.forEach((c, k) => {
+      const clube = D0.clubes[c], L = E.linhas.get(clube);
+      L.tr.classList.toggle('bn-foco', clube === bn.estado.mao.clube); L.tr.classList.toggle('bn-z4', k >= D0.n - 4); L.tr.classList.toggle('bn-lib', k < 5);
+      bn.setTxt(L.pos, String(k + 1)); bn.setTxt(L.pts, String(T.pts[c])); bn.setTxt(L.jg, String(T.jg[c]));
+      const fk = T.forma[c].join('');
+      if (L.forma.dataset.f !== fk) { L.forma.dataset.f = fk; L.forma.replaceChildren(...T.forma[c].map((r) => { const s = bn.mk('span', 'bn-mao-r ' + r, r === 'v' ? 'V' : r === 'e' ? 'E' : 'D'); s.setAttribute('aria-label', r === 'v' ? 'vitória' : r === 'e' ? 'empate' : 'derrota'); return s; })); }
+      [0, 2, 3].forEach((q, x) => { const v = bn.maoChance(res, c, q), d = v - bn.maoChance(base, c, q); bn.setTxt(L.ch[x].v, bn.maoPct(v)); bn.setTxt(L.ch[x].s, tem && Math.abs(d) >= 0.005 ? ` ${d > 0 ? '+' : '−'}${bn.dec(100 * Math.abs(d), 1)}` : ''); });
+      if (tb.children[k] !== L.tr) tb.insertBefore(L.tr, tb.children[k] || null);
+    });
+    if (anima) E.linhas.forEach((L, c) => {
+      const dy = (antes.get(c) ?? 0) - L.tr.getBoundingClientRect().top; if (!dy) return;
+      L.tr.style.transition = 'none'; L.tr.style.transform = `translateY(${dy}px)`;
+      requestAnimationFrame(() => { L.tr.style.transition = 'transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)'; L.tr.style.transform = ''; });
+    });
   });
   dash.draw('dif-grafico', (el) => {
     const d = dash.data('dif_resto'), s = dash.data('sim');

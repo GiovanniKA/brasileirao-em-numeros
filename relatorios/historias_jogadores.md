@@ -9,21 +9,21 @@ do mesmo papel naquele ano. O papel vem do código de posição da ESPN em cada 
 volante, meia, atacante ou goleiro. Os pesos de cada papel estão em `PESOS` no script. Medidas novas: impacto (pontos por
 jogo do time com ele em campo 45+ min, menos sem ele, puxado para zero com poucos jogos), defesa relativa (gols sofridos
 por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes do Cartola FC. Nas temporadas que o FotMob cobre inteiras
-(hoje: 2025, 2026), metade do peso vai para passes, duelos, desarmes, xG e nota do FotMob
+(hoje: 2024, 2025, 2026), metade do peso vai para passes, duelos, desarmes, xG e nota do FotMob
 (`PESOSFM` em externos.py) e metade para as medidas acima.
 
 **Atacantes** (4+ temporadas com 900+ minutos):
 
 | nome            | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
 |:----------------|:------------------------|-------------:|---------------:|-------------------:|
-| Neymar          | Santos                  |            6 |             77 |               2012 |
+| Neymar          | Santos                  |            6 |             78 |               2012 |
 | Pedro           | Flamengo, Fluminense    |            8 |             76 |               2022 |
-| Vitor Roque     | Athletico-PR, Palmeiras |            4 |             75 |               2023 |
-| Hulk            | Atletico-MG, Fluminense |            6 |             71 |               2024 |
+| Vitor Roque     | Athletico-PR, Palmeiras |            4 |             76 |               2023 |
+| Hulk            | Atletico-MG, Fluminense |            6 |             70 |               2021 |
 | Fred            | Fluminense, Atletico-MG |           11 |             70 |               2012 |
-| Matheus Pereira | Cruzeiro                |            4 |             69 |               2026 |
 | Paolo Guerrero  | Corinthians, Flamengo   |            7 |             68 |               2014 |
 | Vitinho         | Flamengo, Internacional |            7 |             68 |               2019 |
+| Gabriel Barbosa | Santos, Flamengo        |           11 |             67 |               2019 |
 
 **Meias** (4+ temporadas com 900+ minutos):
 
@@ -33,10 +33,10 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 | Raphael Veiga          | Palmeiras, Coritiba      |            8 |             77 |               2023 |
 | Nenê                   | Vasco, Fluminense        |            7 |             75 |               2015 |
 | Jhon Arias             | Fluminense, Palmeiras    |            6 |             74 |               2022 |
-| Jefferson Savarino     | Atletico-MG, Botafogo-RJ |            5 |             74 |               2024 |
-| Luiz Henrique          | Fluminense, Botafogo-RJ  |            4 |             72 |               2021 |
-| Gustavo Mosquito       | Corinthians, Vitoria     |            4 |             71 |               2020 |
+| Jefferson Savarino     | Atletico-MG, Botafogo-RJ |            5 |             73 |               2020 |
+| Ferreira               | Gremio, Sao Paulo        |            4 |             71 |               2024 |
 | Gustavo Scarpa         | Palmeiras, Fluminense    |            9 |             71 |               2022 |
+| Luiz Henrique          | Fluminense, Botafogo-RJ  |            4 |             70 |               2021 |
 
 **Volantes** (4+ temporadas com 900+ minutos):
 
@@ -47,22 +47,22 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 | Andrés D'Alessandro | Internacional                |           10 |             61 |               2014 |
 | Bernard             | Atletico-MG                  |            5 |             60 |               2012 |
 | Jean                | Sao Paulo, Fluminense        |            6 |             59 |               2012 |
+| Rodrigo Nestor      | Sao Paulo, Bahia             |            5 |             59 |               2022 |
 | Ralf                | Corinthians, Gremio Prudente |            9 |             59 |               2019 |
 | Wagner              | Fluminense, Vasco            |            6 |             58 |               2014 |
-| Rodrigo Nestor      | Sao Paulo, Bahia             |            5 |             58 |               2022 |
 
 **Laterais** (4+ temporadas com 900+ minutos):
 
 | nome             | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
 |:-----------------|:------------------------|-------------:|---------------:|-------------------:|
-| William          | Cruzeiro, Internacional |            6 |             72 |               2024 |
-| Joaquín Piquerez | Palmeiras               |            6 |             65 |               2023 |
+| William          | Cruzeiro, Internacional |            6 |             69 |               2016 |
+| Joaquín Piquerez | Palmeiras               |            6 |             66 |               2023 |
 | René             | Sport, Flamengo         |           11 |             64 |               2022 |
-| Matheus Bidu     | Corinthians             |            4 |             64 |               2024 |
-| Ayrton Lucas     | Flamengo, Fluminense    |            6 |             63 |               2022 |
+| Matheus Bidu     | Corinthians             |            4 |             63 |               2024 |
 | Egídio           | Cruzeiro, Palmeiras     |            9 |             62 |               2014 |
+| Ayrton Lucas     | Flamengo, Fluminense    |            6 |             62 |               2022 |
 | Marcos Rocha     | Palmeiras, Atletico-MG  |           12 |             60 |               2022 |
-| Juninho Capixaba | Bragantino, Bahia       |            9 |             60 |               2022 |
+| Marlon Lopes     | America-MG, Remo        |            4 |             59 |               2021 |
 
 **Zagueiros** (4+ temporadas com 900+ minutos):
 
@@ -70,24 +70,24 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 |:---------------|:---------------------------|-------------:|---------------:|-------------------:|
 | Sabino         | Sao Paulo, Coritiba        |            5 |             71 |               2020 |
 | Víctor Cuesta  | Internacional, Botafogo-RJ |            6 |             70 |               2023 |
-| Murilo         | Palmeiras, Cruzeiro        |            6 |             66 |               2024 |
+| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             65 |               2023 |
 | Pedro Geromel  | Gremio                     |            8 |             65 |               2017 |
 | David Braz     | Santos, Flamengo           |           10 |             65 |               2014 |
-| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             65 |               2023 |
-| Lucas Fonseca  | Bahia                      |            6 |             63 |               2018 |
-| Messias        | Ceara, America-MG          |            4 |             62 |               2022 |
+| Murilo         | Palmeiras, Cruzeiro        |            6 |             65 |               2022 |
+| João Victor    | Vasco, Atletico-GO         |            4 |             63 |               2021 |
+| Gustavo Gómez  | Palmeiras                  |            9 |             63 |               2018 |
 
 **Goleiros** (4+ temporadas com 900+ minutos):
 
 | nome             | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
 |:-----------------|:------------------------|-------------:|---------------:|-------------------:|
 | Weverton         | Palmeiras, Athletico-PR |           13 |             75 |               2023 |
-| Santos           | Athletico-PR, Flamengo  |            6 |             74 |               2019 |
+| Santos           | Athletico-PR, Flamengo  |            6 |             75 |               2019 |
 | Marcelo Grohe    | Gremio                  |            5 |             74 |               2014 |
+| Agustín Rossi    | Flamengo                |            4 |             68 |               2025 |
 | Danilo Fernandes | Internacional, Sport    |            4 |             68 |               2016 |
-| Agustín Rossi    | Flamengo                |            4 |             67 |               2025 |
 | Rafael           | Santos, Cruzeiro        |            4 |             67 |               2023 |
-| Walter           | Cuiaba, Corinthians     |            8 |             65 |               2025 |
+| Walter           | Cuiaba, Corinthians     |            8 |             67 |               2025 |
 | Marcelo Lomba    | Bahia, Flamengo         |            4 |             65 |               2013 |
 
 **Palmeiras, o melhor de cada posição por temporada (pelo índice):**
@@ -141,7 +141,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Wellington Paulista    | Cruzeiro    | 2008–2023 |    100 |       75 |             0.75 |
 | Diego Souza            | Sport       | 2010–2021 |     99 |       74 |             0.75 |
 | Eduardo Sasha          | Bragantino  | 2014–2026 |     70 |       65 |             0.93 |
-| Pedro                  | Flamengo    | 2017–2026 |    104 |       60 |             0.58 |
+| Pedro                  | Flamengo    | 2017–2026 |    105 |       61 |             0.58 |
 | Hulk                   | Atletico-MG | 2021–2026 |     71 |       58 |             0.82 |
 | Germán Cano            | Fluminense  | 2020–2026 |     61 |       56 |             0.92 |
 | Giorgian de Arrascaeta | Flamengo    | 2015–2026 |     81 |       56 |             0.69 |
@@ -171,7 +171,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 
 | nome                   |   gols |   pontos |
 |:-----------------------|-------:|---------:|
-| Pedro                  |     87 |       47 |
+| Pedro                  |     88 |       48 |
 | Gabriel Barbosa        |     71 |       45 |
 | Giorgian de Arrascaeta |     59 |       37 |
 | Bruno Henrique         |     60 |       30 |
@@ -185,7 +185,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | nome           |   gols |   pontos |
 |:---------------|-------:|---------:|
 | Fábio Santos   |     19 |       30 |
-| Yuri Alberto   |     45 |       29 |
+| Yuri Alberto   |     46 |       29 |
 | Jô             |     32 |       26 |
 | Jadson         |     27 |       23 |
 | Róger Guedes   |     24 |       21 |
@@ -200,8 +200,8 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | clube       |   gols_decisivos |   pontos |   por_temporada |
 |:------------|-----------------:|---------:|----------------:|
 | Flamengo    |               99 |      161 |            8.47 |
-| Atletico-MG |               98 |      159 |            8.37 |
-| Bahia       |               66 |      104 |            8    |
+| Atletico-MG |               99 |      160 |            8.42 |
+| Bahia       |               67 |      106 |            8.15 |
 | Fluminense  |               89 |      147 |            7.74 |
 | Ceara       |               40 |       58 |            7.25 |
 | Corinthians |               84 |      130 |            7.22 |
@@ -260,7 +260,7 @@ Na liga, 15% dos gols saem de fora da área e 22% são de cabeça. Distância m�
 ![Mapa](img/mapa_gols_palmeiras.png)
 
 **Clubes que mais marcam de fora da área:** Bragantino (19%), Botafogo-RJ (18%), Vitoria (16%), Palmeiras (16%), Gremio (16%).
-**Clubes que mais marcam de cabeça:** Vasco (25%), Fluminense (25%), Athletico-PR (24%), Coritiba (24%), Botafogo-RJ (23%).
+**Clubes que mais marcam de cabeça:** Vasco (25%), Fluminense (25%), Athletico-PR (24%), Coritiba (23%), Botafogo-RJ (23%).
 **Palmeiras, Flamengo e Corinthians:** Corinthians: 14% de fora, 21% de cabeça; Flamengo: 14% de fora, 22% de cabeça; Palmeiras: 16% de fora, 23% de cabeça.
 
 **Mais gols de fora da área:**

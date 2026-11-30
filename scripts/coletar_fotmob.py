@@ -85,8 +85,9 @@ def compactar(m: dict, d: dict) -> dict:
 
 
 def coletar(anos, maximo: int) -> int:
-    novos = 0
-    maximo = min(maximo, max(0, LIMITE_DIA - baixados_hoje()))
+    """Jogos novos do ano atual (a rodada) entram sempre, até `maximo`; histórico e complementos respeitam LIMITE_DIA."""
+    novos = hist = 0
+    teto_hist = min(maximo, max(0, LIMITE_DIA - baixados_hoje()))
     try:
         for ano in anos:
             jogos = [m for m in liga(ano) if m["status"].get("finished") and not m["status"].get("cancelled")]
@@ -96,10 +97,12 @@ def coletar(anos, maximo: int) -> int:
             velhos = [m for m in jogos if (pasta / f"{m['id']}.json.gz").exists() and versao(pasta / f"{m['id']}.json.gz") < VERSAO]
             faltam = novos_ano + velhos  # jogos novos primeiro; depois completa os baixados na versão antiga
             print(f"{ano}: {len(jogos)} jogos encerrados, {len(novos_ano)} por baixar, {len(velhos)} por completar", flush=True)
+            ids_rodada = {m["id"] for m in novos_ano} if ano >= ANO_ATUAL else set()
             for m in faltam:
-                if novos >= maximo:
-                    print(f"limite de {maximo} jogos novos (no máximo {LIMITE_DIA} por dia); o resto fica para a próxima")
-                    return novos
+                da_rodada = m["id"] in ids_rodada
+                if novos >= maximo or (not da_rodada and hist >= teto_hist):
+                    print(f"limite atingido (histórico: no máximo {LIMITE_DIA} por dia); o resto fica para a próxima")
+                    break
                 inicio = datetime.fromisoformat(m["status"]["utcTime"].replace("Z", "+00:00"))
                 if datetime.now(timezone.utc) - inicio < timedelta(hours=3):  # estatística ainda pode mudar
                     continue
@@ -108,6 +111,7 @@ def coletar(anos, maximo: int) -> int:
                 with gzip.open(pasta / f"{m['id']}.json.gz", "wt") as f:
                     json.dump(guardar, f)
                 novos += 1
+                hist += not da_rodada
                 if novos % 25 == 0:
                     print(f"  {novos} jogos baixados", flush=True)
     except Parar as e:

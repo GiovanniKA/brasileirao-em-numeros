@@ -31,48 +31,44 @@ Acerto do modelo nas temporadas de teste: erro médio de 0.95 pontos de índice,
 
 |   posicao | clube         |   pontos |   jogos |   dificuldade_media |   pontos_esperados |
 |----------:|:--------------|---------:|--------:|--------------------:|-------------------:|
-|         1 | Flamengo      |       80 |       2 |                24.3 |                4.5 |
-|         2 | Palmeiras     |       74 |       2 |                31.3 |                4.1 |
-|         3 | Cruzeiro      |       66 |       2 |                48.1 |                3.1 |
-|         4 | Fluminense    |       63 |       2 |                51   |                2.9 |
-|         5 | Athletico-PR  |       57 |       2 |                52.8 |                2.8 |
-|         6 | Bahia         |       54 |       2 |                54.1 |                2.8 |
-|         7 | Atletico-MG   |       51 |       3 |                50.3 |                4.5 |
-|         8 | Bragantino    |       50 |       2 |                58.9 |                2.5 |
-|         9 | Santos        |       50 |       3 |                48   |                4.7 |
-|        10 | Vasco         |       47 |       2 |                51.7 |                2.9 |
-|        11 | Coritiba      |       45 |       2 |                75.8 |                1.5 |
-|        12 | Sao Paulo     |       44 |       3 |                54.6 |                4.1 |
-|        13 | Botafogo-RJ   |       42 |       3 |                51.5 |                4.4 |
-|        14 | Vitoria       |       41 |       3 |                63.2 |                3.3 |
-|        15 | Mirassol      |       41 |       2 |                55.4 |                2.7 |
-|        16 | Corinthians   |       40 |       3 |                53.1 |                4.2 |
-|        17 | Internacional |       38 |       3 |                53.3 |                4.2 |
-|        18 | Gremio        |       38 |       3 |                59.8 |                3.6 |
-|        19 | Remo          |       32 |       2 |                68.1 |                1.9 |
-|        20 | Chapecoense   |       21 |       2 |                82.2 |                1.1 |
+|         1 | Flamengo      |       81 |       1 |                 9.9 |                2.7 |
+|         2 | Palmeiras     |       74 |       1 |                24.3 |                2.3 |
+|         3 | Cruzeiro      |       69 |       1 |                30.9 |                2.1 |
+|         4 | Fluminense    |       63 |       1 |                59   |                1.2 |
+|         5 | Athletico-PR  |       57 |       1 |                43.4 |                1.7 |
+|         6 | Bahia         |       57 |       1 |                40.1 |                1.8 |
+|         7 | Santos        |       53 |       1 |                41.3 |                1.8 |
+|         8 | Atletico-MG   |       52 |       1 |                68.8 |                0.9 |
+|         9 | Bragantino    |       50 |       1 |                50.6 |                1.5 |
+|        10 | Vasco         |       50 |       1 |                35.9 |                1.9 |
+|        11 | Sao Paulo     |       48 |       1 |                65.8 |                1   |
+|        12 | Coritiba      |       46 |       1 |                82.2 |                0.5 |
+|        13 | Vitoria       |       44 |       1 |                72.5 |                0.8 |
+|        14 | Corinthians   |       44 |       1 |                51.4 |                1.5 |
+|        15 | Mirassol      |       44 |       1 |                65.9 |                1   |
+|        16 | Botafogo-RJ   |       43 |       1 |                67.7 |                1   |
+|        17 | Internacional |       41 |       1 |                76.8 |                0.7 |
+|        18 | Gremio        |       41 |       1 |                43.3 |                1.7 |
+|        19 | Remo          |       32 |       1 |                58.2 |                1.3 |
+|        20 | Chapecoense   |       24 |       1 |                93.3 |                0.2 |
 
 ### Jogos que faltam do Palmeiras
 
 | data       | adversario   | local   |   dificuldade |   parte_rival_e_mando |   parte_escalacao |   parte_desgaste |   escalacao_prevista |
 |:-----------|:-------------|:--------|--------------:|----------------------:|------------------:|-----------------:|---------------------:|
-| 2026-11-29 | Chapecoense  | fora    |          38.1 |                 -23.4 |               6.2 |              0.6 |                  3.5 |
-| 2026-12-02 | Coritiba     | casa    |          24.5 |                 -34.6 |               4.4 |             -0.4 |                  5.4 |
+| 2026-12-02 | Coritiba     | casa    |          24.3 |                   -33 |               2.5 |             -0.4 |                  5.1 |
 
 ### Jogos que faltam do Flamengo
 
 | data       | adversario   | local   |   dificuldade |   parte_rival_e_mando |   parte_escalacao |   parte_desgaste |   escalacao_prevista |
 |:-----------|:-------------|:--------|--------------:|----------------------:|------------------:|-----------------:|---------------------:|
-| 2026-11-29 | Coritiba     | fora    |          39.4 |                 -16.4 |               1.2 |                0 |                  7   |
-| 2026-12-02 | Chapecoense  | casa    |           9.3 |                 -43.8 |              -2   |                0 |                  7.2 |
+| 2026-12-02 | Chapecoense  | casa    |           9.9 |                 -42.7 |              -2.6 |                0 |                    7 |
 
 ### Jogos que faltam do Corinthians
 
 | data       | adversario   | local   |   dificuldade |   parte_rival_e_mando |   parte_escalacao |   parte_desgaste |   escalacao_prevista |
 |:-----------|:-------------|:--------|--------------:|----------------------:|------------------:|-----------------:|---------------------:|
-| 2026-11-22 | Atletico-MG  | fora    |          67   |                  12.3 |              -0.5 |              0.5 |                  7.3 |
-| 2026-11-29 | Gremio       | casa    |          42   |                 -11.3 |              -1.8 |              0   |                  7.3 |
-| 2026-12-02 | Remo         | fora    |          50.3 |                   0.3 |              -4.1 |             -0.5 |                  7.1 |
+| 2026-12-02 | Remo         | fora    |          51.4 |                  -1.1 |              -1.7 |             -0.5 |                  6.2 |
 
 ## 4. Calendário explica a tabela?
 

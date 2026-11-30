@@ -18,6 +18,7 @@ PASSOS = [
     ["elo2.py"],                      # Elo v2: etapas com todas as competições
     ["elo2_final.py"],                # ajuste bayesiano e modelo usado na simulação (~5 min)
     ["simular.py", "2026"],
+    ["ultima_rodada.py"],             # só faz algo quando falta uma rodada (jogos simultâneos)
     ["jogadores.py"],
     ["destaques.py"],
     ["dificuldade.py"],               # escalação provável e dificuldade 0-100

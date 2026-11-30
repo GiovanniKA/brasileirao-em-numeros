@@ -19,6 +19,7 @@ import pandas as pd
 import elo as E
 import experimentos as X
 from enriquecer import clube_espn
+from rebaixado import PENALIDADE, ja_rebaixados
 
 ROOT = Path(__file__).resolve().parent.parent
 HIST = ROOT / "data" / "processed" / "previsoes_historico.csv"
@@ -96,7 +97,8 @@ def main(temporada: int = 2026) -> None:
     jogos = proximos(temporada)
     bm, bv, th = modelo_escalacao(con)
 
-    x = np.array([(R[m] - R[v]) / 400 for m, v in zip(jogos.mandante, jogos.visitante)])
+    caiu = ja_rebaixados(con, temporada)  # quem já caiu rende bem abaixo do Elo (scripts/rebaixado.py)
+    x = np.array([(R[m] - R[v] - PENALIDADE * (m in caiu) + PENALIDADE * (v in caiu)) / 400 for m, v in zip(jogos.mandante, jogos.visitante)])
     P = E.prever(x, p)
     jogos["fonte"] = "Elo"
     jogos["idx_m"] = [indice_agora(con, c, t) for c, t in zip(jogos.mandante, jogos.tit_m)]

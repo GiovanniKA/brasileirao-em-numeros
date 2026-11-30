@@ -15,6 +15,20 @@ OUT = ROOT / "data" / "processed" / "painel"
 FOCO = ["Palmeiras", "Flamengo", "Corinthians"]
 
 
+def simulacao_mao(con):
+    """O que o painel precisa para rodar o modelo no navegador (simulação à mão): jogos que faltam, tabela atual com o
+    Elo de cada clube e os parâmetros do Elo v2 (mesma conta de scripts/simular.py)."""
+    import json
+    from rebaixado import PENALIDADE
+    from elo import MAXG
+    m = json.loads((ROOT / "data" / "processed" / "modelo2.json").read_text())
+    pd.read_sql("SELECT * FROM sim_jogos", con).to_csv(OUT / "sim_jogos.csv", index=False)
+    t = pd.read_sql("SELECT clube, pontos, vitorias, saldo, gols_pro, jogos FROM classificacao WHERE temporada = (SELECT MAX(temporada) FROM simulacao)", con)
+    t.assign(elo=t.clube.map(m["ratings"]).round(1)).to_csv(OUT / "sim_tab.csv", index=False)
+    par = dict(m["placar"], mando=m["mando"], K=m["K"], penalidade=PENALIDADE, maxg=MAXG)
+    pd.DataFrame({"chave": list(par), "valor": list(par.values())}).to_csv(OUT / "sim_param.csv", index=False)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(os.environ.get("BRASILEIRAO_DB", ROOT / "data" / "brasileirao.db"))
@@ -30,6 +44,7 @@ def main() -> None:
     pd.read_sql("SELECT * FROM simulacao_finais", con).to_csv(OUT / "finais.csv", index=False)
     pd.read_sql("SELECT ate_posicao, ROUND(100 * prob, 1) AS prob FROM simulacao_corte", con).to_csv(OUT / "zona_libertadores.csv", index=False)
     pd.read_sql("SELECT * FROM simulacao_meta", con).to_csv(OUT / "meta.csv", index=False)
+    simulacao_mao(con)
 
     p = pd.read_sql("SELECT * FROM previsoes", con)
     p = p[~p.data_hora_utc.str.startswith("2026-02")]  # adiados (sem data nova) ficam de fora
