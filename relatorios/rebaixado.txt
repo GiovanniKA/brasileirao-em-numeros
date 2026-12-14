@@ -1,9 +1,0 @@
-                       jogos  esperado   real  diferenca  ic_baixo  ic_alto  pontos_por_jogo
-Já rebaixado (todos)    99.0     0.348  0.217     -0.131    -0.185   -0.077            0.545
-Já rebaixado, em casa   49.0     0.470  0.337     -0.133    -0.223   -0.037            0.857
-Já rebaixado, fora      50.0     0.229  0.100     -0.129    -0.178   -0.073            0.240
-Na zona, ainda vivo    399.0     0.420  0.459      0.039     0.003    0.076            1.266
-Rival de quem já caiu   95.0     0.658  0.795      0.137     0.084    0.189            2.274
-{2006: 3, 2007: 7, 2008: 1, 2009: 3, 2010: 5, 2011: 2, 2012: 7, 2013: 7, 2014: 3, 2015: 2, 2016: 7, 2017: 1, 2018: 5, 2019: 8, 2020: 5, 2021: 8, 2022: 4, 2023: 9, 2024: 5, 2025: 7}
-
-temporadas com time já rebaixado nas 6 últimas rodadas: 20

@@ -179,6 +179,10 @@
   @media (prefers-reduced-motion: reduce) { .bn-mao-op b, .bn-mao-t td, .bn-mao-num { transition: none; } }
   .bn-ult td.bn-ult-forte { font-weight: 700; }
   .bn-t.bn-ult td:first-child { white-space: normal; min-width: 160px; }
+  .bn-rr-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .bn-rr-ctl input[type="range"] { flex: 1 1 220px; min-height: 44px; accent-color: var(--bn-acc); }
+  .bn-rr-rot { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 12ch; }
+  .bn-rr-t td.bn-rr-caiu { color: var(--bn-bad); font-weight: 600; } .bn-rr-t td.bn-rr-lib { color: var(--bn-ok); font-weight: 600; }
 </style>
 
 <div class="bn" lang="pt-BR">
@@ -204,14 +208,42 @@
 
   <!-- ===================== 2026 ===================== -->
   <section class="bn-sec" id="agora" data-secao>
-    <h2 class="bn-h2">Reta final de 2026</h2>
-    <p class="bn-lede">O <b data-draw="lider" data-source="sim" data-field="clube" data-row="0">—</b> tem <b data-draw="lider-tit" data-source="sim" data-field="titulo" data-row="0">—</b> de chance de título; o <b data-draw="vice" data-source="sim" data-field="clube" data-row="1">—</b>, <b data-draw="vice-tit" data-source="sim" data-field="titulo" data-row="1">—</b>. Cada número vem de simular, milhares de vezes, todos os jogos que faltam com o Elo, a medida de força de cada time.</p>
-    <div id="cards-z4">
+    <h2 class="bn-h2">Temporada 2026</h2>
+    <p class="bn-lede">O Flamengo é o campeão de 2026. O Palmeiras ficou em 2º e levou a Libertadores e a Copa do Brasil. Caíram Botafogo, Internacional, Remo e Chapecoense. Abaixo, a temporada rodada a rodada: a tabela de cada momento e as chances que o modelo dava ali.</p>
+    <span hidden><b data-draw="lider" data-source="sim" data-field="clube" data-row="0"></b><b data-draw="lider-tit" data-source="sim" data-field="titulo" data-row="0"></b><b data-draw="vice" data-source="sim" data-field="clube" data-row="1"></b><b data-draw="vice-tit" data-source="sim" data-field="titulo" data-row="1"></b></span>
+    <div class="bn-card" id="por-rodada">
+      <div class="bn-cab"><h3 class="bn-h3">Rodada a rodada</h3><span class="bn-data">10 mil simulações por rodada, só com o que se sabia até ali</span></div>
+      <div class="bn-rr-ctl">
+        <label class="bn-mao-lbl" for="bn-rr-rodada">Rodada</label>
+        <input type="range" id="bn-rr-rodada" min="0" max="38" step="1" value="19" aria-describedby="bn-rr-rotulo">
+        <span class="bn-rr-rot" id="bn-rr-rotulo" data-draw="rr-rotulo" aria-live="polite">—</span>
+      </div>
+      <div class="bn-seg" role="group" aria-label="Chance mostrada no gráfico" style="margin: 4px 0 10px">
+        <button type="button" data-rrobj="titulo" aria-pressed="true">Título</button>
+        <button type="button" data-rrobj="g4" aria-pressed="false">G4</button>
+        <button type="button" data-rrobj="g6" aria-pressed="false">Libertadores (até o 6º)</button>
+        <button type="button" data-rrobj="cai" aria-pressed="false">Queda</button>
+      </div>
+      <div class="bn-chart" data-draw="rr-grafico" data-source="rodadas" style="min-height: 280px"></div>
+      <p class="bn-nota" style="margin: 6px 0 12px">Em destaque, Palmeiras, Flamengo, Corinthians e os clubes marcados em Meus times; os demais aparecem em cinza. Toque no gráfico para escolher a rodada.</p>
+      <div class="bn-scroll"><table class="bn-t bn-rr-t" aria-label="Tabela da rodada escolhida">
+        <thead><tr><th class="n">#</th><th>Clube</th><th class="n">Pts</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">SG</th><th class="n">Título</th><th class="n">G4</th><th class="n">Liberta</th><th class="n">Queda</th><th class="n">Terminou</th></tr></thead>
+        <tbody data-draw="rr-tabela"></tbody>
+      </table></div>
+      <details class="bn-sd-mais" style="margin-top: 10px">
+        <summary>Quanto o modelo acertou</summary>
+        <div class="bn-p" style="margin-top: 6px">
+          <p><b>Título.</b> O Palmeiras foi o favorito da 8ª à 25ª rodada e chegou a 80% de chance na 21ª. O Flamengo assumiu a liderança das chances na 26ª rodada e não a perdeu mais.</p><p><b>Rebaixamento.</b> Os casos claros apareceram cedo: o Remo já era o mais provável a cair antes da 1ª rodada, e a Chapecoense, a partir da 5ª. Os erros ficaram na briga do meio para baixo: entre os clubes com menos de 5% de chance de queda, 7% acabaram rebaixados (Botafogo e Internacional pareciam seguros durante boa parte do ano), e na faixa de 20% a 50% a queda aconteceu em 14% dos casos.</p>
+          <p><b>Jogo a jogo.</b> Nos 341 jogos com odds de fechamento, a perda logarítmica do modelo foi 1,00, contra 0,98 do mercado de apostas e 1,05 de um palpite fixo pelas médias históricas (quanto menor, melhor). O modelo acompanhou o mercado no 1º turno e ficou um pouco atrás no 2º, quando rodízio de elenco e desfalques pesaram mais. Relatório completo em relatorios/temporada_2026.md.</p>
+        </div>
+      </details>
+    </div>
+    <div id="cards-z4" hidden>
       <div class="bn-cab"><h3 class="bn-h3">Quem vai cair?</h3><span class="bn-data">Chance de terminar entre os 4 últimos · dados até <span data-draw="d-z4">—</span></span></div>
       <div class="bn-kpis" data-draw="cards-z4" data-source="sim"></div>
     </div>
     <div class="bn-card" id="tabela-sim">
-      <div class="bn-cab"><h3 class="bn-h3">Tabela e chances</h3><span class="bn-data">Dados até <span data-draw="d-sim">—</span> · faixas de 90%: 9 em cada 10 simulações caem dentro delas</span></div>
+      <div class="bn-cab"><h3 class="bn-h3">Classificação final e chances</h3><span class="bn-data">Dados até <span data-draw="d-sim">—</span> · faixas de 90%: 9 em cada 10 simulações caem dentro delas</span></div>
       <div class="bn-scroll">
         <table class="bn-t" data-source="sim" data-row-key="clube" aria-label="Simulação 2026">
           <thead><tr>
@@ -225,8 +257,8 @@
       <p class="bn-nota" style="margin-top: 10px">G4 é só a posição na tabela. "Liberta direta" e "Pré-Liberta" já contam as vagas que descem quando um campeão de copa já está classificado ou foi rebaixado.</p>
     </div>
     <div class="bn-card" id="rodada-final" data-draw="ult-card">
-      <div class="bn-cab"><h3 class="bn-h3">Rodada final: o que falta decidir</h3><span class="bn-data">200 mil cenários · modelo combinado com o mercado</span></div>
-      <p class="bn-nota" style="margin-bottom: 10px">Os jogos da última rodada são ao mesmo tempo, então cada um é sorteado à parte. O número principal é a média do nosso modelo com o mercado de apostas: nas últimas rodadas o mercado acertou mais, porque enxerga quem vai poupar titulares. A faixa mostra o menor e o maior valor entre seis versões (modelo, mercado, combinado, sem a penalidade de rebaixado e com mando de campo menor ou maior).</p>
+      <div class="bn-cab"><h3 class="bn-h3">A simulação antes da última rodada</h3><span class="bn-data">Feita em 30/11 · 200 mil cenários · modelo combinado com o mercado</span></div>
+      <p class="bn-nota" style="margin-bottom: 10px">Confirmou-se a combinação mais provável (13%): Cruzeiro, Grêmio e Santos venceram, e caíram Internacional e Botafogo. Como os jogos da última rodada são simultâneos, cada um foi sorteado de forma independente. O valor principal é a média entre o modelo e o mercado de apostas, que vinha prevendo melhor nas rodadas finais por antecipar a escalação poupada. A faixa mostra o menor e o maior valor entre seis versões do cálculo.</p>
       <div class="bn-scroll"><table class="bn-t bn-ult" aria-label="Brigas abertas na rodada final">
         <thead><tr><th>Clube</th><th>Briga</th><th class="n">Chance</th><th class="n">Faixa</th><th class="n">Modelo</th><th class="n">Mercado</th></tr></thead>
         <tbody data-draw="ult-brigas"></tbody>
@@ -238,13 +270,13 @@
       </table></div>
       <p class="bn-nota" style="margin-top: 6px">Chance de vitória do mandante, empate e vitória do visitante.</p>
       <h4 class="bn-h4" style="margin: 18px 0 4px">Quem cai em cada combinação</h4>
-      <p class="bn-nota" style="margin-bottom: 6px">Os três jogos que decidem o rebaixamento. Quando aparece uma porcentagem, a vaga sai no saldo de gols.</p>
+      <p class="bn-nota" style="margin-bottom: 6px">Os três jogos que decidiam o rebaixamento. Quando aparece uma porcentagem, a vaga seria decidida no saldo de gols.</p>
       <div class="bn-scroll"><table class="bn-t bn-ult" aria-label="Combinações do rebaixamento">
         <thead><tr><th>Combinação</th><th class="n">Chance</th><th>Caem</th></tr></thead>
         <tbody data-draw="ult-cen"></tbody>
       </table></div>
     </div>
-    <div class="bn-card" id="sim-mao">
+    <div class="bn-card" id="sim-mao" data-draw="mao-card">
       <div class="bn-cab"><h3 class="bn-h3">Simulação à mão</h3><span class="bn-data">Modelo com dados até <span data-draw="d-mao">—</span></span></div>
       <p class="bn-nota" style="margin-bottom: 12px">Escolha o resultado de cada jogo, ou digite o placar, e a tabela se monta. Diferente de um simulador comum, aqui cada resultado vem com a chance de acontecer, e as chances dos outros jogos e da tabela mudam conforme você escolhe.</p>
       <div class="bn-mao-ctl">
@@ -293,12 +325,12 @@
       <div class="bn-scroll"><table class="bn-t" data-source="xg_times" data-row-key="temporada,clube" aria-label="Gols e xG por time"><thead data-draw="xg-cab"></thead><tbody data-draw="xg-tabela"></tbody></table></div>
     </div>
     <div class="bn-grid2">
-      <div class="bn-card" id="dificuldade-restante">
+      <div class="bn-card" id="dificuldade-restante" hidden><!-- sem jogos pela frente: reative na próxima temporada -->
         <div class="bn-cab"><h3 class="bn-h3">Dificuldade do que falta</h3><span class="bn-data">0 = vitória certa, 100 = derrota certa · dados até <span data-draw="d-dif">—</span></span></div>
         <p class="bn-nota" style="margin-bottom: 8px">Leva em conta a força do rival, o mando, a escalação provável dos dois lados (como o rodízio antes de uma final) e o desgaste.</p>
         <div class="bn-chart" data-draw="dif-grafico" data-source="dif_resto"></div>
       </div>
-      <div class="bn-card" id="proximos-jogos">
+      <div class="bn-card" id="proximos-jogos" hidden><!-- sem jogos pela frente: reative na próxima temporada -->
         <div class="bn-cab"><h3 class="bn-h3">Próximos jogos: modelo × mercado</h3><span class="bn-data">Horário de Brasília · odds atualizadas até <span data-draw="d-prev">—</span></span></div>
         <div class="bn-linha" style="margin-bottom: 8px">
           <div class="bn-seg" role="group" aria-label="Filtro de jogos">
@@ -334,7 +366,7 @@
       <div class="bn-chart" data-draw="elo-grafico" data-source="elo"></div>
     </div>
     <div class="bn-card" id="posicoes-clube">
-      <div class="bn-cab"><h3 class="bn-h3">Posição final em cada temporada</h3><span class="bn-data">Série A 2003–2025 e Série B 2008–2025 · 2026 é a posição atual</span></div>
+      <div class="bn-cab"><h3 class="bn-h3">Posição final em cada temporada</h3><span class="bn-data">Série A 2003–2026 e Série B 2008–2025</span></div>
       <p class="bn-nota" style="margin-bottom: 8px">Na faixa de baixo ficam os anos fora da Série A. A linha tracejada desce até a posição na Série B e volta quando o time sobe.</p>
       <div class="bn-chart" data-draw="pos-grafico" data-source="hist serie_b"></div>
     </div>
@@ -477,7 +509,7 @@
         <div class="bn-cab"><h3 class="bn-h3">Índice detalhado: o que o jogador faz em campo</h3><span class="bn-data" data-draw="det-fonte">—</span></div>
         <p class="bn-nota" style="margin-bottom: 8px" data-draw="det-pesos"></p>
         <div class="bn-scroll"><table class="bn-t" data-source="detalhe" data-row-key="jogador_id,temporada" aria-label="Índice detalhado"><thead data-draw="det-cab"></thead><tbody data-draw="det-tabela"></tbody></table></div>
-        <p class="bn-nota" style="margin-top: 10px">Valores por 90 minutos, salvo porcentagens e nota. Dados do FotMob, todos os jogos (2025 e 2026 completos; 2020 a 2024 entram aos poucos), e do FBref para 2024, ligados aos nossos jogadores pelo nome e clube. Minutos mínimos: 600 no FotMob, 900 no FBref. Clique num nome para abrir a ficha.</p>
+        <p class="bn-nota" style="margin-top: 10px">Valores por 90 minutos, salvo porcentagens e nota. Dados do FotMob (2024, 2025 e 2026 completos; 2020 a 2023 parciais) e do FBref para 2024, ligados aos nossos jogadores pelo nome e clube. Minutos mínimos: 600 no FotMob, 900 no FBref. Clique num nome para abrir a ficha.</p>
       </div>
     </div>
 
@@ -600,7 +632,7 @@
       </div>
     </div>
     </div>
-    <p class="bn-nota">Passes, dribles, desarmes, duelos, xG e chutes por jogador vêm do FotMob (2025 e 2026 completos; 2020 a 2024 chegando aos poucos) e do FBref (2024). Lesionados: Transfermarkt. Mapa de calor ainda não existe nos dados. Fontes e cobertura: "Dados", na aba Modelo.</p>
+    <p class="bn-nota">Passes, dribles, desarmes, duelos, xG e chutes por jogador vêm do FotMob (2024 a 2026 completos; 2020 a 2023 parciais) e do FBref (2024). Lesionados: Transfermarkt. Mapa de calor ainda não existe nos dados. Fontes e cobertura: "Dados", na aba Modelo.</p>
   </section>
 
   <!-- ===================== COPAS ===================== -->
@@ -691,7 +723,7 @@
       </div>
       <div data-era-txt="2022–2026">
         <h3 class="bn-h3" style="margin-bottom: 8px">2022–2026: os gigantes se afastam</h3>
-        <p class="bn-p">Os gols voltam a subir (2,50 por jogo), as faltas e os lançamentos longos caem, e o desequilíbrio é o maior da série: a distância entre os primeiros e o resto nunca foi tão grande. Palmeiras e Flamengo dividem quase tudo: bicampeonato do Palmeiras (2022 e 2023), Botafogo campeão em 2024 e Flamengo em 2025, líder também em 2026.</p>
+        <p class="bn-p">Os gols voltam a subir (2,50 por jogo), as faltas e os lançamentos longos caem, e o desequilíbrio é o maior da série: a distância entre os primeiros e o resto nunca foi tão grande. Palmeiras e Flamengo dividem quase tudo: bicampeonato do Palmeiras (2022 e 2023), Botafogo campeão em 2024 e Flamengo bicampeão em 2025 e 2026.</p>
         <p class="bn-p">É a época do 4-2-3-1 quase universal: os times montam dois volantes, três meias por trás de um atacante e laterais que sobem muito.</p>
       </div>
     </div>
@@ -735,7 +767,7 @@
   <!-- ===================== MODELO ===================== -->
   <section class="bn-sec" id="modelo" data-secao hidden>
     <h2 class="bn-h2">Como foi feito</h2>
-    <p class="bn-lede">Cada peça do modelo tem um porquê e foi testada fora da amostra: cada temporada é prevista só com o que se sabia antes dela. O mercado de apostas serve de régua, nunca de entrada.</p>
+    <p class="bn-lede">Cada peça do modelo tem uma justificativa e foi testada fora da amostra: cada temporada é prevista só com o que se sabia antes dela. O mercado de apostas serve de referência para medir o modelo; só entrou na conta na simulação da última rodada, em média com o modelo.</p>
     <div class="bn-card" id="validacao">
       <div class="bn-cab"><h3 class="bn-h3">Quanto cada modelo acerta</h3><span class="bn-data">Log loss nos jogos da Série A 2016–2025 · menor é melhor</span></div>
       <p class="bn-nota" style="margin-bottom: 8px">Log loss mede o erro das probabilidades: dar 90% a quem perdeu custa muito, dar 40% custa pouco. O mercado (odds de fechamento) sabe de lesões e escalações que não estão nos nossos dados.</p>
@@ -779,9 +811,10 @@
           <li><b>18,5% de volta à média entre temporadas.</b> Elencos mudam, então parte da força de um ano não passa para o seguinte. Cada clube da A regride para a média da A e cada um da B para a média da B.</li>
           <li><b>Margem com contexto.</b> O gol que empata ou vira vale mais; o gol num jogo já decidido vale menos; o resultado de quem jogou com um a mais por muito tempo pesa menos.</li>
           <li><b>Mando.</b> A vantagem da liga, medida nas duas temporadas anteriores, mais um desvio próprio de cada clube e um fator para quando o time não joga no seu estádio.</li>
+          <li><b>Time já rebaixado.</b> Perde 160 pontos de Elo na chance de cada jogo restante. Em 2006–2025, quem já tinha caído rendeu bem abaixo do esperado, e a correção melhorou a previsão desses jogos fora da amostra.</li>
         </ul>
         <p class="bn-nota">Testados e descartados porque não melhoraram a previsão: Elo de momento (K maior), mando por clube mais forte, contexto dos gols além do acima e gradient boosting.</p>
-        <p class="bn-nota" style="margin-top: 8px"><b>xG em teste.</b> Em 2026, o saldo de xG das primeiras rodadas previu os pontos do resto do campeonato tão bem quanto os próprios pontos, e somar saldo de gols com saldo de xG foi um pouco melhor em todos os cortes Com 2025 e 2026 juntos, a vantagem se manteve: na média de quatro cortes (10, 14, 19 e 24 rodadas), a correlação com os pontos do resto do campeonato foi 0,62 para gols + xG, contra 0,59 do saldo de gols e 0,57 dos pontos. O próximo teste é dentro do Elo, jogo a jogo, antes de mudar a previsão.</p>
+        <p class="bn-nota" style="margin-top: 8px"><b>xG em teste.</b> Em 2026, o saldo de xG das primeiras rodadas previu os pontos do resto do campeonato tão bem quanto os próprios pontos, e somar saldo de gols com saldo de xG foi um pouco melhor em todos os cortes. Com 2025 e 2026 juntos, a vantagem se manteve: na média de quatro cortes (10, 14, 19 e 24 rodadas), a correlação com os pontos do resto do campeonato foi 0,62 para gols + xG, contra 0,59 do saldo de gols e 0,57 dos pontos. O próximo teste é dentro do Elo, jogo a jogo, antes de mudar a previsão.</p>
       </div>
     </details>
 
@@ -826,7 +859,7 @@
       <summary>7. Índice de jogadores</summary>
       <div>
         <p class="bn-p">Cada jogador, em cada temporada com 900+ minutos, é comparado com os do mesmo papel naquele ano. Cada medida vira um percentil (0 a 100) e o índice é a média ponderada desses percentis. O papel sai do código de posição da ESPN em cada jogo: zagueiro e lateral são medidos à parte (antes estavam juntos e os laterais ganhavam pelas assistências), assim como volante e meia. Desde 2026, a posição real em campo, tirada das escalações do FotMob, corrige a confusão entre volante e meia: quem joga na linha do meio sem muita produção ofensiva é volante, e quem joga mais à frente é meia.</p>
-        <p class="bn-p"><b>Temporadas que o FotMob cobre inteiras (hoje, 2025 e 2026):</b> metade do peso vai para as medidas abaixo, de resultado e contexto, sem os desarmes do Cartola. A outra metade vai para o que o jogador faz em campo, segundo o FotMob: duelos aéreos e no chão, desarmes e interceptações, cortes, passes que quebram linha, passes no último terço, passes decisivos, xG, xA, dribles, toques na área, vezes driblado, perdas de bola e a nota de cada jogo. São as mesmas medidas do índice detalhado (Jogadores > Detalhado). Os anos de 2020 a 2024 passam para essa regra conforme o histórico chega.</p>
+        <p class="bn-p"><b>Temporadas que o FotMob cobre inteiras (2024, 2025 e 2026):</b> metade do peso vai para as medidas abaixo, de resultado e contexto, sem os desarmes do Cartola. A outra metade vai para o que o jogador faz em campo, segundo o FotMob: duelos aéreos e no chão, desarmes e interceptações, cortes, passes que quebram linha, passes no último terço, passes decisivos, xG, xA, dribles, toques na área, vezes driblado, perdas de bola e a nota de cada jogo. São as mesmas medidas do índice detalhado (Jogadores > Detalhado). Os anos de 2020 a 2023 passam para essa regra quando o histórico estiver completo.</p>
         <div class="bn-scroll">
           <table class="bn-t" aria-label="Pesos por papel">
             <thead><tr><th>Papel</th><th>O que pesa (peso)</th></tr></thead>
@@ -860,7 +893,7 @@
       <div>
         <ul>
           <li>O Elo só vê placares: não sabe de lesão, suspensão, troca de técnico ou rodízio, a não ser pela escalação provável na dificuldade.</li>
-          <li>O mercado continua um pouco melhor (log loss 0,998 contra 1,017), em grande parte porque sabe da escalação.</li>
+          <li>O mercado continua um pouco melhor: log loss de 0,998 contra 1,017 em 2016–2025 e de 0,975 contra 1,00 em 2026, em grande parte porque conhece a escalação.</li>
           <li>Os números de jogador antes de 2014 não têm assistências; antes de 2008, não há índice.</li>
           <li>Relatórios completos e código: repositório do projeto.</li>
         </ul>
@@ -1002,6 +1035,12 @@
       f[k] = { t: 'p', gm: Math.max(0, Math.min(9, Math.round(+gm))), gv: Math.max(0, Math.min(9, Math.round(+gv))) }; bn.maoMudou();
     });
   });
+  document.querySelectorAll('#bn-rr-rodada').forEach((el) => el.addEventListener('input', () => { bn.estado.rr.rodada = +el.value; bn.redesenhar(bn.RR); }));
+  document.querySelectorAll('[data-rrobj]').forEach((b) => b.addEventListener('click', () => {
+    bn.estado.rr.obj = b.dataset.rrobj;
+    document.querySelectorAll('[data-rrobj]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('rr-grafico');
+  }));
   // buscas: o texto escolhido vira estado quando bate com uma opção
   const busca = (id, aplicar) => document.querySelectorAll('#' + id).forEach((el) => {
     el.addEventListener('change', () => aplicar(el)); el.addEventListener('input', () => { if (el.list && [...el.list.options].some((o) => o.value === el.value)) aplicar(el); });
@@ -1102,6 +1141,64 @@
     const e = d.status === 'ok' ? d.data.map((r) => r.estimado).filter(Boolean) : [];
     el.textContent = e.length ? e.join('; ') + '.' : '';
   });
+  // ---------------- temporada rodada a rodada (scripts/por_rodada.py)
+  bn.estado.rr = { rodada: null, obj: 'titulo' };
+  bn.RR = ['rr-rotulo', 'rr-grafico', 'rr-tabela'];
+  bn.RRDEST = ['Palmeiras', 'Flamengo', 'Corinthians'];
+  bn.rrDados = () => {
+    const d = dash.data('rodadas'); if (d.status !== 'ok' || !d.data.length) return null;
+    if (bn._rr && bn._rr.src === d.data) return bn._rr;
+    const max = d3.max(d.data, (r) => +r.rodada), fim = new Map(d.data.filter((r) => +r.rodada === max).map((r) => [r.clube, +r.pos]));
+    const por = d3.group(d.data, (r) => +r.rodada);
+    bn._rr = { src: d.data, max, fim, por, clubes: [...new Set(d.data.map((r) => r.clube))] };
+    if (bn.estado.rr.rodada === null) bn.estado.rr.rodada = Math.min(19, max);
+    return bn._rr;
+  };
+  dash.draw('rr-rotulo', (el) => {
+    const D = bn.rrDados(); if (!D) { el.textContent = '—'; return; }
+    const r = bn.estado.rr.rodada, linha = D.por.get(r)[0];
+    document.querySelectorAll('#bn-rr-rodada').forEach((i) => { i.max = String(D.max); if (+i.value !== r) i.value = String(r); i.setAttribute('aria-valuetext', r ? `${r}ª rodada` : 'antes da 1ª rodada'); });
+    el.textContent = r === 0 ? 'Antes da 1ª rodada' : r === D.max ? `${r}ª rodada · fim do campeonato` : `${r}ª rodada · até ${bn.data(linha.data_corte).slice(0, 5)}`;
+  });
+  dash.draw('rr-grafico', (el) => {
+    const D = bn.rrDados(); if (!D) { bn.falha(el, dash.data('rodadas').status); return; }
+    el.replaceChildren();
+    const obj = bn.estado.rr.obj, W = el.clientWidth || 600, H = 280, m = { t: 10, r: 96, b: 26, l: 40 };
+    const destaque = new Set([...bn.RRDEST, ...(bn.meus || [])]);
+    const x = d3.scaleLinear().domain([0, D.max]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `Evolução da chance de ${({ titulo: 'título', g4: 'G4', g6: 'Libertadores', cai: 'queda' })[obj]} ao longo das rodadas`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, W / 70)).tickFormat((v) => (v ? v + 'ª' : 'início'))).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => d3.format('.0%')(v).replace('.', ','))).call((g) => g.select('.domain').remove())
+      .call((g) => g.selectAll('.tick line').attr('x2', W - m.l - m.r).attr('stroke', 'var(--bn-sep)'));
+    const serie = (c) => [...D.por.keys()].sort((a, b) => a - b).map((r) => ({ r, v: +D.por.get(r).find((z) => z.clube === c)[obj] }));
+    const linha = d3.line().x((p) => x(p.r)).y((p) => y(p.v));
+    const relevantes = D.clubes.filter((c) => d3.max(serie(c), (p) => p.v) >= 0.05);
+    const cinzas = relevantes.filter((c) => !destaque.has(c)), fortes = D.clubes.filter((c) => destaque.has(c));
+    svg.append('g').selectAll('path').data(cinzas).join('path').attr('d', (c) => linha(serie(c))).attr('fill', 'none').attr('stroke', 'var(--bn-label3)').attr('stroke-width', 1).attr('opacity', 0.55);
+    svg.append('g').selectAll('path').data(fortes).join('path').attr('d', (c) => linha(serie(c))).attr('fill', 'none').attr('stroke', (c) => bn.cor(c)).attr('stroke-width', 2.5);
+    // rótulos no fim das linhas em destaque, afastados para não encavalar
+    const fins = fortes.map((c) => ({ c, y: y(serie(c).at(-1).v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < fins.length; i++) if (fins[i].y - fins[i - 1].y < 14) fins[i].y = fins[i - 1].y + 14;
+    svg.append('g').selectAll('text').data(fins).join('text').attr('x', W - m.r + 6).attr('y', (f) => f.y + 4).text((f) => bn.nome(f.c)).style('fill', (f) => bn.cor(f.c)).style('font-size', '12px').style('font-weight', 600);
+    const r = bn.estado.rr.rodada;
+    svg.append('line').attr('x1', x(r)).attr('x2', x(r)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--bn-acc)').attr('stroke-width', 1.5).attr('stroke-dasharray', '3 3');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('click', (ev) => { const [px] = d3.pointer(ev); bn.estado.rr.rodada = Math.max(0, Math.min(D.max, Math.round(x.invert(px)))); bn.redesenhar(bn.RR); });
+  });
+  bn.draw('rr-tabela', (tb) => {
+    const D = bn.rrDados(); if (!D) { tb.replaceChildren(); return; }
+    const p = (v) => bn.pct(100 * +v);
+    tb.replaceChildren(...[...D.por.get(bn.estado.rr.rodada)].sort((a, b) => +a.pos - +b.pos).map((r) => {
+      const tr = document.createElement('tr'); if (bn.foco(r.clube) || bn.RRDEST.includes(r.clube)) tr.classList.add('bn-foco');
+      if (+r.pos >= 17) tr.classList.add('bn-z4'); else if (+r.pos <= 6) tr.classList.add('bn-lib');
+      const f = D.fim.get(r.clube);
+      tr.append(bn.td(r.pos, true, 'bn-pos'), bn.tdClube(r.clube), bn.td(r.pts, true), bn.td(r.j, true), bn.td(r.v, true), bn.td(r.e, true), bn.td(r.d, true), bn.td(r.saldo, true),
+        bn.td(p(r.titulo), true), bn.td(p(r.g4), true), bn.td(p(r.g6), true), bn.td(p(r.cai), true), bn.td(`${f}º`, true, f >= 17 ? 'bn-rr-caiu' : f <= 6 ? 'bn-rr-lib' : null));
+      return tr;
+    }));
+  });
+  dash.draw('mao-card', (el) => { const d = dash.data('sim_jogos'); el.hidden = d.status === 'ok' && !d.data.length; });
   // ---------------- rodada final (scripts/ultima_rodada.py)
   bn.ULTV = { comb: 'Combinado (principal)', mod: 'Só o modelo', mkt: 'Só o mercado' };
   bn.ultBrigas = () => {

@@ -11,7 +11,7 @@ S = Path(__file__).resolve().parent
 PASSOS = [
     ["coletar_espn.py", "2026"],      # jogos novos, escalações e odds da ESPN
     ["coletar_calendario.py"],
-    ["coletar_outras.py"],            # Série B, copas e estaduais        # Copa do Brasil, Libertadores, Sul-Americana
+    ["coletar_outras.py"],            # Série B, copas (Copa do Brasil, Libertadores, Sul-Americana) e estaduais
     ["parse_espn.py"],
     ["build_db.py", "--atualizar"],   # recria o banco (apaga elo/simulacao/previsoes)
     ["elo.py"],
@@ -37,6 +37,8 @@ PASSOS = [
     ["externos.py"],                  # estatística detalhada de repositórios públicos (2024 e 2026)
     ["base_jogadores.py"],            # base própria: todas as fontes + correções de manual/
     ["painel_fotmob.py"],             # xG dos times, chutes de cada jogador e lesionados para o painel
+    ["por_rodada.py"],                # a temporada rodada a rodada (tabela e chances de cada momento)
+    ["avaliacao_temporada.py"],       # modelo x mercado jogo a jogo na temporada
 ]
 
 for passo in PASSOS:

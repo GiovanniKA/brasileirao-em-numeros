@@ -127,7 +127,7 @@ def main(temporada=2026):
     con = sqlite3.connect(ROOT / "data" / "brasileirao.db")
     m, tab, jogos = dados(con, temporada)
     if jogos.empty or jogos.rodada.nunique() > 1:
-        print("ultima_rodada: falta mais de uma rodada; a conta de jogos simultâneos não vale ainda")
+        print("ultima_rodada: temporada encerrada" if jogos.empty else "ultima_rodada: falta mais de uma rodada; a conta de jogos simultâneos não vale ainda")
         return None
     caiu = ja_rebaixados(con, temporada)
     rng = np.random.default_rng(2026)

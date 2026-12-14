@@ -6,7 +6,7 @@ Gerado por `scripts/elo.py`. Ratings em escala 1500, sempre **pré-jogo** (só j
 
 - **Elo:** K = 8 × multiplicador de margem (1 / 1,5 / (11+saldo)/8), mando = 97 pontos, regressão de 33% à média entre temporadas, clube que entra na Série A começa em 1470.
 - **Parâmetros escolhidos** só com 2006–2015 (2003–05 aquecem os ratings), por log loss.
-- **Probabilidades:** gols do mandante ~ Poisson(exp(0.384 + 1.258·Δ)), do visitante ~ Poisson(exp(-0.006 + -1.119·Δ)), Δ = diferença de Elo / 400; empates inflados por 0.06.
+- **Probabilidades:** gols do mandante ~ Poisson(exp(0.384 + 1.250·Δ)), do visitante ~ Poisson(exp(-0.006 + -1.119·Δ)), Δ = diferença de Elo / 400; empates inflados por 0.06.
 
 ## Validação 2016–2025 (walk-forward, uma temporada por vez)
 
@@ -37,30 +37,30 @@ As odds de fechamento já incorporam escalação, desfalques e notícias até o 
 
 ![Calibração](img/elo_calibracao.png)
 
-## Ratings atuais (clubes de 2026, após 2026-11-29)
+## Ratings atuais (clubes de 2026, após 2026-12-03)
 
 |    | clube         |   elo |
 |---:|:--------------|------:|
-|  1 | Flamengo      |  1641 |
-|  2 | Palmeiras     |  1613 |
-|  3 | Cruzeiro      |  1568 |
-|  4 | Fluminense    |  1549 |
-|  5 | Bahia         |  1521 |
-|  6 | Botafogo-RJ   |  1505 |
-|  7 | Atletico-MG   |  1504 |
-|  8 | Mirassol      |  1502 |
-|  9 | Santos        |  1500 |
-| 10 | Sao Paulo     |  1498 |
-| 11 | Athletico-PR  |  1496 |
-| 12 | Corinthians   |  1495 |
-| 13 | Bragantino    |  1494 |
-| 14 | Vasco         |  1491 |
-| 15 | Gremio        |  1478 |
-| 16 | Internacional |  1477 |
-| 17 | Coritiba      |  1467 |
-| 18 | Vitoria       |  1463 |
-| 19 | Remo          |  1437 |
-| 20 | Chapecoense   |  1404 |
+|  1 | Flamengo      |  1638 |
+|  2 | Palmeiras     |  1611 |
+|  3 | Cruzeiro      |  1570 |
+|  4 | Fluminense    |  1545 |
+|  5 | Bahia         |  1523 |
+|  6 | Santos        |  1505 |
+|  7 | Corinthians   |  1503 |
+|  8 | Atletico-MG   |  1501 |
+|  9 | Sao Paulo     |  1500 |
+| 10 | Botafogo-RJ   |  1500 |
+| 11 | Mirassol      |  1499 |
+| 12 | Bragantino    |  1498 |
+| 13 | Vasco         |  1496 |
+| 14 | Athletico-PR  |  1495 |
+| 15 | Gremio        |  1481 |
+| 16 | Internacional |  1475 |
+| 17 | Coritiba      |  1469 |
+| 18 | Vitoria       |  1459 |
+| 19 | Remo          |  1429 |
+| 20 | Chapecoense   |  1406 |
 
 ![Trajetória](img/elo_trajetoria.png)
 

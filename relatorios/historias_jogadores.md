@@ -14,29 +14,29 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 
 **Atacantes** (4+ temporadas com 900+ minutos):
 
-| nome            | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
-|:----------------|:------------------------|-------------:|---------------:|-------------------:|
-| Neymar          | Santos                  |            6 |             78 |               2012 |
-| Pedro           | Flamengo, Fluminense    |            8 |             76 |               2022 |
-| Vitor Roque     | Athletico-PR, Palmeiras |            4 |             76 |               2023 |
-| Hulk            | Atletico-MG, Fluminense |            6 |             70 |               2021 |
-| Fred            | Fluminense, Atletico-MG |           11 |             70 |               2012 |
-| Paolo Guerrero  | Corinthians, Flamengo   |            7 |             68 |               2014 |
-| Vitinho         | Flamengo, Internacional |            7 |             68 |               2019 |
-| Gabriel Barbosa | Santos, Flamengo        |           11 |             67 |               2019 |
+| nome           | clubes                  |   temporadas |   indice_medio |   melhor_temporada |
+|:---------------|:------------------------|-------------:|---------------:|-------------------:|
+| Neymar         | Santos                  |            6 |             78 |               2012 |
+| Pedro          | Flamengo, Fluminense    |            8 |             76 |               2022 |
+| Vitor Roque    | Athletico-PR, Palmeiras |            4 |             75 |               2023 |
+| Hulk           | Atletico-MG, Fluminense |            6 |             70 |               2021 |
+| Fred           | Fluminense, Atletico-MG |           11 |             70 |               2012 |
+| Paolo Guerrero | Corinthians, Flamengo   |            7 |             68 |               2014 |
+| Vitinho        | Flamengo, Internacional |            7 |             68 |               2019 |
+| Kaio Jorge     | Cruzeiro, Santos        |            4 |             67 |               2025 |
 
 **Meias** (4+ temporadas com 900+ minutos):
 
 | nome                   | clubes                   |   temporadas |   indice_medio |   melhor_temporada |
 |:-----------------------|:-------------------------|-------------:|---------------:|-------------------:|
-| Giorgian de Arrascaeta | Flamengo, Cruzeiro       |           12 |             84 |               2018 |
+| Giorgian de Arrascaeta | Flamengo, Cruzeiro       |           12 |             83 |               2018 |
 | Raphael Veiga          | Palmeiras, Coritiba      |            8 |             77 |               2023 |
 | Nenê                   | Vasco, Fluminense        |            7 |             75 |               2015 |
 | Jhon Arias             | Fluminense, Palmeiras    |            6 |             74 |               2022 |
 | Jefferson Savarino     | Atletico-MG, Botafogo-RJ |            5 |             73 |               2020 |
-| Ferreira               | Gremio, Sao Paulo        |            4 |             71 |               2024 |
 | Gustavo Scarpa         | Palmeiras, Fluminense    |            9 |             71 |               2022 |
 | Luiz Henrique          | Fluminense, Botafogo-RJ  |            4 |             70 |               2021 |
+| Ferreira               | Sao Paulo, Gremio        |            5 |             70 |               2024 |
 
 **Volantes** (4+ temporadas com 900+ minutos):
 
@@ -62,7 +62,7 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 | Egídio           | Cruzeiro, Palmeiras     |            9 |             62 |               2014 |
 | Ayrton Lucas     | Flamengo, Fluminense    |            6 |             62 |               2022 |
 | Marcos Rocha     | Palmeiras, Atletico-MG  |           12 |             60 |               2022 |
-| Marlon Lopes     | America-MG, Remo        |            4 |             59 |               2021 |
+| Juninho Capixaba | Bragantino, Bahia       |            9 |             59 |               2022 |
 
 **Zagueiros** (4+ temporadas com 900+ minutos):
 
@@ -70,9 +70,9 @@ por 90 com e sem ele) e uso (fração dos minutos do time). Desde 2014, desarmes
 |:---------------|:---------------------------|-------------:|---------------:|-------------------:|
 | Sabino         | Sao Paulo, Coritiba        |            5 |             71 |               2020 |
 | Víctor Cuesta  | Internacional, Botafogo-RJ |            6 |             70 |               2023 |
-| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             65 |               2023 |
 | Pedro Geromel  | Gremio                     |            8 |             65 |               2017 |
 | David Braz     | Santos, Flamengo           |           10 |             65 |               2014 |
+| Fabrício Bruno | Cruzeiro, Flamengo         |            9 |             65 |               2023 |
 | Murilo         | Palmeiras, Cruzeiro        |            6 |             65 |               2022 |
 | João Victor    | Vasco, Atletico-GO         |            4 |             63 |               2021 |
 | Gustavo Gómez  | Palmeiras                  |            9 |             63 |               2018 |
@@ -152,7 +152,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Willian                | Palmeiras   | 2011–2023 |     69 |       48 |             0.7  |
 
 **Gols mais "valiosos" por gol** (mín. 40 gols): Yago Pikachu (1.11), Rafael Moura (1.09), Nenê (1.05), Pedro Raúl (1.00), Eduardo Sasha (0.93).
-**Muitos gols, poucos pontos** (gols em jogos já decididos): Keno (0.43), Washington (0.46), Rony (0.49), André Lima (0.53).
+**Muitos gols, poucos pontos** (gols em jogos já decididos): Keno (0.43), Washington (0.46), Rony (0.49), Yuri Alberto (0.52).
 
 ### Palmeiras: quem mais gerou pontos
 
@@ -185,7 +185,7 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | nome           |   gols |   pontos |
 |:---------------|-------:|---------:|
 | Fábio Santos   |     19 |       30 |
-| Yuri Alberto   |     46 |       29 |
+| Yuri Alberto   |     47 |       29 |
 | Jô             |     32 |       26 |
 | Jadson         |     27 |       23 |
 | Róger Guedes   |     24 |       21 |
@@ -206,9 +206,9 @@ o quarto gol de um 4 a 0 vale zero. Somando, 2008–2026 (gols contra ficam de f
 | Ceara       |               40 |       58 |            7.25 |
 | Corinthians |               84 |      130 |            7.22 |
 | Chapecoense |               38 |       56 |            7    |
-| Palmeiras   |               76 |      125 |            6.94 |
+| Palmeiras   |               77 |      126 |            7    |
 
-Palmeiras: 6.94 pontos por temporada vindos desses gols, 8º entre os 21 clubes.
+Palmeiras: 7.00 pontos por temporada vindos desses gols, 8º entre os 21 clubes.
 
 **Jogadores:**
 
@@ -260,7 +260,7 @@ Na liga, 15% dos gols saem de fora da área e 22% são de cabeça. Distância m�
 ![Mapa](img/mapa_gols_palmeiras.png)
 
 **Clubes que mais marcam de fora da área:** Bragantino (19%), Botafogo-RJ (18%), Vitoria (16%), Palmeiras (16%), Gremio (16%).
-**Clubes que mais marcam de cabeça:** Vasco (25%), Fluminense (25%), Athletico-PR (24%), Coritiba (23%), Botafogo-RJ (23%).
+**Clubes que mais marcam de cabeça:** Fluminense (25%), Vasco (24%), Athletico-PR (24%), Coritiba (23%), Botafogo-RJ (23%).
 **Palmeiras, Flamengo e Corinthians:** Corinthians: 14% de fora, 21% de cabeça; Flamengo: 14% de fora, 22% de cabeça; Palmeiras: 16% de fora, 23% de cabeça.
 
 **Mais gols de fora da área:**
@@ -313,6 +313,7 @@ Pontos gerados pelos gols do jogador no clube novo, por milhão de euros pago.
 | Jhon Arias        | 2026-02-07 |     25   |        7 |                 0.3 |
 | Artur             | 2023-03-31 |      8   |        2 |                 0.2 |
 | Paulinho          | 2025-01-01 |     18   |        2 |                 0.1 |
+| Andreas Pereira   | 2025-08-29 |     10   |        1 |                 0.1 |
 | Bruno Rodrigues   | 2024-01-01 |      4.6 |        0 |                 0   |
 | Caio Paulista     | 2024-01-05 |      3.4 |        0 |                 0   |
 | Emiliano Martínez | 2025-01-24 |      7.2 |        0 |                 0   |
@@ -323,5 +324,4 @@ Pontos gerados pelos gols do jogador no clube novo, por milhão de euros pago.
 | Juninho           | 2017-05-16 |      3   |        0 |                 0   |
 | Khellven          | 2025-08-05 |      6   |        0 |                 0   |
 | Carlos Miguel     | 2025-08-19 |      5.5 |        0 |                 0   |
-| Andreas Pereira   | 2025-08-29 |     10   |        0 |                 0   |
 | Alexander Barboza | 2026-07-01 |      3.4 |        0 |                 0   |

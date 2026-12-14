@@ -9,28 +9,28 @@ Elo na mesma referência (média da Série A 2026 = 1500), com faixa de 90%:
 
 | clube         |   pontos |   Elo central |   faixa (de) |   faixa (até) |   largura |
 |:--------------|---------:|--------------:|-------------:|--------------:|----------:|
-| Flamengo      |       81 |          1672 |         1646 |          1697 |        51 |
-| Palmeiras     |       74 |          1635 |         1618 |          1649 |        31 |
-| Cruzeiro      |       69 |          1587 |         1566 |          1601 |        35 |
-| Fluminense    |       63 |          1560 |         1549 |          1566 |        18 |
-| Athletico-PR  |       57 |          1489 |         1487 |          1493 |         7 |
-| Bahia         |       57 |          1514 |         1508 |          1517 |         8 |
-| Santos        |       53 |          1503 |         1495 |          1513 |        18 |
-| Atletico-MG   |       52 |          1497 |         1493 |          1505 |        12 |
-| Bragantino    |       50 |          1481 |         1473 |          1488 |        15 |
-| Vasco         |       50 |          1514 |         1494 |          1535 |        41 |
-| Sao Paulo     |       48 |          1489 |         1482 |          1498 |        17 |
-| Coritiba      |       46 |          1431 |         1417 |          1443 |        27 |
-| Vitoria       |       44 |          1454 |         1446 |          1460 |        14 |
-| Corinthians   |       44 |          1500 |         1491 |          1512 |        21 |
-| Mirassol      |       44 |          1481 |         1474 |          1486 |        11 |
-| Botafogo-RJ   |       43 |          1477 |         1460 |          1498 |        38 |
-| Internacional |       41 |          1475 |         1461 |          1490 |        29 |
-| Gremio        |       41 |          1495 |         1486 |          1507 |        20 |
-| Remo          |       32 |          1394 |         1376 |          1409 |        33 |
-| Chapecoense   |       24 |          1352 |         1335 |          1373 |        37 |
+| Flamengo      |       82 |          1668 |         1643 |          1690 |        47 |
+| Palmeiras     |       75 |          1636 |         1620 |          1649 |        30 |
+| Cruzeiro      |       72 |          1589 |         1568 |          1604 |        36 |
+| Fluminense    |       63 |          1555 |         1544 |          1561 |        16 |
+| Bahia         |       60 |          1518 |         1512 |          1521 |         9 |
+| Athletico-PR  |       58 |          1487 |         1485 |          1491 |         7 |
+| Santos        |       56 |          1510 |         1500 |          1520 |        20 |
+| Bragantino    |       53 |          1486 |         1478 |          1494 |        15 |
+| Vasco         |       53 |          1520 |         1498 |          1541 |        43 |
+| Atletico-MG   |       52 |          1493 |         1488 |          1502 |        13 |
+| Sao Paulo     |       49 |          1491 |         1484 |          1499 |        16 |
+| Corinthians   |       47 |          1510 |         1503 |          1519 |        16 |
+| Coritiba      |       47 |          1435 |         1420 |          1447 |        26 |
+| Vitoria       |       44 |          1448 |         1440 |          1456 |        16 |
+| Gremio        |       44 |          1494 |         1488 |          1502 |        14 |
+| Mirassol      |       44 |          1477 |         1471 |          1481 |        10 |
+| Botafogo-RJ   |       43 |          1470 |         1452 |          1493 |        41 |
+| Internacional |       41 |          1473 |         1458 |          1488 |        30 |
+| Remo          |       32 |          1385 |         1368 |          1400 |        32 |
+| Chapecoense   |       25 |          1357 |         1342 |          1376 |        34 |
 
-A faixa típica é de ±10 pontos de Elo. A ordem dos clubes quase não muda; o que muda é a distância entre eles.
+A faixa típica é de ±9 pontos de Elo. A ordem dos clubes quase não muda; o que muda é a distância entre eles.
 
 ## 2. A simulação com essa incerteza
 
@@ -42,20 +42,20 @@ Probabilidade central e, entre parênteses, a faixa de 90% entre os 30 conjuntos
 | Palmeiras     | 0%       | 100%   | 100%   | 0%             |
 | Cruzeiro      | 0%       | 100%   | 100%   | 0%             |
 | Fluminense    | 0%       | 100%   | 100%   | 0%             |
-| Athletico-PR  | 0%       | 0%     | 100%   | 0%             |
 | Bahia         | 0%       | 0%     | 100%   | 0%             |
+| Athletico-PR  | 0%       | 0%     | 100%   | 0%             |
 | Santos        | 0%       | 0%     | 0%     | 0%             |
-| Atletico-MG   | 0%       | 0%     | 0%     | 0%             |
 | Bragantino    | 0%       | 0%     | 0%     | 0%             |
 | Vasco         | 0%       | 0%     | 0%     | 0%             |
+| Atletico-MG   | 0%       | 0%     | 0%     | 0%             |
 | Sao Paulo     | 0%       | 0%     | 0%     | 0%             |
+| Corinthians   | 0%       | 0%     | 0%     | 0%             |
 | Coritiba      | 0%       | 0%     | 0%     | 0%             |
 | Vitoria       | 0%       | 0%     | 0%     | 0%             |
-| Corinthians   | 0%       | 0%     | 0%     | 0%             |
-| Mirassol      | 0%       | 0%     | 0%     | 10% (8%–12%)   |
-| Botafogo-RJ   | 0%       | 0%     | 0%     | 43% (42%–47%)  |
-| Internacional | 0%       | 0%     | 0%     | 88% (85%–89%)  |
-| Gremio        | 0%       | 0%     | 0%     | 59% (56%–61%)  |
+| Gremio        | 0%       | 0%     | 0%     | 0%             |
+| Mirassol      | 0%       | 0%     | 0%     | 0%             |
+| Botafogo-RJ   | 0%       | 0%     | 0%     | 100%           |
+| Internacional | 0%       | 0%     | 0%     | 100%           |
 | Remo          | 0%       | 0%     | 0%     | 100%           |
 | Chapecoense   | 0%       | 0%     | 0%     | 100%           |
 
@@ -66,26 +66,26 @@ a campanha de cada clube é compatível com esta faixa de posições (a força r
 
 |   posicao | clube         |   pontos | posição compatível com a campanha   |
 |----------:|:--------------|---------:|:------------------------------------|
-|         1 | Flamengo      |       81 | 1º a 2º                             |
-|         2 | Palmeiras     |       74 | 1º a 3º                             |
-|         3 | Cruzeiro      |       69 | 2º a 4º                             |
-|         4 | Fluminense    |       63 | 3º a 7º                             |
-|         5 | Athletico-PR  |       57 | 4º a 11º                            |
-|         6 | Bahia         |       57 | 4º a 11º                            |
-|         7 | Santos        |       53 | 4º a 16º                            |
-|         8 | Atletico-MG   |       52 | 5º a 16º                            |
-|         9 | Bragantino    |       50 | 5º a 18º                            |
-|        10 | Vasco         |       50 | 5º a 18º                            |
-|        11 | Sao Paulo     |       48 | 5º a 18º                            |
-|        12 | Coritiba      |       46 | 7º a 18º                            |
-|        13 | Vitoria       |       44 | 7º a 18º                            |
-|        14 | Corinthians   |       44 | 7º a 18º                            |
-|        15 | Mirassol      |       44 | 7º a 18º                            |
-|        16 | Botafogo-RJ   |       43 | 7º a 18º                            |
-|        17 | Internacional |       41 | 9º a 19º                            |
-|        18 | Gremio        |       41 | 9º a 19º                            |
+|         1 | Flamengo      |       82 | 1º a 3º                             |
+|         2 | Palmeiras     |       75 | 1º a 3º                             |
+|         3 | Cruzeiro      |       72 | 1º a 4º                             |
+|         4 | Fluminense    |       63 | 3º a 10º                            |
+|         5 | Bahia         |       60 | 4º a 11º                            |
+|         6 | Athletico-PR  |       58 | 4º a 13º                            |
+|         7 | Santos        |       56 | 4º a 13º                            |
+|         8 | Bragantino    |       53 | 4º a 17º                            |
+|         9 | Vasco         |       53 | 4º a 17º                            |
+|        10 | Atletico-MG   |       52 | 4º a 18º                            |
+|        11 | Sao Paulo     |       49 | 5º a 18º                            |
+|        12 | Corinthians   |       47 | 6º a 18º                            |
+|        13 | Coritiba      |       47 | 6º a 18º                            |
+|        14 | Vitoria       |       44 | 8º a 18º                            |
+|        15 | Gremio        |       44 | 8º a 18º                            |
+|        15 | Mirassol      |       44 | 8º a 18º                            |
+|        17 | Botafogo-RJ   |       43 | 8º a 19º                            |
+|        18 | Internacional |       41 | 10º a 19º                           |
 |        19 | Remo          |       32 | 17º a 20º                           |
-|        20 | Chapecoense   |       24 | 19º a 20º                           |
+|        20 | Chapecoense   |       25 | 19º a 20º                           |
 
 ## Recomendação de como mostrar
 

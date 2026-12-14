@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasileirão 2026 em probabilidades</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f11);--bg2:light-dark(#f5f5f7,#1c1c1e);--bg3:light-dark(#ffffff,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(rgba(60,60,67,.74),rgba(235,235,245,.7));--sep:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.6));--acc:light-dark(#564ade,#8e86ff);--ok:light-dark(#008932,#30d158);--bad:light-dark(#d70015,#ff6165);--fla:light-dark(#c3281e,#ff5a4d);--pal:light-dark(#006437,#3ec27a);--cor:light-dark(#111111,#e5e5ea);--int:light-dark(#e30613,#ff6165);--bot:light-dark(#6e6e73,#a1a1a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--bg2)}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.kicker{color:var(--ink2);font-size:15px;margin:0}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--ink2);max-width:60ch}
+.nota{color:var(--ink2);font-size:14px}
+a{color:var(--acc)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0 0;font-size:15px}
+nav.scroll a{flex:none;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+.chart{background:var(--bg3);border-radius:18px;padding:14px 14px 8px;border:1px solid var(--sep)}
+.chart svg{display:block;width:100%;height:auto}
+.kpis{display:grid;gap:12px}
+.kpi{background:var(--bg2);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(30px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--ink2);font-size:15px}
+.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.passo{background:var(--bg3);border-radius:16px;padding:16px;border:1px solid var(--sep)}
+.passo small{display:block;color:var(--acc);font-weight:600;font-size:14px;margin-bottom:4px}
+.passo p{font-size:15px;margin:0;color:var(--ink2)}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.barras{display:grid;gap:10px;margin:14px 0}
+.barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.trilho{position:relative;background:var(--bg2);border-radius:6px;height:22px}
+.trilho .ref{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink2);text-decoration:none}
+.trilho i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.barra b{font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--ink2);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--sep)}
+td{padding:6px 8px;border-bottom:1px solid var(--sep);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.lib td:first-child{color:var(--ok);font-weight:700} tr.z4 td:first-child{color:var(--bad);font-weight:700}
+tr.foco td{font-weight:600}
+ul.limpa{padding-left:1.1em;margin:0}
+ul.limpa li{margin-bottom:8px;max-width:68ch}
+.fontes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.fonte{background:var(--bg3);border-radius:14px;padding:14px;border:1px solid var(--sep);font-size:15px}
+.fonte b{display:block;margin-bottom:2px}
+.fonte span{color:var(--ink2)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin:4px 2px 6px}
+.legenda i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+footer{font-size:15px;color:var(--ink2)}
+@media(max-width:900px){.hero,.duas{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:600px){table{font-size:13px}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.8em}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">Projeto de dados · Campeonato Brasileiro Série A, 2003 a 2026</p>
+    <h1>Brasileirão 2026 em probabilidades</h1>
+    <p class="lede">Um banco de dados com 24 temporadas, um modelo de força próprio e milhões de simulações para responder, rodada a rodada, quem ainda podia ser campeão e quem corria risco de cair. O Flamengo foi campeão; o modelo apontou o Palmeiras como favorito por 18 rodadas antes da virada.</p>
+    <nav class="scroll" aria-label="Seções"><a href="#temporada">A temporada</a><a href="#construcao">O que foi construído</a><a href="#acertos">Acertos e erros</a><a href="#fontes">Fontes</a><a href="#limites">Limites</a></nav>
+    <div class="hero">
+      <figure class="chart" style="margin:0">
+        <figcaption><h3>Chance de título, rodada a rodada</h3><div class="legenda"><span><i style="background:var(--fla)"></i>Flamengo</span><span><i style="background:var(--pal)"></i>Palmeiras</span></div></figcaption>
+        <svg id="g-titulo" role="img" aria-label="Chance de título de Flamengo e Palmeiras da rodada 0 à 38. O Palmeiras liderou da 8ª à 25ª rodada, com pico de 80% na 21ª; o Flamengo assumiu na 26ª e chegou a 100%."></svg>
+      </figure>
+      <div class="kpis">
+        <div class="kpi"><b>Flamengo</b><span>campeão com 82 pontos, bicampeão seguido</span></div>
+        <div class="kpi"><b>80%</b><span>maior chance de título do Palmeiras, na 21ª rodada; terminou em 2º, campeão da Libertadores e da Copa do Brasil</span></div>
+        <div class="kpi"><b>52% × 54%</b><span>jogos em que o resultado mais provável aconteceu: modelo contra mercado de apostas, em 341 partidas</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="temporada">
+  <div class="wrap duas">
+    <div>
+      <h2>A temporada</h2>
+      <p>Para cada rodada, a classificação foi montada só com os jogos já disputados e o restante do campeonato foi simulado 10 mil vezes com a força de cada clube naquela data. É a forma de ver o que o modelo sabia em cada momento, sem informação do futuro.</p>
+      <p>Na luta contra o rebaixamento, o Internacional esteve em risco desde o meio do ano. O Botafogo passou quase toda a temporada abaixo de 10% de chance de queda e só entrou de fato na briga na última rodada. O Corinthians chegou a 45% de risco na 32ª rodada e terminou em 12º.</p>
+      <figure class="chart" style="margin:16px 0 0">
+        <figcaption><h3>Chance de rebaixamento, rodada a rodada</h3><div class="legenda"><span><i style="background:var(--int)"></i>Internacional</span><span><i style="background:var(--bot)"></i>Botafogo</span><span><i style="background:var(--cor)"></i>Corinthians</span></div></figcaption>
+        <svg id="g-queda" role="img" aria-label="Chance de rebaixamento de Internacional, Botafogo e Corinthians da rodada 0 à 38."></svg>
+      </figure>
+    </div>
+    <div>
+      <h3>Classificação final</h3>
+      <div class="scroll"><table aria-label="Classificação final do Brasileirão 2026">
+        <thead><tr><th class="n">#</th><th>Clube</th><th class="n">Pts</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">SG</th></tr></thead>
+        <tbody id="t-final"></tbody>
+      </table></div>
+      <p class="nota" style="margin-top:8px">Em verde, os classificados para a Libertadores pela tabela (a zona foi até o 7º, porque o Palmeiras ganhou as duas copas já classificado); em vermelho, os rebaixados. O Grêmio também vai à pré-Libertadores, como vice da Copa do Brasil.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="construcao">
+  <div class="wrap">
+    <h2>O que foi construído</h2>
+    <p>Um sistema de ponta a ponta, em Python e SQLite, que um único comando atualiza depois de cada rodada.</p>
+    <div class="passos">
+      <div class="passo"><small>Coleta</small><h3>Fontes autorizadas</h3><p>Jogos, escalações e odds da ESPN; estatística por jogo do FotMob; scouts do Cartola; lesões e valores do Transfermarkt; bases abertas.</p></div>
+      <div class="passo"><small>Banco</small><h3>9.545 jogos</h3><p>Série A de 2003 a 2026, 24.485 gols, 27 mil jogadores com identificação própria e 15 mil jogos de copas, estaduais e Série B.</p></div>
+      <div class="passo"><small>Modelo</small><h3>Elo próprio</h3><p>Força de cada clube em todas as competições, com mando, margem de gols e penalidade para quem já caiu, testado fora da amostra.</p></div>
+      <div class="passo"><small>Simulação</small><h3>Monte Carlo</h3><p>Do Elo ao placar de cada jogo; milhares de temporadas simuladas para título, G4, vagas na Libertadores e rebaixamento.</p></div>
+      <div class="passo"><small>Painel</small><h3>Interativo</h3><p>Tabela e chances, simulação à mão, temporada rodada a rodada, índice de jogadores, copas e épocas do campeonato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="acertos">
+  <div class="wrap duas">
+    <div>
+      <h2>Acertos e erros</h2>
+      <p>Cada jogo de 2026 foi previsto com a força de antes da partida e comparado com o resultado, em duas medidas de 0 a 100%.</p>
+      <h3>Quantas vezes o resultado mais provável aconteceu</h3>
+      <div class="barras" id="b-fav" aria-label="Porcentagem de jogos em que o resultado mais provável aconteceu"></div>
+      <h3 style="margin-top:18px">Chance média dada ao resultado que aconteceu</h3>
+      <div class="barras" id="b-chance" aria-label="Chance média que cada previsão deu ao resultado que aconteceu"></div>
+      <p class="nota">A linha marca 33%, o que um sorteio entre vitória, empate e derrota daria. Futebol é difícil de prever: mesmo o mercado dá, em média, 38% de chance ao que acontece. A segunda medida é a perda logarítmica convertida para porcentagem.</p>
+      <p class="nota">Mercado: odds de fechamento, sem a margem das casas. Palpite fixo: frequências de vitória, empate e derrota nas cinco temporadas anteriores; o favorito dele é sempre o mandante.</p>
+    </div>
+    <div>
+      <h3>O que deu certo</h3>
+      <ul class="limpa">
+        <li>Ficou perto do mercado o ano inteiro e bem acima do palpite fixo, sem saber escalações nem lesões.</li>
+        <li>Os rebaixamentos claros apareceram cedo: o Remo antes da 1ª rodada, a Chapecoense a partir da 5ª.</li>
+        <li>Na véspera da última rodada, a combinação mais provável (13%) foi exatamente a que aconteceu: caíram Internacional e Botafogo.</li>
+      </ul>
+      <h3 style="margin-top:18px">O que deu errado</h3>
+      <ul class="limpa">
+        <li>Superestimou o Palmeiras no 2º turno e demorou a ver a reação do Flamengo.</li>
+        <li>Considerou o Botafogo seguro cedo demais: entre os clubes com menos de 5% de chance de queda, 7% acabaram rebaixados.</li>
+        <li>No 2º turno ficou mais longe do mercado, que antecipa quem vai poupar titulares.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fontes">
+  <div class="wrap">
+    <h2>Fontes</h2>
+    <p>FotMob, Cartola FC e Transfermarkt autorizaram a coleta para uso pessoal e não comercial, com volume moderado e citação da fonte. Os dados brutos não são redistribuídos.</p>
+    <div class="fontes">
+      <div class="fonte"><b>ESPN</b><span>Jogos, escalações, eventos e odds, 2003 a 2026</span></div>
+      <div class="fonte"><b>FotMob</b><span>Chutes, xG, passes e duelos por jogo, 2024 a 2026 completos</span></div>
+      <div class="fonte"><b>Cartola FC</b><span>Scouts por rodada e situação dos jogadores</span></div>
+      <div class="fonte"><b>Transfermarkt</b><span>Lesionados, valores de mercado e transferências</span></div>
+      <div class="fonte"><b>Bases abertas</b><span>caRtola (MIT), Sofascore e FBref em repositórios públicos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="limites">
+  <div class="wrap duas">
+    <div>
+      <h2>Limites</h2>
+      <ul class="limpa">
+        <li>O modelo enxerga só placares. Lesões, suspensões, troca de técnico e rodízio de elenco ficam de fora, e é aí que o mercado leva vantagem.</li>
+        <li>Desempate simulado por pontos, vitórias, saldo e gols pró; confronto direto e cartões não entram.</li>
+        <li>Estatística detalhada por jogador (passes, duelos, xG) só existe completa de 2024 em diante.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Próximos passos</h2>
+      <ul class="limpa">
+        <li>Levar o xG para dentro do Elo, jogo a jogo; nos testes, gols + xG previram melhor que só gols.</li>
+        <li>Trocar a conta de placares por uma que trate melhor os jogos de poucos gols (ajuste de Dixon-Coles).</li>
+        <li>Combinar modelo e mercado também nas rodadas comuns, não só na última.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Código, relatórios e metodologia completa no repositório do projeto. Dados até 06/12/2026.</p>
+  </div>
+</footer>
+
+<script>
+{
+const R={"fla":[26.8,20.4,18.7,20.8,22.2,29.9,35.4,38.5,34.5,32.0,21.4,30.7,32.3,35.9,35.8,47.1,45.0,25.0,25.7,20.1,28.7,19.0,28.3,44.8,31.6,40.2,56.8,55.1,64.6,61.3,57.0,58.8,52.0,81.1,85.2,99.4,100,100,100],
+"pal":[22.7,23.2,25.8,35.3,37.7,32.2,31.0,34.3,45.3,45.0,61.3,56.9,56.9,57.6,58.1,49.1,49.0,72.0,71.8,78.8,69.2,80.2,70.5,54.2,66.3,58.8,42.7,44.7,35.1,38.6,43.0,41.2,48.0,18.9,14.8,0.6,0,0,0],
+"int":[10.7,16.9,14.3,18.0,14.8,23.2,30.1,21.3,15.9,18.0,9.4,11.9,19.3,16.6,11.9,11.6,8.2,12.5,17.5,16.5,30.5,30.6,26.0,31.6,32.1,44.0,63.0,49.9,59.2,47.5,42.4,52.2,33.2,48.1,41.3,56.7,89.3,86.6,100],
+"bot":[3.0,3.6,4.0,5.9,5.4,5.9,9.0,10.9,6.4,6.4,3.2,3.7,1.9,1.8,5.3,5.7,3.6,4.2,5.1,2.8,1.2,0.9,1.1,1.5,2.5,3.5,3.6,5.2,3.3,7.7,5.7,1.8,3.8,8.2,2.4,2.4,3.7,44.7,100],
+"cor":[7.0,10.9,10.8,7.7,3.4,8.8,7.2,8.1,8.4,10.8,16.2,16.2,16.3,10.7,17.2,11.4,16.2,11.8,5.2,5.8,2.5,2.8,0.7,1.3,1.5,3.9,8.8,13.1,19.9,28.1,29.5,32.5,45.4,30.3,41.6,15.7,12.4,0,0]};
+const tabela=[["Flamengo",82,24,10,4,43],["Palmeiras",75,21,12,5,35],["Cruzeiro",72,22,6,10,11],["Fluminense",63,18,9,11,13],["Bahia",60,16,12,10,6],["Athletico-PR",58,16,10,12,6],["Santos",56,15,11,12,5],["Bragantino",53,15,8,15,5],["Vasco",53,15,8,15,0],["Atlético-MG",52,14,10,14,1],["São Paulo",49,13,10,15,1],["Corinthians",47,12,11,15,3],["Coritiba",47,12,11,15,-11],["Vitória",44,12,8,18,-16],["Grêmio",44,11,11,16,-8],["Mirassol",44,11,11,16,-8],["Botafogo",43,11,10,17,-16],["Internacional",41,10,11,17,-8],["Remo",32,7,11,20,-25],["Chapecoense",25,5,10,23,-37]];
+const fav=[["Mercado de apostas",54.3],["Modelo + mercado",53.1],["Modelo (Elo)",51.6],["Palpite fixo",48.4]];
+const chance=[["Mercado de apostas",37.7],["Modelo + mercado",37.4],["Modelo (Elo)",36.9],["Palpite fixo",35.0]];
+const esc=(t)=>String(t).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+document.getElementById("t-final").innerHTML=tabela.map((r,i)=>`<tr class="${i<7?"lib":i>=16?"z4":""}${["Palmeiras","Flamengo","Corinthians"].includes(r[0])?" foco":""}"><td class="n">${i+1}</td><td>${esc(r[0])}</td>${r.slice(1).map((v,j)=>`<td class="n">${j===4&&v>0?"+"+v:v}</td>`).join("")}</tr>`).join("");
+const barras=(id,rows,ref)=>{document.getElementById(id).innerHTML=rows.map(([n,v])=>`<div class="barra"><span>${esc(n)}</span><div class="trilho"><i style="width:${v}%;${n.startsWith("Modelo (")?"":"opacity:.45"}"></i>${ref?`<s class="ref" style="left:${ref}%"></s>`:""}</div><b>${v.toFixed(1).replace(".",",")}%</b></div>`).join("");};
+barras("b-fav",fav,null);barras("b-chance",chance,33.3);
+const desenhar=(svg,series)=>{
+  const W=Math.max(280,svg.clientWidth||600),H=Math.round(Math.min(340,Math.max(220,W*0.5))),m={t:10,r:12,b:26,l:38};
+  const x=(r)=>m.l+r/38*(W-m.l-m.r),y=(v)=>m.t+(1-v/100)*(H-m.t-m.b);
+  let g=`<g font-size="12" fill="currentColor" style="color:var(--ink2)">`;
+  for(const v of [0,25,50,75,100])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--sep)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+  for(const r of [1,10,19,28,38])g+=`<text x="${x(r)}" y="${H-6}" text-anchor="middle">${r}ª</text>`;
+  g+=`</g>`;
+  for(const [k,cor] of series)g+=`<path d="${R[k].map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("")}" fill="none" stroke="${cor}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+};
+const gt=document.getElementById("g-titulo"),gq=document.getElementById("g-queda");
+const tudo=()=>{desenhar(gt,[["pal","var(--pal)"],["fla","var(--fla)"]]);desenhar(gq,[["cor","var(--cor)"],["bot","var(--bot)"],["int","var(--int)"]]);};
+const ro=new ResizeObserver(tudo);ro.observe(gt);ro.observe(gq);tudo();
+}
+</script>
+</body>
+</html>

@@ -1,102 +1,116 @@
 # Estatística do Brasileirão
 
-Banco SQLite da Série A de 2003 a 2026: partidas, gols, cartões, escalações com minutos jogados, estatísticas por clube (posse, passes certos, desarmes...), jogadores com ID próprio, movimentação entre clubes, transferências, valor de mercado e odds.
+Projeto de dados sobre o Campeonato Brasileiro Série A: um banco SQLite com 24 temporadas (2003–2026), um modelo de
+força próprio (Elo) validado fora da amostra, simulações de Monte Carlo para título, vagas e rebaixamento, um índice
+de jogadores por função e um painel interativo. Um único comando atualiza tudo depois de cada rodada.
 
-## Como usar
+- **Relatório de fechamento:** [relatorios/temporada_2026.md](relatorios/temporada_2026.md)
+
+## Destaques de 2026
+
+- O Flamengo foi campeão com 82 pontos. O modelo tinha o Palmeiras como favorito da 8ª à 25ª rodada (pico de 80% de
+  chance) e passou a apontar o Flamengo a partir da 26ª.
+- Jogo a jogo, o modelo teve perda logarítmica de 1,00 em 341 partidas, contra 0,98 do mercado de apostas e 1,05 de um
+  palpite fixo pelas médias históricas.
+- Na véspera da última rodada, a combinação de resultados mais provável para o rebaixamento (13%) foi a que aconteceu.
+
+## Como funciona
+
+| Etapa | O que faz | Principais scripts |
+|---|---|---|
+| Coleta | Jogos, escalações, eventos e odds da ESPN; estatística por jogo do FotMob; scouts do Cartola; lesões e valores do Transfermarkt; bases abertas | `coletar_espn.py`, `coletar_outras.py`, `coletar_fotmob.py`, `coletar_cartola.py`, `coletar_transfermarkt.py` |
+| Banco | Normaliza as fontes num SQLite com identificação própria de jogadores e correções manuais versionadas | `parse_espn.py`, `build_db.py`, `base_jogadores.py`, `manual/` |
+| Modelo | Elo com todas as competições, mando, margem de gols e regressão à média; camada de placares por Poisson | `elo2.py`, `elo2_final.py`, `rebaixado.py` |
+| Simulação | Monte Carlo do restante da temporada, com as regras de vaga da Libertadores e as finais das copas | `simular.py`, `ultima_rodada.py`, `por_rodada.py` |
+| Avaliação | Validação temporal 2016–2025, incerteza dos parâmetros e comparação com o mercado | `experimentos*.py`, `incerteza.py`, `avaliacao_temporada.py` |
+| Jogadores | Índice 0–100 por função, impacto, pontos gerados, estatística detalhada do FotMob | `jogadores.py`, `historias.py`, `externos.py` |
+| Painel | Exporta os dados do painel interativo | `painel.py`, `painel_extra.py`, `painel_fotmob.py` |
+
+## Como rodar
+
+Requer Python 3.13 e [uv](https://github.com/astral-sh/uv).
 
 ```bash
 uv venv .venv && VIRTUAL_ENV=.venv uv pip install -r requirements.txt
-.venv/bin/python scripts/coletar_espn.py      # bruto da ESPN (retoma de onde parou; ~2h na 1ª vez)
-.venv/bin/python scripts/parse_espn.py        # bruto -> data/processed/*.parquet
-.venv/bin/python scripts/build_db.py --atualizar   # baixa as outras fontes e monta data/brasileirao.db
-.venv/bin/python scripts/panorama.py          # relatorios/panorama.md
-.venv/bin/python scripts/elo.py               # Elo + validação -> relatorios/elo.md, tabela elo
-.venv/bin/python scripts/simular.py 2026      # Monte Carlo do resto da temporada -> relatorios/simulacao_2026.md
+.venv/bin/python scripts/atualizar.py          # coleta, banco, modelo, simulações e painel, na ordem
+.venv/bin/python -m unittest discover tests    # testes
 ```
 
-Para rodadas novas, um comando faz tudo na ordem (~3 min):
+Na primeira vez, `scripts/coletar_espn.py` baixa o histórico completo da ESPN (cerca de 2 horas; retoma de onde
+parou). Os dados ficam em `data/`, fora do controle de versão, e são recriados pelos scripts.
 
-```bash
-.venv/bin/python scripts/atualizar.py
-```
+## Modelo
 
-Ele roda coleta da ESPN, calendário das outras competições, banco, Elo, simulação, jogadores, previsões e os CSVs do painel.
+- **Elo v2.** Um único rating por clube em todas as competições (Série A e B, Copa do Brasil, Libertadores,
+  Sul-Americana, estaduais), com peso aprendido para cada uma. K ≈ 11 e 18,5% de regressão à média entre temporadas,
+  escolhidos por ajuste bayesiano. Mando de campo medido nos dados (97 pontos), margem de gols com contexto e
+  penalidade de 160 pontos para clubes já rebaixados. Detalhes em [relatorios/elo2.md](relatorios/elo2.md) e
+  [relatorios/rebaixado.md](relatorios/rebaixado.md).
+- **Do Elo ao placar.** A diferença de força vira a média de gols de cada lado; cada placar sai de uma distribuição de
+  Poisson com um pequeno reforço nos empates.
+- **Validação.** Cada temporada de 2016 a 2025 é prevista só com o que se sabia antes dela. O modelo vence as taxas
+  históricas em todas e fica pouco atrás das odds de fechamento (perda logarítmica de 1,017 contra 0,998). Variações
+  testadas e descartadas estão em [relatorios/experimentos_elo.md](relatorios/experimentos_elo.md) e
+  [relatorios/modelo_complexo.md](relatorios/modelo_complexo.md).
 
-## Relatórios e painel
+## Relatórios
 
-| Arquivo | O quê |
+| Relatório | Conteúdo |
 |---|---|
-| [relatorios/panorama.md](relatorios/panorama.md) | Tendências do campeonato 2003–2026 |
-| [relatorios/elo.md](relatorios/elo.md) | Modelo Elo e validação |
-| [relatorios/simulacao_2026.md](relatorios/simulacao_2026.md) | Probabilidades de título, G4, G6 e rebaixamento |
-| [relatorios/previsoes_2026.md](relatorios/previsoes_2026.md) | Próximos jogos, modelo x mercado, e conferência dos já jogados |
-| [relatorios/jogadores.md](relatorios/jogadores.md) | Jogadores 2016–2026, foco em Palmeiras, Flamengo e Corinthians |
-| [relatorios/experimentos.md](relatorios/experimentos.md) | Tentativas de melhorar o modelo e a literatura |
-| [relatorios/experimentos_elo.md](relatorios/experimentos_elo.md) | Variações do Elo: K inicial, mando variável, odds na atualização (nenhuma melhora relevante) |
-| [relatorios/resumo_2026-11-20.md](relatorios/resumo_2026-11-20.md) | Resumo do trabalho da noite de 19 para 20/11 |
-| [docs/decisoes-do-modelo.md](docs/decisoes-do-modelo.md) | Como o modelo e as análises devem ser feitos (questionário) |
-| [relatorios/virada_temporada.md](relatorios/virada_temporada.md) | Quanto do desempenho se repete de um ano para o outro, e por quê |
-| [relatorios/elo2.md](relatorios/elo2.md) | Elo v2: todas as competições, etapas testadas e ajuste bayesiano |
-| [relatorios/modelo_complexo.md](relatorios/modelo_complexo.md) | Modelo simples x gradient boosting |
-| [relatorios/jogadores_todas.md](relatorios/jogadores_todas.md) | Jogadores em todas as competições, dificuldade de cada competição |
-| [relatorios/dificuldade.md](relatorios/dificuldade.md) | Escalação provável e fator de dificuldade 0–100 de cada jogo |
-| [relatorios/historias_jogadores.md](relatorios/historias_jogadores.md) | Índice por posição, pontos gerados, duplas, mapa de gols, decisivos, custo-benefício |
-| [relatorios/incerteza.md](relatorios/incerteza.md) | Faixa do Elo e da simulação; posição compatível com a campanha |
-| [relatorios/epocas.md](relatorios/epocas.md) | Épocas do campeonato: corte escolhido pelos dados (2010) |
-| [relatorios/destaques.md](relatorios/destaques.md) | Melhores por função (geral, por temporada e seleções de PAL/FLA/COR), fora da curva e "habilidade ou sorte" |
+| [temporada_2026.md](relatorios/temporada_2026.md) | Fechamento de 2026: temporada rodada a rodada, calibração e desempenho jogo a jogo |
+| [avaliacao_2026.md](relatorios/avaliacao_2026.md) | Modelo, mercado e palpite fixo em todos os jogos de 2026 |
+| [ultima_rodada.md](relatorios/ultima_rodada.md) | Simulação da última rodada, com seis versões de sensibilidade |
+| [elo2.md](relatorios/elo2.md) | Elo v2: etapas testadas e ajuste bayesiano |
+| [rebaixado.md](relatorios/rebaixado.md) | Desempenho de clubes já rebaixados e a penalidade adotada |
+| [incerteza.md](relatorios/incerteza.md) | Incerteza dos parâmetros e da tabela |
+| [experimentos.md](relatorios/experimentos.md), [experimentos_elo.md](relatorios/experimentos_elo.md), [modelo_complexo.md](relatorios/modelo_complexo.md) | O que foi testado para melhorar o modelo |
+| [virada_temporada.md](relatorios/virada_temporada.md) | Quanto do desempenho se repete de um ano para o outro |
+| [dificuldade.md](relatorios/dificuldade.md) | Escalação provável e dificuldade 0–100 de cada jogo |
+| [jogadores.md](relatorios/jogadores.md), [historias_jogadores.md](relatorios/historias_jogadores.md), [destaques.md](relatorios/destaques.md) | Índice de jogadores, pontos gerados, duplas e destaques |
+| [fotmob_2026.md](relatorios/fotmob_2026.md) | Gols e xG em 2026 |
+| [panorama.md](relatorios/panorama.md), [epocas.md](relatorios/epocas.md) | Tendências de 2003 a 2026 e as épocas do campeonato |
 
-`scripts/prever.py` guarda cada previsão em `data/processed/previsoes_historico.csv`; a última feita antes do apito é a que vale na conferência.
-
-## Modelo (Elo + simulação)
-
-- Elo com margem de gols, mando medido nos dados (97 pontos), regressão à média entre temporadas; probabilidades de casa/empate/fora por um modelo de Poisson em cima da diferença de Elo.
-- Parâmetros escolhidos só com 2006–2015; validação walk-forward 2016–2025: o Elo vence as taxas históricas em todas as 10 temporadas e fica atrás das odds de fechamento (log loss 1,021 contra 0,998). Detalhes em [relatorios/elo.md](relatorios/elo.md).
-- A simulação atualiza o Elo dentro de cada simulação e desempata por pontos, vitórias, saldo e gols pró.
-- `scripts/experimentos.py` testa melhorias na mesma régua (ataque/defesa, chutes, escalação, distância, região, calendário com outras competições via `scripts/coletar_calendario.py`, "nada em jogo") e compara com a literatura: [relatorios/experimentos.md](relatorios/experimentos.md). Só a força da escalação ajudou, e ela só vale para previsão pré-jogo.
-
-## Fontes
+## Fontes e autorizações
 
 | Fonte | O que entra | Período |
 |---|---|---|
-| [leeofernandes1980/brasileirao-dataset](https://github.com/leeofernandes1980/brasileirao-dataset) | Base de partidas, gols e cartões (nomes) | 2003–2026 |
+| API pública da ESPN | Jogos, escalações com minutos, eventos, estatísticas por clube e atleta, odds, outras competições | 2006–2026 |
+| FotMob | Chutes com xG, passes, duelos e nota por jogo | 2024–2026 completos; 2020–2023 parciais |
+| Cartola FC | Scouts por rodada e situação dos jogadores | 2014–2026 |
+| Transfermarkt | Lesionados; fichas, transferências e valores (via [dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets)) | até 2026 |
+| [leeofernandes1980/brasileirao-dataset](https://github.com/leeofernandes1980/brasileirao-dataset) | Base de partidas, gols e cartões | 2003–2026 |
 | [adaoduque/Brasileirao_Dataset](https://github.com/adaoduque/Brasileirao_Dataset) | Arena, técnicos e formações | 2024–2025 |
-| ESPN, outras competições (`scripts/coletar_outras.py`) | Série B, Copa do Brasil, Libertadores, Sul-Americana, Paulista, Carioca, Gaúcho, Mineiro e Copa do Nordeste, só jogos de clubes da A/B no ano | 2008–2026 |
-| API pública da ESPN (`site.api.espn.com`) | Escalações com ID de atleta, substituições, eventos com minuto (e coordenadas dos gols), estatísticas por clube e por atleta, estádio, público, árbitro, ficha do atleta | 2006–2026 |
-| [Transfermarkt via dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) | Ficha do jogador (pé, posição detalhada), transferências com valor, histórico de valor de mercado | dump até 6/7/2026 |
-| [football-data.co.uk](https://www.football-data.co.uk/brazil.php) | Odds de fechamento (Pinnacle, Bet365, média, máxima) | 2012–2026 |
+| [football-data.co.uk](https://www.football-data.co.uk/brazil.php) | Odds de fechamento | 2012–2026 |
+| caRtola (licença MIT) e repositórios públicos de Sofascore e FBref | Desarmes do Cartola e estatística detalhada complementar | variável |
 
-O Sofascore foi descartado: a API pública bloqueia clientes que não são navegador.
+FotMob, Cartola FC e Transfermarkt autorizaram por escrito a coleta para uso pessoal e não comercial, com volume
+moderado e citação da fonte ([docs/autorizacoes](docs/autorizacoes/README.md)). Os dados brutos não são versionados
+nem redistribuídos.
 
-## Tabelas principais
+## Banco de dados
 
-| Nome | Grão | Observação |
+| Tabela | Grão | Observação |
 |---|---|---|
-| `partidas` | jogo | + `espn_id`, público, árbitro, placar do 1º tempo |
-| `jogadores` | jogador | `jogador_id` próprio; `fonte` = `espn`, `espn_dividido` (homônimos separados) ou `nome` (sem ID externo); `espn_id`, `tm_id`, nascimento, nacionalidade, posição, altura, pé, valor de mercado |
-| `escalacoes_espn` | jogador por jogo | titular, entrou/saiu, **minutos**, gols, assistências, chutes, faltas, cartões, defesas |
-| `eventos` | lance | gols (tipo, assistência, coordenadas), cartões, substituições, pênaltis perdidos/defendidos |
-| `estat_clube` | clube por jogo | posse, passes e passes certos, cruzamentos, lançamentos, desarmes, interceptações, cortes, chutes, defesas |
-| `gols_unificados` (view) | gol | 2003–2026 com `jogador_id`; ESPN quando bate com o placar, senão a fonte antiga |
-| `gols`, `cartoes` | evento | fonte antiga, agora com `jogador_id` |
-| `jogador_temporada` (view) | jogador × clube × temporada | jogos, minutos, gols, assistências, cartões |
-| `movimentacoes` | troca de clube | vista nas escalações, com `confirmada_tm` e valor da transferência |
-| `transferencias`, `valor_mercado` | evento | Transfermarkt, só jogadores ligados |
-| `odds` | jogo | 2012+ |
-| `clubes` | clube | IDs na ESPN e no Transfermarkt |
-| `classificacao` (view) | clube × temporada | sem punições do STJD |
-| `cobertura` (view) | temporada | o que cada fonte cobre |
+| `partidas` | jogo | placar, rodada, público, árbitro, placar do 1º tempo, `espn_id` |
+| `jogadores` | jogador | `jogador_id` próprio, ligado a ESPN e Transfermarkt; nascimento, posição, pé, valor de mercado |
+| `escalacoes_espn` | jogador por jogo | titular, substituições, minutos, gols, assistências, chutes, cartões, defesas |
+| `eventos` | lance | gols (com coordenadas), cartões, substituições, pênaltis |
+| `estat_clube` | clube por jogo | posse, passes, cruzamentos, lançamentos, desarmes, chutes |
+| `estat_ext`, `estat_jogador` | jogador por temporada | estatística detalhada de todas as fontes, com prioridade por fonte |
+| `elo2` | jogo | Elo de cada lado antes da partida, em todas as competições |
+| `classificacao` (view) | clube por temporada | sem punições do STJD |
 
 ## Qualidade e limites
 
-- **Gols:** o total por temporada em `gols_unificados` bate com os placares; 100% dos gols e cartões têm `jogador_id`.
-- **Escalações ESPN:** parciais até ~2012 (17 atletas por jogo em 2006, ~45 a partir de 2014).
-- **Posse, passes, desarmes:** só a partir de 2014.
-- **Ligação com o Transfermarkt:** 77% dos jogadores que estrearam a partir de 2025, 60% em 2020–24 e só 8% em 2006–09. O dump só tem quem passou por ligas cobertas a partir de ~2012.
-- **Movimentações:** 99% confirmadas pelo Transfermarkt em 2015–2024; em 2025+ o dump parou em julho de 2026.
-- **IDs só por nome (2.083):** jogadores de 2003–2005 ou fora da ESPN; o mesmo atleta em clubes diferentes vira IDs diferentes.
-- **Correções aplicadas:** mando de Flamengo × Botafogo (2009, R12); gols e cartões de 2003–2013 religados aos jogos (vinham com ID do Sofascore); lances duplicados da ESPN removidos; 26 IDs da ESPN que juntavam homônimos separados.
-- **Sem jogo:** 6 gols do Santos em 2003 (rodadas 14–15 sem partida correspondente).
+- Gols por temporada batem com os placares; todos os gols e cartões têm `jogador_id`.
+- Escalações da ESPN são parciais até cerca de 2012; posse, passes e desarmes por clube existem a partir de 2014.
+- Estatística detalhada por jogador (passes, duelos, xG) só está completa de 2024 em diante.
+- O modelo vê apenas placares; escalação, lesões e rodízio ficam de fora, e é onde o mercado leva vantagem.
+- Correções manuais (mandos trocados, homônimos, gols sem jogo correspondente) estão em `manual/` e em
+  `scripts/build_db.py`.
 
-## Skills do projeto
+## Licença e uso
 
-`.claude/skills/` tem skills de análise esportiva (Elo, simulação, validação temporal, leakage) instaladas após varredura com SkillSpector. Origem e licenças em `.claude/skills/ORIGEM.md`.
+Projeto pessoal, sem fins comerciais. O código pode ser lido como portfólio; os dados seguem os termos de cada
+fonte e não são redistribuídos. As skills de análise em `.claude/skills/` têm origem e licenças descritas em
+`.claude/skills/ORIGEM.md`.
