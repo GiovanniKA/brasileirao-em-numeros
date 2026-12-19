@@ -84,7 +84,7 @@ parou). Os dados ficam em `data/`, fora do controle de versão, e são recriados
 | caRtola (licença MIT) e repositórios públicos de Sofascore e FBref | Desarmes do Cartola e estatística detalhada complementar | variável |
 
 FotMob, Cartola FC e Transfermarkt autorizaram por escrito a coleta para uso pessoal e não comercial, com volume
-moderado e citação da fonte ([docs/autorizacoes](docs/autorizacoes/README.md)). Os dados brutos não são versionados
+moderado e citação da fonte. Os dados brutos não são versionados
 nem redistribuídos.
 
 ## Banco de dados
@@ -112,5 +112,7 @@ nem redistribuídos.
 ## Licença e uso
 
 Projeto pessoal, sem fins comerciais. O código pode ser lido como portfólio; os dados seguem os termos de cada
-fonte e não são redistribuídos. As skills de análise em `.claude/skills/` têm origem e licenças descritas em
-`.claude/skills/ORIGEM.md`.
+fonte e não são redistribuídos.
+
+
+Feito com o [Claude Code](https://claude.com/claude-code): as decisões de produto e as regras são minhas, e o código foi escrito com a IA.

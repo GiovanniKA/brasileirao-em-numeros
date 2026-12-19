@@ -15,7 +15,7 @@ robots.txt e termos de uso. Dados baixados ficam em `data/raw/externos/<fonte>` 
 
 ## Coleta autorizada (24/11/2026)
 
-FotMob, Cartola FC e Transfermarkt autorizaram por e-mail a coleta para uso pessoal (ver `docs/autorizacoes/`).
+FotMob, Cartola FC e Transfermarkt autorizaram por e-mail a coleta para uso pessoal.
 
 | Fonte | Script | O que traz | Ritmo |
 |---|---|---|---|
