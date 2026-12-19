@@ -2,7 +2,7 @@
 
 Banco SQLite com 24 temporadas da Série A (2003–2026), modelo de força próprio (Elo) validado fora da amostra, simulações de Monte Carlo para título, vagas e rebaixamento, índice de jogadores por função e painel interativo. Um comando atualiza tudo depois de cada rodada.
 
-Veja o [recap de 2026 em probabilidades (PDF)](docs/recap.pdf) e o [relatório de fechamento](relatorios/temporada_2026.md).
+Veja o recap de 2026 em probabilidades ([página HTML](docs/recap/index.html), que abre offline no navegador depois de baixada, ou [PDF](docs/recap.pdf)) e o [relatório de fechamento](relatorios/temporada_2026.md).
 
 ## Destaques de 2026
 
