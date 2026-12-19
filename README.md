@@ -111,8 +111,7 @@ nem redistribuídos.
 
 ## Licença e uso
 
-Projeto pessoal, sem fins comerciais. O código pode ser lido como portfólio; os dados seguem os termos de cada
-fonte e não são redistribuídos.
+O código é MIT (veja [LICENSE](LICENSE)). Os dados seguem os termos de cada fonte e não são redistribuídos.
 
 
 Feito com o [Claude Code](https://claude.com/claude-code): as decisões de produto e as regras são minhas, e o código foi escrito com a IA.
