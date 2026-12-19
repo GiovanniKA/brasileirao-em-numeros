@@ -1,9 +1,10 @@
-.venv/
-__pycache__/
-.DS_Store
-# regenerável com scripts/build_db.py
-data/
-.preview/
 
 # chaves de API (nunca versionar)
+# regenerável com scripts/build_db.py
+.DS_Store
 .env
+.preview/
+.venv/
+__pycache__/
+data/
+dist/

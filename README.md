@@ -2,7 +2,7 @@
 
 Banco SQLite com 24 temporadas da Série A (2003–2026), modelo de força próprio (Elo) validado fora da amostra, simulações de Monte Carlo para título, vagas e rebaixamento, índice de jogadores por função e painel interativo. Um comando atualiza tudo depois de cada rodada.
 
-Veja o recap de 2026 em probabilidades ([página HTML](docs/recap/index.html), que abre offline no navegador depois de baixada, ou [PDF](docs/recap.pdf)) e o [relatório de fechamento](relatorios/temporada_2026.md).
+Abra o [painel interativo](docs/painel.html) (arquivo único, funciona offline depois de baixado; só dados do modelo, sem estatística por jogador) e veja o recap de 2026 em probabilidades ([página HTML](docs/recap/index.html), que abre offline no navegador depois de baixada, ou [PDF](docs/recap.pdf)) e o [relatório de fechamento](relatorios/temporada_2026.md).
 
 ## Destaques de 2026
 
@@ -23,6 +23,8 @@ Veja o recap de 2026 em probabilidades ([página HTML](docs/recap/index.html), q
 | Painel | Exporta os dados do painel interativo (`painel/`) |
 
 Os scripts estão em `scripts/`, um por etapa, e os resultados de cada análise em `relatorios/`.
+
+Para refazer o painel depois de atualizar os dados: `python3 scripts/montar_painel_html.py caminho/do/d3.min.js --derivados` (d3 v7, do npm) gera `dist/painel-derivados.html`.
 
 ## Rodar
 
