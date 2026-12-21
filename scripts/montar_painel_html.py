@@ -62,9 +62,9 @@ window.dash = (() => {
     if (el.dataset.draw && !el.dataset.field) return;
     if (r && f) el.textContent = r[f] ?? '';
   };
-  const rodar = (nome) => {
+  const rodar = (nome, so) => {
     const fn = desenhos[nome]; if (!fn) return;
-    document.querySelectorAll(`[data-draw="${nome}"]`).forEach((el) => {
+    (so ? [so] : document.querySelectorAll(`[data-draw="${nome}"]`)).forEach((el) => {
       try { fn(el); } catch (e) { console.error('desenho', nome, e); }
     });
   };
@@ -73,7 +73,16 @@ window.dash = (() => {
     calc: (n, o) => { calcs[n] = o; delete cache[n]; },
     draw: (nome, fn) => { if (fn) desenhos[nome] = fn; rodar(nome); },
     setLink: () => {},
-    iniciar: () => document.querySelectorAll('[data-source][data-field][data-row]').forEach(preencher),
+    iniciar: () => {
+      document.querySelectorAll('[data-source][data-field][data-row]').forEach(preencher);
+      // gráficos desenhados numa aba escondida saem com largura errada; redesenha quando a largura real aparece ou muda
+      const larg = new WeakMap();
+      const ro = new ResizeObserver((es) => es.forEach((e) => {
+        const w = Math.round(e.contentRect.width);
+        if (larg.get(e.target) !== w) { larg.set(e.target, w); if (w) rodar(e.target.dataset.draw, e.target); }  // largura 0 = aba escondida
+      }));
+      document.querySelectorAll('.bn-chart[data-draw]').forEach((el) => ro.observe(el));
+    },
   };
 })();
 """
@@ -87,6 +96,11 @@ def main():
         for tag, id_ in TIRAR:
             html = tirar(html, tag, id_)
         html = re.sub(r'\s*<button[^>]*data-aba="jogadores"[^>]*>.*?</button>', "", html)
+        html = tirar(html, "details", "m-ind")  # índice de jogadores
+        html = re.sub(r"\s*<tr>(?:(?!</tr>).)*?(?:FotMob|Cartola|FBref|Transfermarkt)(?:(?!</tr>).)*?</tr>", "", html, flags=re.S)
+        html = re.sub(r'\s*<p class="bn-nota"[^>]*>(?:(?!</p>).)*?FBref(?:(?!</p>).)*?</p>', "", html, flags=re.S)
+        n = iter(range(1, 99))
+        html = re.sub(r"<summary>\d+\. ", lambda m: f"<summary>{next(n)}. ", html)  # renumera as seções que restaram
     usados = set(re.findall(r"dash\.data\('([a-z_0-9]+)'", html))
 
     usados |= set(re.findall(r"data-source=\"([a-z_0-9 ]+)\"", html)) and {s for g in re.findall(r"data-source=\"([a-z_0-9 ]+)\"", html) for s in g.split()}

@@ -26,9 +26,9 @@ window.dash = (() => {
     if (el.dataset.draw && !el.dataset.field) return;
     if (r && f) el.textContent = r[f] ?? '';
   };
-  const rodar = (nome) => {
+  const rodar = (nome, so) => {
     const fn = desenhos[nome]; if (!fn) return;
-    document.querySelectorAll(`[data-draw="${nome}"]`).forEach((el) => {
+    (so ? [so] : document.querySelectorAll(`[data-draw="${nome}"]`)).forEach((el) => {
       try { fn(el); } catch (e) { console.error('desenho', nome, e); }
     });
   };
@@ -37,7 +37,16 @@ window.dash = (() => {
     calc: (n, o) => { calcs[n] = o; delete cache[n]; },
     draw: (nome, fn) => { if (fn) desenhos[nome] = fn; rodar(nome); },
     setLink: () => {},
-    iniciar: () => document.querySelectorAll('[data-source][data-field][data-row]').forEach(preencher),
+    iniciar: () => {
+      document.querySelectorAll('[data-source][data-field][data-row]').forEach(preencher);
+      // gráficos desenhados numa aba escondida saem com largura errada; redesenha quando a largura real aparece ou muda
+      const larg = new WeakMap();
+      const ro = new ResizeObserver((es) => es.forEach((e) => {
+        const w = Math.round(e.contentRect.width);
+        if (larg.get(e.target) !== w) { larg.set(e.target, w); if (w) rodar(e.target.dataset.draw, e.target); }  // largura 0 = aba escondida
+      }));
+      document.querySelectorAll('.bn-chart[data-draw]').forEach((el) => ro.observe(el));
+    },
   };
 })();
 </script>
@@ -26182,7 +26191,7 @@ Mercado (odds de fechamento),0.998,referência
         <button type="button" data-rrobj="cai" aria-pressed="false">Queda</button>
       </div>
       <div class="bn-chart" data-draw="rr-grafico" data-source="rodadas" style="min-height: 280px"></div>
-      <p class="bn-nota" style="margin: 6px 0 12px">Em destaque, Palmeiras, Flamengo, Corinthians e os clubes marcados em Meus times; os demais aparecem em cinza. Toque no gráfico para escolher a rodada.</p>
+      <p class="bn-nota" style="margin: 6px 0 12px">Os clubes marcados em Meus times aparecem em destaque; os demais, em cinza. Toque no gráfico para escolher a rodada.</p>
       <div class="bn-scroll"><table class="bn-t bn-rr-t" aria-label="Tabela da rodada escolhida">
         <thead><tr><th class="n">#</th><th>Clube</th><th class="n">Pts</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">SG</th><th class="n">Título</th><th class="n">G4</th><th class="n">Liberta</th><th class="n">Queda</th><th class="n">Terminou</th></tr></thead>
         <tbody data-draw="rr-tabela"></tbody>
@@ -26505,16 +26514,10 @@ Mercado (odds de fechamento),0.998,referência
               <tr><td>Estatística de time (passes, desarmes, cruzamentos)</td><td>2014–2026</td><td>ESPN</td><td>estilo das épocas</td></tr>
               <tr><td>Formação tática</td><td>2015–2025</td><td>ESPN</td><td>seleção das épocas</td></tr>
               <tr><td>Série B, Copa do Brasil, Libertadores, Sul-Americana, estaduais</td><td>2007–2026 (Série B desde 2008)</td><td>ESPN</td><td>Elo de todas as competições, finais</td></tr>
-              <tr><td>Transferências e valor de mercado</td><td>vários</td><td>Transfermarkt</td><td>custo-benefício</td></tr>
               <tr><td>Odds</td><td>vários</td><td>football-data.co.uk e ESPN (DraftKings)</td><td>régua de comparação</td></tr>
-              <tr><td>Desarmes, finalizações, faltas, defesas e passes errados por jogador (scouts do Cartola FC)</td><td>2014–2026, sem 2021 (passe errado até 2019)</td><td>repositório público caRtola (licença MIT) e, a partir de 2026, a API do Cartola FC rodada a rodada, com autorização</td><td>índice (zagueiro, lateral, volante), ficha</td></tr>
-              <tr><td>Passes, dribles, desarmes, duelos, xG, chutes e nota por jogador e por jogo</td><td>2025 e 2026 completos; 2020–2024 chegando aos poucos (até 400 jogos por dia)</td><td>FotMob, com autorização para uso pessoal (24/11/2026)</td><td>índice detalhado, ficha, mapa de chutes, xG dos times</td></tr>
-              <tr><td>Passes progressivos, xG e ações de chute por jogador</td><td>2024</td><td>FBref, pelos repositórios azziromulo e eduardopfbp (sem licença declarada, uso pessoal)</td><td>índice detalhado de 2024</td></tr>
-              <tr><td>Lesionados atuais</td><td>desde 24/11/2026, uma lista por atualização</td><td>Transfermarkt, com autorização para uso pessoal</td><td>elencos 2026</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="bn-nota" style="margin-top: 10px">Passe e condução progressivos não existem prontos em nenhuma fonte aberta desde que o FBref perdeu os dados da Opta em janeiro de 2026.</p>
       </div>
     </details>
 
@@ -26572,30 +26575,10 @@ Mercado (odds de fechamento),0.998,referência
       </div>
     </details>
 
-    <details class="bn-det" id="m-ind">
-      <summary>7. Índice de jogadores</summary>
-      <div>
-        <p class="bn-p">Cada jogador, em cada temporada com 900+ minutos, é comparado com os do mesmo papel naquele ano. Cada medida vira um percentil (0 a 100) e o índice é a média ponderada desses percentis. O papel sai do código de posição da ESPN em cada jogo: zagueiro e lateral são medidos à parte (antes estavam juntos e os laterais ganhavam pelas assistências), assim como volante e meia. Desde 2026, a posição real em campo, tirada das escalações do FotMob, corrige a confusão entre volante e meia: quem joga na linha do meio sem muita produção ofensiva é volante, e quem joga mais à frente é meia.</p>
-        <p class="bn-p"><b>Temporadas que o FotMob cobre inteiras (2024, 2025 e 2026):</b> metade do peso vai para as medidas abaixo, de resultado e contexto, sem os desarmes do Cartola. A outra metade vai para o que o jogador faz em campo, segundo o FotMob: duelos aéreos e no chão, desarmes e interceptações, cortes, passes que quebram linha, passes no último terço, passes decisivos, xG, xA, dribles, toques na área, vezes driblado, perdas de bola e a nota de cada jogo. São as mesmas medidas do índice detalhado (Jogadores > Detalhado). Os anos de 2020 a 2023 passam para essa regra quando o histórico estiver completo.</p>
-        <div class="bn-scroll">
-          <table class="bn-t" aria-label="Pesos por papel">
-            <thead><tr><th>Papel</th><th>O que pesa (peso)</th></tr></thead>
-            <tbody>
-              <tr><td>Atacante</td><td>gols (2), pontos gerados (1,5), assistências, chutes no alvo, conversão sem pênaltis, participação nos gols do time, impacto (1 cada), faltas sofridas (0,5)</td></tr>
-              <tr><td>Meia</td><td>assistências (2), gols (1,5), pontos gerados, faltas sofridas, participação, impacto (1 cada), chutes (0,5), cartões (−0,5)</td></tr>
-              <tr><td>Volante</td><td>desarmes por 90 do Cartola, impacto e defesa relativa (1,5 cada), passes errados (−0,5, até 2019), poucos gols sofridos em campo, uso (1 cada), assistências (0,75), gols e faltas sofridas (0,5), cartões (−0,75)</td></tr>
-              <tr><td>Lateral</td><td>assistências (1,25), desarmes por 90 do Cartola (1), defesa relativa, poucos gols sofridos, impacto (1 cada), uso (0,75), faltas sofridas (0,5), gols (0,25), cartões (−0,5)</td></tr>
-              <tr><td>Zagueiro</td><td>poucos gols sofridos em campo (2), desarmes por 90 do Cartola (1), defesa relativa e impacto (1,5 cada), uso (1), gols (0,75), cartões (−0,75), faltas (−0,25)</td></tr>
-              <tr><td>Goleiro</td><td>% de defesas (2), poucos gols sofridos (1,5), impacto (1), uso (0,5)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="bn-nota" style="margin-top: 10px">Antes de 2020 não há passes nem duelos por jogador em fonte aberta: nesses anos o índice mede bem atacantes e meias e só de forma indireta zagueiros e volantes (pelo time com e sem o jogador e pelos desarmes do Cartola). Próximo passo, quando o histórico do FotMob estiver completo: agrupar os jogadores pelo que fazem em campo (posição média e tipo de passe), e não só pela posição, e pesar as medidas de cada grupo.</p>
-      </div>
-    </details>
+    
 
     <details class="bn-det" id="m-epocas">
-      <summary>8. Como as épocas foram divididas</summary>
+      <summary>7. Como as épocas foram divididas</summary>
       <div>
         <p class="bn-p">Para cada temporada, as medidas foram padronizadas (quantos desvios da média) e testamos todas as formas de cortar a série em blocos de pelo menos 3 ou 4 anos, ficando com a que deixa cada bloco mais parecido por dentro. Um corte só fica se explicar pelo menos 10% a mais da variação.</p>
         <ul>
@@ -26606,13 +26589,13 @@ Mercado (odds de fechamento),0.998,referência
     </details>
 
     <details class="bn-det" id="m-lim">
-      <summary>9. Limites</summary>
+      <summary>8. Limites</summary>
       <div>
         <ul>
           <li>O Elo só vê placares: não sabe de lesão, suspensão, troca de técnico ou rodízio, a não ser pela escalação provável na dificuldade.</li>
           <li>O mercado continua um pouco melhor: log loss de 0,998 contra 1,017 em 2016–2025 e de 0,975 contra 1,00 em 2026, em grande parte porque conhece a escalação.</li>
           <li>Os números de jogador antes de 2014 não têm assistências; antes de 2008, não há índice.</li>
-          <li>Relatórios completos e código: repositório do projeto.</li>
+          <li>Relatórios completos e código: repositório estatistica-do-brasileirao.</li>
         </ul>
       </div>
     </details>
@@ -26642,7 +26625,7 @@ Mercado (odds de fechamento),0.998,referência
   bn.foco = (c) => bn.meus.includes(c);
   bn.salvarMeus = () => { try { localStorage.setItem('bn-meus', JSON.stringify(bn.meus)); } catch (e) { /* sem armazenamento: vale só nesta visita */ } };
   bn.redesenhar = (lista) => lista.forEach((x) => dash.draw(x));
-  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista', 'copa-clubes', 'copa-campeoes'];
+  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista', 'copa-clubes', 'copa-campeoes', 'rr-grafico', 'rr-tabela', 'ult-brigas', 'ult-jogos', 'det-tabela', 'xg-tabela', 'mercado-tabela', 'mao-tabela'];
 
   bn.pct = (v) => { const n = +v; if (v === null || v === '' || Number.isNaN(n)) return '–'; if (n > 0 && n < 0.1) return '<0,1%'; if (n > 99.9 && n < 100) return '>99,9%'; return d3.format('.1f')(n).replace('.', ',') + '%'; };
   bn.dec = (v, k = 1) => (v === null || v === '' || Number.isNaN(+v)) ? '–' : d3.format('.' + k + 'f')(+v).replace('.', ',').replace('-', '−');
@@ -26861,7 +26844,7 @@ Mercado (odds de fechamento),0.998,referência
   // ---------------- temporada rodada a rodada (scripts/por_rodada.py)
   bn.estado.rr = { rodada: null, obj: 'titulo' };
   bn.RR = ['rr-rotulo', 'rr-grafico', 'rr-tabela'];
-  bn.RRDEST = ['Palmeiras', 'Flamengo', 'Corinthians'];
+  bn.RRDEST = [];  // sem destaque fixo: só os clubes marcados em Meus times
   bn.rrDados = () => {
     const d = dash.data('rodadas'); if (d.status !== 'ok' || !d.data.length) return null;
     if (bn._rr && bn._rr.src === d.data) return bn._rr;
@@ -26954,7 +26937,7 @@ Mercado (odds de fechamento),0.998,referência
       tr.append(bn.td(verbo(r.combinacao)), bn.td(bn.pct(100 * +r.chance), true), bn.td(caem)); return tr; }));
   });
   // ---------------- simulação à mão: o modelo de scripts/simular.py rodando no navegador
-  bn.estado.mao = { clube: 'Palmeiras', obj: 'lib', fix: {} };
+  bn.estado.mao = { clube: bn.meus[0] || 'Palmeiras', obj: 'lib', fix: {} };
   bn.MAO = ['mao-resumo', 'mao-jogos', 'mao-tabela', 'mao-tab-tit'];
   bn.MAOOBJ = ['titulo', 'g4', 'lib', 'cai'];
   bn.MAOTXT = { titulo: 'título', g4: 'G4', lib: 'Libertadores', cai: 'cair' };
@@ -27241,7 +27224,7 @@ Mercado (odds de fechamento),0.998,referência
     if (anima) E.linhas.forEach((L, c) => antes.set(c, L.tr.getBoundingClientRect().top));
     T.ordem.forEach((c, k) => {
       const clube = D0.clubes[c], L = E.linhas.get(clube);
-      L.tr.classList.toggle('bn-foco', clube === bn.estado.mao.clube); L.tr.classList.toggle('bn-z4', k >= D0.n - 4); L.tr.classList.toggle('bn-lib', k < 5);
+      L.tr.classList.toggle('bn-foco', bn.foco(clube)); L.tr.classList.toggle('bn-z4', k >= D0.n - 4); L.tr.classList.toggle('bn-lib', k < 5);
       bn.setTxt(L.pos, String(k + 1)); bn.setTxt(L.pts, String(T.pts[c])); bn.setTxt(L.jg, String(T.jg[c]));
       const fk = T.forma[c].join('');
       if (L.forma.dataset.f !== fk) { L.forma.dataset.f = fk; L.forma.replaceChildren(...T.forma[c].map((r) => { const s = bn.mk('span', 'bn-mao-r ' + r, r === 'v' ? 'V' : r === 'e' ? 'E' : 'D'); s.setAttribute('aria-label', r === 'v' ? 'vitória' : r === 'e' ? 'empate' : 'derrota'); return s; })); }
@@ -27880,7 +27863,7 @@ Mercado (odds de fechamento),0.998,referência
     const d = dash.data('copa_clubes'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rs = d.data.filter((r) => r.competicao === bn.estado.comp).sort((a, b) => b.titulos - a.titulos || b.finais - a.finais || b.aproveitamento - a.aproveitamento).slice(0, 20);
     tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.competicao, r.clube].map(encodeURIComponent).join(',');
-      if (bn.foco(r.clube) || r.clube === bn.estado.copaClube) tr.classList.add('bn-foco');
+      if (bn.foco(r.clube)) tr.classList.add('bn-foco');
       tr.append(bn.tdClube(r.clube), bn.td(r.titulos, true), bn.td(r.finais, true), bn.td(r.temporadas, true), bn.td(r.jogos, true), bn.td(bn.dec(r.aproveitamento), true)); return tr; }));
   });
   dash.draw('dl-copa-clubes', (dl) => { const d = dash.data('copa_clubes'); dl.replaceChildren(...(d.status === 'ok' ? d.data.filter((r) => r.competicao === bn.estado.comp).map((r) => r.clube).sort(bn.ordAlfa) : []).map((c) => new Option(bn.nome(c))));
