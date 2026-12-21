@@ -47,6 +47,7 @@ Para refazer o painel: `python3 scripts/montar_painel_html.py caminho/do/d3.min.
 
 - Escalações da ESPN são parciais até cerca de 2012, estatística por clube existe desde 2014 e a por jogador só está completa de 2024 em diante.
 - O modelo vê apenas placares. Escalação, lesões e rodízio não entram, e é aí que o mercado leva vantagem.
+- Não concordo com as seleções das épocas, principalmente com o jeito como o índice classifica e ordena os jogadores defensivos. Elas partem só dos números disponíveis, que não são necessariamente tudo o que seria preciso para chegar a essas conclusões.
 
 ## Licença
 
