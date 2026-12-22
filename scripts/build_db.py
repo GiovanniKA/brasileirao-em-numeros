@@ -79,6 +79,11 @@ def detalhes_adao() -> pd.DataFrame:
     return pd.concat([a[cols], pd.DataFrame(linhas)]).replace("", None)
 
 
+def corrigir_placares(p: pd.DataFrame) -> None:
+    """Athletico-PR 5 x 2 Criciúma em 2003: a fonte dá 4 x 2, mas a própria lista de gols dela tem os 5."""
+    p.loc[(p.temporada == 2003) & (p.mandante == "Athletico-PR") & (p.visitante == "Criciuma"), ["gols_mandante", "gols_visitante"]] = [5, 2]
+
+
 def carregar() -> dict[str, pd.DataFrame]:
     L = RAW / "leeofernandes"
     t = {n: pd.read_parquet(L / f"{n}.parquet")
@@ -93,6 +98,7 @@ def carregar() -> dict[str, pd.DataFrame]:
     for a, b in [("mandante", "visitante"), ("gols_mandante", "gols_visitante"), ("estado_mandante", "estado_visitante"),
                  ("tecnico_mandante", "tecnico_visitante"), ("formacao_mandante", "formacao_visitante")]:
         p.loc[troca, [a, b]] = p.loc[troca, [b, a]].values
+    corrigir_placares(p)
     p["data"] = p["data"].dt.strftime("%Y-%m-%d")
 
     # Gols/cartões de 2003-2013 vêm com ID do Sofascore: religa por (temporada, rodada, clube)
@@ -130,9 +136,18 @@ SELECT temporada, rodada, data, partida_id, visitante, mandante, 0,
        gols_visitante, gols_mandante
 FROM partidas WHERE status IS NULL OR status = 'finished';
 
--- Tabela por temporada (critérios: pontos, vitórias, saldo, gols pró).
--- Não aplica punições do STJD (ex.: perda de pontos de Portuguesa e Flamengo em 2013).
+-- Tabela por temporada (critérios: pontos, vitórias, saldo, gols pró), com os pontos dados ou tirados pelo STJD.
+-- Santa Cruz (2016) e Sport (2018) ficam de fora: a punição veio depois do campeonato e a tabela publicada não mudou.
+-- O aproveitamento é só o de campo. Em 2026, Mirassol e Grêmio empataram em tudo e o Grêmio ficou atrás pelos cartões amarelos.
+-- shortcut: esse desempate está fixo aqui, calcular dos cartões quando outro ano empatar até os gols pró
 CREATE VIEW classificacao AS
+WITH stjd(ano, time, ajuste) AS (VALUES
+    (2003, 'Sao Caetano', 3), (2003, 'Internacional', 2), (2003, 'Corinthians', 2), (2003, 'Juventude', 3),
+    (2003, 'Fluminense', 2), (2003, 'Ponte Preta', -1), (2003, 'Paysandu', -8),
+    (2004, 'Sao Caetano', -24),
+    (2005, 'Vasco', 2), (2005, 'Brasiliense', -1),
+    (2010, 'Gremio Prudente', -3),
+    (2013, 'Flamengo', -4), (2013, 'Portuguesa', -4))
 SELECT temporada, clube,
        COUNT(*) AS jogos,
        SUM(gols_pro > gols_contra) AS vitorias,
@@ -140,14 +155,16 @@ SELECT temporada, clube,
        SUM(gols_pro < gols_contra) AS derrotas,
        SUM(gols_pro) AS gols_pro, SUM(gols_contra) AS gols_contra,
        SUM(gols_pro) - SUM(gols_contra) AS saldo,
-       SUM(3 * (gols_pro > gols_contra) + (gols_pro = gols_contra)) AS pontos,
+       SUM(3 * (gols_pro > gols_contra) + (gols_pro = gols_contra)) + COALESCE(MAX(ajuste), 0) AS pontos,
        ROUND(100.0 * SUM(3 * (gols_pro > gols_contra) + (gols_pro = gols_contra)) / (3 * COUNT(*)), 1) AS aproveitamento,
        RANK() OVER (PARTITION BY temporada ORDER BY
-           SUM(3 * (gols_pro > gols_contra) + (gols_pro = gols_contra)) DESC,
+           SUM(3 * (gols_pro > gols_contra) + (gols_pro = gols_contra)) + COALESCE(MAX(ajuste), 0) DESC,
            SUM(gols_pro > gols_contra) DESC,
            SUM(gols_pro) - SUM(gols_contra) DESC,
-           SUM(gols_pro) DESC) AS posicao
-FROM jogos_clube GROUP BY temporada, clube;
+           SUM(gols_pro) DESC,
+           temporada = 2026 AND clube = 'Gremio') AS posicao,
+       COALESCE(MAX(ajuste), 0) AS ajuste_stjd
+FROM jogos_clube LEFT JOIN stjd ON ano = temporada AND time = clube GROUP BY temporada, clube;
 """
 
 INDICES = """

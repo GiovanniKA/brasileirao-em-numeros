@@ -86,7 +86,7 @@ Maior folga do campeão: {e.loc[e.vantagem_campeao.idxmax(), 'temporada']} ({e.v
 
 # 3. Clubes ----------------------------------------------------------------------
 h = q("""SELECT clube, COUNT(*) AS temporadas, SUM(jogos) AS jogos, SUM(pontos) AS pontos,
-       ROUND(100.0 * SUM(pontos) / (3 * SUM(jogos)), 1) AS aproveitamento, SUM(saldo) AS saldo,
+       ROUND(100.0 * SUM(pontos - ajuste_stjd) / (3 * SUM(jogos)), 1) AS aproveitamento, SUM(saldo) AS saldo,
        SUM(posicao <= 4) AS g4
 FROM classificacao WHERE temporada < 2026 GROUP BY clube ORDER BY pontos DESC LIMIT 15""")
 c = q(f"""SELECT clube,
@@ -151,7 +151,7 @@ cab = """# Panorama do Brasileirão 2003–2026
 
 Gerado por `scripts/panorama.py` a partir de `data/brasileirao.db`. Série A, pontos corridos.
 
-**Limites dos dados:** a classificação é calculada pelos placares e não aplica punições do STJD (ex.: 2013). Em 2026 os eventos de gol estão incompletos (cerca de 56% dos gols têm autor) e não há arena nem técnico. Escalações só existem a partir de 2024.
+**Limites dos dados:** a classificação é calculada pelos placares, com os pontos dados ou tirados pelo STJD (ex.: 2013); o aproveitamento é só o de campo. Em 2026 os eventos de gol estão incompletos (cerca de 56% dos gols têm autor) e não há arena nem técnico. Escalações só existem a partir de 2024.
 """
 (OUT / "panorama.md").write_text(cab + "\n\n" + "\n\n".join(s) + "\n")
 print("ok -> relatorios/panorama.md")

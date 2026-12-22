@@ -6,7 +6,7 @@ Veja o [painel interativo](docs/painel.html) (arquivo único, abre offline depoi
 
 ## Destaques de 2026
 
-- O Flamengo foi campeão com 82 pontos. O modelo tinha o Palmeiras como favorito da 8ª à 25ª rodada (pico de 80% de chance) e passou a apontar o Flamengo a partir da 26ª.
+- O Flamengo foi campeão com 82 pontos. O modelo tinha o Palmeiras como favorito da 8ª à 25ª rodada (pico de 81% de chance) e passou a apontar o Flamengo a partir da 26ª.
 - Jogo a jogo, o modelo teve perda logarítmica de 1,00 em 341 partidas, contra 0,98 do mercado de apostas e 1,05 de um palpite fixo pelas médias históricas.
 - Na véspera da última rodada, a combinação mais provável para o rebaixamento (13%) foi a que aconteceu.
 

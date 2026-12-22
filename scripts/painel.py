@@ -136,7 +136,7 @@ def extras(con) -> None:
     from historias import gols_com_contexto
 
     # temporadas: tabela final de todos os anos
-    c = pd.read_sql("""SELECT temporada, posicao, clube, jogos, pontos, vitorias, empates, derrotas, gols_pro, gols_contra, saldo, aproveitamento
+    c = pd.read_sql("""SELECT temporada, posicao, clube, jogos, pontos, vitorias, empates, derrotas, gols_pro, gols_contra, saldo, aproveitamento, ajuste_stjd
                        FROM classificacao ORDER BY temporada, posicao""", con)
     c.to_csv(OUT / "classificacao_hist.csv", index=False)
     serie_b(con).to_csv(OUT / "serie_b.csv", index=False)

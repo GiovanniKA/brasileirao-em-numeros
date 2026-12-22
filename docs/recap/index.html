@@ -71,11 +71,11 @@ footer{font-size:15px;color:var(--ink2)}
     <div class="hero">
       <figure class="chart" style="margin:0">
         <figcaption><h3>Chance de título, rodada a rodada</h3><div class="legenda"><span><i style="background:var(--fla)"></i>Flamengo</span><span><i style="background:var(--pal)"></i>Palmeiras</span></div></figcaption>
-        <svg id="g-titulo" role="img" aria-label="Chance de título de Flamengo e Palmeiras da rodada 0 à 38. O Palmeiras liderou da 8ª à 25ª rodada, com pico de 80% na 21ª; o Flamengo assumiu na 26ª e chegou a 100%."></svg>
+        <svg id="g-titulo" role="img" aria-label="Chance de título de Flamengo e Palmeiras da rodada 0 à 38. O Palmeiras liderou da 8ª à 25ª rodada, com pico de 81% na 21ª; o Flamengo assumiu na 26ª e chegou a 100%."></svg>
       </figure>
       <div class="kpis">
         <div class="kpi"><b>Flamengo</b><span>campeão com 82 pontos, bicampeão seguido</span></div>
-        <div class="kpi"><b>80%</b><span>maior chance de título do Palmeiras, na 21ª rodada; terminou em 2º, campeão da Libertadores e da Copa do Brasil</span></div>
+        <div class="kpi"><b>81%</b><span>maior chance de título do Palmeiras, na 21ª rodada; terminou em 2º, campeão da Libertadores e da Copa do Brasil</span></div>
         <div class="kpi"><b>52% × 54%</b><span>jogos em que o resultado mais provável aconteceu: modelo contra mercado de apostas, em 341 partidas</span></div>
       </div>
     </div>
@@ -87,7 +87,7 @@ footer{font-size:15px;color:var(--ink2)}
     <div>
       <h2>A temporada</h2>
       <p>Para cada rodada, a classificação foi montada só com os jogos já disputados e o restante do campeonato foi simulado 10 mil vezes com a força de cada clube naquela data. É a forma de ver o que o modelo sabia em cada momento, sem informação do futuro.</p>
-      <p>Na luta contra o rebaixamento, o Internacional esteve em risco desde o meio do ano. O Botafogo passou quase toda a temporada abaixo de 10% de chance de queda e só entrou de fato na briga na última rodada. O Corinthians chegou a 45% de risco na 32ª rodada e terminou em 12º.</p>
+      <p>Na luta contra o rebaixamento, o Internacional esteve em risco desde o meio do ano. O Botafogo passou quase toda a temporada abaixo de 10% de chance de queda e só entrou de fato na briga na última rodada. O Corinthians chegou a 48% de risco na 33ª rodada e terminou em 12º.</p>
       <figure class="chart" style="margin:16px 0 0">
         <figcaption><h3>Chance de rebaixamento, rodada a rodada</h3><div class="legenda"><span><i style="background:var(--int)"></i>Internacional</span><span><i style="background:var(--bot)"></i>Botafogo</span><span><i style="background:var(--cor)"></i>Corinthians</span></div></figcaption>
         <svg id="g-queda" role="img" aria-label="Chance de rebaixamento de Internacional, Botafogo e Corinthians da rodada 0 à 38."></svg>
@@ -190,12 +190,12 @@ footer{font-size:15px;color:var(--ink2)}
 
 <script>
 {
-const R={"fla":[26.8,20.4,18.7,20.8,22.2,29.9,35.4,38.5,34.5,32.0,21.4,30.7,32.3,35.9,35.8,47.1,45.0,25.0,25.7,20.1,28.7,19.0,28.3,44.8,31.6,40.2,56.8,55.1,64.6,61.3,57.0,58.8,52.0,81.1,85.2,99.4,100,100,100],
-"pal":[22.7,23.2,25.8,35.3,37.7,32.2,31.0,34.3,45.3,45.0,61.3,56.9,56.9,57.6,58.1,49.1,49.0,72.0,71.8,78.8,69.2,80.2,70.5,54.2,66.3,58.8,42.7,44.7,35.1,38.6,43.0,41.2,48.0,18.9,14.8,0.6,0,0,0],
-"int":[10.7,16.9,14.3,18.0,14.8,23.2,30.1,21.3,15.9,18.0,9.4,11.9,19.3,16.6,11.9,11.6,8.2,12.5,17.5,16.5,30.5,30.6,26.0,31.6,32.1,44.0,63.0,49.9,59.2,47.5,42.4,52.2,33.2,48.1,41.3,56.7,89.3,86.6,100],
-"bot":[3.0,3.6,4.0,5.9,5.4,5.9,9.0,10.9,6.4,6.4,3.2,3.7,1.9,1.8,5.3,5.7,3.6,4.2,5.1,2.8,1.2,0.9,1.1,1.5,2.5,3.5,3.6,5.2,3.3,7.7,5.7,1.8,3.8,8.2,2.4,2.4,3.7,44.7,100],
-"cor":[7.0,10.9,10.8,7.7,3.4,8.8,7.2,8.1,8.4,10.8,16.2,16.2,16.3,10.7,17.2,11.4,16.2,11.8,5.2,5.8,2.5,2.8,0.7,1.3,1.5,3.9,8.8,13.1,19.9,28.1,29.5,32.5,45.4,30.3,41.6,15.7,12.4,0,0]};
-const tabela=[["Flamengo",82,24,10,4,43],["Palmeiras",75,21,12,5,35],["Cruzeiro",72,22,6,10,11],["Fluminense",63,18,9,11,13],["Bahia",60,16,12,10,6],["Athletico-PR",58,16,10,12,6],["Santos",56,15,11,12,5],["Bragantino",53,15,8,15,5],["Vasco",53,15,8,15,0],["Atlético-MG",52,14,10,14,1],["São Paulo",49,13,10,15,1],["Corinthians",47,12,11,15,3],["Coritiba",47,12,11,15,-11],["Vitória",44,12,8,18,-16],["Grêmio",44,11,11,16,-8],["Mirassol",44,11,11,16,-8],["Botafogo",43,11,10,17,-16],["Internacional",41,10,11,17,-8],["Remo",32,7,11,20,-25],["Chapecoense",25,5,10,23,-37]];
+const R={"fla":[26.9,20.8,17.9,20.9,21.4,30.2,35.7,38.0,33.2,21.6,20.5,31.3,32.5,34.9,35.8,47.6,44.8,24.2,26.4,25.0,27.6,18.4,28.5,44.0,31.9,40.9,55.7,56.6,66.2,55.0,56.4,58.9,51.5,80.6,85.2,99.4,100,100,100],
+"pal":[22.9,24.2,27.0,34.9,37.7,31.7,30.1,35.1,46.1,53.7,62.3,56.5,57.3,58.6,58.3,48.8,49.6,72.4,71.1,74.1,70.5,80.8,70.2,55.0,66.2,58.1,43.6,43.3,33.6,44.8,43.6,41.1,48.5,19.4,14.8,0.6,0,0,0],
+"int":[10.7,16.4,14.3,17.7,15.9,23.3,30.0,20.4,16.8,18.3,9.7,11.6,19.6,16.7,12.2,13.1,8.1,11.9,17.2,23.9,30.9,30.0,24.8,31.1,32.0,43.7,61.9,50.3,57.9,46.9,43.2,53.5,33.0,46.8,41.7,57.8,93.5,86.9,100],
+"bot":[3.0,2.1,3.7,5.3,5.1,6.1,8.7,10.7,6.8,6.9,3.1,4.2,1.8,1.9,5.5,5.1,3.8,4.0,5.6,2.6,1.1,1.1,1.3,1.4,2.6,3.8,3.7,5.7,3.4,7.2,5.6,2.2,3.3,7.5,2.7,2.2,8.0,42.8,100],
+"cor":[7.0,11.5,10.8,7.9,3.3,8.4,7.7,8.1,8.3,11.2,16.4,16.9,16.7,10.8,16.8,11.2,16.6,11.3,5.2,4.9,2.5,2.6,0.8,1.4,1.9,3.6,9.4,12.8,19.8,28.5,30.9,25.4,45.2,48.2,39.6,15.2,19.0,0,0]};
+const tabela=[["Flamengo",82,24,10,4,43],["Palmeiras",75,21,12,5,35],["Cruzeiro",72,22,6,10,11],["Fluminense",63,18,9,11,13],["Bahia",60,16,12,10,6],["Athletico-PR",58,16,10,12,6],["Santos",56,15,11,12,5],["Bragantino",53,15,8,15,5],["Vasco",53,15,8,15,0],["Atlético-MG",52,14,10,14,1],["São Paulo",49,13,10,15,1],["Corinthians",47,12,11,15,3],["Coritiba",47,12,11,15,-11],["Vitória",44,12,8,18,-16],["Mirassol",44,11,11,16,-8],["Grêmio",44,11,11,16,-8],["Botafogo",43,11,10,17,-16],["Internacional",41,10,11,17,-8],["Remo",32,7,11,20,-25],["Chapecoense",25,5,10,23,-37]];
 const fav=[["Mercado de apostas",54.3],["Modelo + mercado",53.1],["Modelo (Elo)",51.6],["Palpite fixo",48.4]];
 const chance=[["Mercado de apostas",37.7],["Modelo + mercado",37.4],["Modelo (Elo)",36.9],["Palpite fixo",35.0]];
 const esc=(t)=>String(t).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);

@@ -225,7 +225,7 @@
         <button type="button" data-rrobj="cai" aria-pressed="false">Queda</button>
       </div>
       <div class="bn-chart" data-draw="rr-grafico" data-source="rodadas" style="min-height: 280px"></div>
-      <p class="bn-nota" style="margin: 6px 0 12px">Em destaque, Palmeiras, Flamengo, Corinthians e os clubes marcados em Meus times; os demais aparecem em cinza. Toque no gráfico para escolher a rodada.</p>
+      <p class="bn-nota" style="margin: 6px 0 12px">Os clubes marcados em Meus times aparecem em destaque; os demais, em cinza. Toque no gráfico para escolher a rodada.</p>
       <div class="bn-scroll"><table class="bn-t bn-rr-t" aria-label="Tabela da rodada escolhida">
         <thead><tr><th class="n">#</th><th>Clube</th><th class="n">Pts</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">SG</th><th class="n">Título</th><th class="n">G4</th><th class="n">Liberta</th><th class="n">Queda</th><th class="n">Terminou</th></tr></thead>
         <tbody data-draw="rr-tabela"></tbody>
@@ -233,7 +233,7 @@
       <details class="bn-sd-mais" style="margin-top: 10px">
         <summary>Quanto o modelo acertou</summary>
         <div class="bn-p" style="margin-top: 6px">
-          <p><b>Título.</b> O Palmeiras foi o favorito da 8ª à 25ª rodada e chegou a 80% de chance na 21ª. O Flamengo assumiu a liderança das chances na 26ª rodada e não a perdeu mais.</p><p><b>Rebaixamento.</b> Os casos claros apareceram cedo: o Remo já era o mais provável a cair antes da 1ª rodada, e a Chapecoense, a partir da 5ª. Os erros ficaram na briga do meio para baixo: entre os clubes com menos de 5% de chance de queda, 7% acabaram rebaixados (Botafogo e Internacional pareciam seguros durante boa parte do ano), e na faixa de 20% a 50% a queda aconteceu em 14% dos casos.</p>
+          <p><b>Título.</b> O Palmeiras foi o favorito da 8ª à 25ª rodada e chegou a 81% de chance na 21ª. O Flamengo assumiu a liderança das chances na 26ª rodada e não a perdeu mais.</p><p><b>Rebaixamento.</b> Os casos claros apareceram cedo: o Remo já era o mais provável a cair antes da 1ª rodada, e a Chapecoense, a partir da 5ª. Os erros ficaram na briga do meio para baixo: entre os clubes com menos de 5% de chance de queda, 7% acabaram rebaixados (Botafogo e Internacional pareciam seguros durante boa parte do ano), e na faixa de 20% a 50% a queda aconteceu em 14% dos casos.</p>
           <p><b>Jogo a jogo.</b> Nos 341 jogos com odds de fechamento, a perda logarítmica do modelo foi 1,00, contra 0,98 do mercado de apostas e 1,05 de um palpite fixo pelas médias históricas (quanto menor, melhor). O modelo acompanhou o mercado no 1º turno e ficou um pouco atrás no 2º, quando rodízio de elenco e desfalques pesaram mais. Relatório completo em relatorios/temporada_2026.md.</p>
         </div>
       </details>
@@ -405,6 +405,7 @@
             <tbody data-draw="hist-tabela"></tbody>
           </table>
         </div>
+        <p class="bn-nota" style="margin-top: 10px" data-draw="stjd-nota"></p>
       </div>
       <div class="bn-card" id="artilharia-ano">
         <div class="bn-cab"><h3 class="bn-h3">Artilharia do ano</h3></div>
@@ -923,9 +924,10 @@
   bn.lerMeus = () => { try { const v = JSON.parse(localStorage.getItem('bn-meus') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   bn.meus = bn.lerMeus();
   bn.foco = (c) => bn.meus.includes(c);
+  bn.quedas = (ano) => (+ano === 2003 ? 2 : 4);  // em 2003 só caíram dois
   bn.salvarMeus = () => { try { localStorage.setItem('bn-meus', JSON.stringify(bn.meus)); } catch (e) { /* sem armazenamento: vale só nesta visita */ } };
   bn.redesenhar = (lista) => lista.forEach((x) => dash.draw(x));
-  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista', 'copa-clubes', 'copa-campeoes'];
+  bn.DEP_MEUS = ['sim-tabela', 'prev-tabela', 'hist-tabela', 'indice-tabela', 'elo-grafico', 'meus-lista', 'copa-clubes', 'copa-campeoes', 'rr-grafico', 'rr-tabela', 'ult-brigas', 'ult-jogos', 'det-tabela', 'xg-tabela', 'mercado-tabela', 'mao-tabela'];
 
   bn.pct = (v) => { const n = +v; if (v === null || v === '' || Number.isNaN(n)) return '–'; if (n > 0 && n < 0.1) return '<0,1%'; if (n > 99.9 && n < 100) return '>99,9%'; return d3.format('.1f')(n).replace('.', ',') + '%'; };
   bn.dec = (v, k = 1) => (v === null || v === '' || Number.isNaN(+v)) ? '–' : d3.format('.' + k + 'f')(+v).replace('.', ',').replace('-', '−');
@@ -973,7 +975,7 @@
       const por = d3.group(hist.filter((r) => +r.temporada < 2026), (r) => r.clube);
       const n = d3.rollup(hist, (v) => v.length, (r) => r.temporada);
       return [...por].map(([clube, rs]) => ({ clube, temporadas: rs.length, titulos: rs.filter((r) => +r.posicao === 1).length,
-        g4: rs.filter((r) => +r.posicao <= 4).length, rebaixamentos: rs.filter((r) => +r.posicao > n.get(r.temporada) - 4).length,
+        g4: rs.filter((r) => +r.posicao <= 4).length, rebaixamentos: rs.filter((r) => +r.posicao > n.get(r.temporada) - bn.quedas(r.temporada)).length,
         melhor_posicao: d3.min(rs, (r) => +r.posicao), aproveitamento: Math.round(10 * d3.mean(rs, (r) => +r.aproveitamento)) / 10 }));
     } });
   dash.calc('art_total', { inputs: ['art'], title: 'Artilheiros de cada clube', description: 'Gols na Série A somados por clube e jogador (temporadas com 5+ gols ou entre os 3 do clube no ano).',
@@ -1051,7 +1053,7 @@
   });
   busca('bn-ano', (el) => {
     const v = (el.value || '').trim(); const d = dash.data('temporadas');
-    if (d.status === 'ok' && d.data.some((r) => String(r.temporada) === v)) { bn.estado.ano = v; bn.redesenhar(['kpis-ano', 'hist-tabela', 'art-ano', 'dest-ano', 'd-ano']); el.blur(); }
+    if (d.status === 'ok' && d.data.some((r) => String(r.temporada) === v)) { bn.estado.ano = v; bn.redesenhar(['kpis-ano', 'hist-tabela', 'stjd-nota', 'art-ano', 'dest-ano', 'd-ano']); el.blur(); }
   });
   busca('bn-jclube', (el) => {
     const d = dash.data('indice'); const v = (el.value || '').trim();
@@ -1144,7 +1146,7 @@
   // ---------------- temporada rodada a rodada (scripts/por_rodada.py)
   bn.estado.rr = { rodada: null, obj: 'titulo' };
   bn.RR = ['rr-rotulo', 'rr-grafico', 'rr-tabela'];
-  bn.RRDEST = ['Palmeiras', 'Flamengo', 'Corinthians'];
+  bn.RRDEST = [];  // sem destaque fixo: só os clubes marcados em Meus times
   bn.rrDados = () => {
     const d = dash.data('rodadas'); if (d.status !== 'ok' || !d.data.length) return null;
     if (bn._rr && bn._rr.src === d.data) return bn._rr;
@@ -1237,7 +1239,7 @@
       tr.append(bn.td(verbo(r.combinacao)), bn.td(bn.pct(100 * +r.chance), true), bn.td(caem)); return tr; }));
   });
   // ---------------- simulação à mão: o modelo de scripts/simular.py rodando no navegador
-  bn.estado.mao = { clube: 'Palmeiras', obj: 'lib', fix: {} };
+  bn.estado.mao = { clube: bn.meus[0] || 'Palmeiras', obj: 'lib', fix: {} };
   bn.MAO = ['mao-resumo', 'mao-jogos', 'mao-tabela', 'mao-tab-tit'];
   bn.MAOOBJ = ['titulo', 'g4', 'lib', 'cai'];
   bn.MAOTXT = { titulo: 'título', g4: 'G4', lib: 'Libertadores', cai: 'cair' };
@@ -1524,7 +1526,7 @@
     if (anima) E.linhas.forEach((L, c) => antes.set(c, L.tr.getBoundingClientRect().top));
     T.ordem.forEach((c, k) => {
       const clube = D0.clubes[c], L = E.linhas.get(clube);
-      L.tr.classList.toggle('bn-foco', clube === bn.estado.mao.clube); L.tr.classList.toggle('bn-z4', k >= D0.n - 4); L.tr.classList.toggle('bn-lib', k < 5);
+      L.tr.classList.toggle('bn-foco', bn.foco(clube)); L.tr.classList.toggle('bn-z4', k >= D0.n - 4); L.tr.classList.toggle('bn-lib', k < 5);
       bn.setTxt(L.pos, String(k + 1)); bn.setTxt(L.pts, String(T.pts[c])); bn.setTxt(L.jg, String(T.jg[c]));
       const fk = T.forma[c].join('');
       if (L.forma.dataset.f !== fk) { L.forma.dataset.f = fk; L.forma.replaceChildren(...T.forma[c].map((r) => { const s = bn.mk('span', 'bn-mao-r ' + r, r === 'v' ? 'V' : r === 'e' ? 'E' : 'D'); s.setAttribute('aria-label', r === 'v' ? 'vitória' : r === 'e' ? 'empate' : 'derrota'); return s; })); }
@@ -1724,9 +1726,14 @@
     const rows = d.data.filter((r) => String(r.temporada) === bn.estado.ano).sort((a, b) => a.posicao - b.posicao);
     const n = rows.length;
     tb.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.temporada, r.clube].map(encodeURIComponent).join(',');
-      if (bn.foco(r.clube)) tr.classList.add('bn-foco'); if (+r.posicao > n - 4) tr.classList.add('bn-z4');
+      if (bn.foco(r.clube)) tr.classList.add('bn-foco'); if (+r.posicao > n - bn.quedas(r.temporada)) tr.classList.add('bn-z4');
       tr.append(bn.td(r.posicao, true, 'bn-pos'), bn.tdClube(r.clube), bn.td(r.pontos, true), bn.td(r.jogos, true), bn.td(r.vitorias, true), bn.td(r.empates, true), bn.td(r.derrotas, true), bn.td(r.saldo, true), bn.td(bn.dec(r.aproveitamento), true));
       return tr; }));
+  });
+  dash.draw('stjd-nota', (el) => {
+    const rs = dash.data('hist').data.filter((r) => String(r.temporada) === bn.estado.ano && +r.ajuste_stjd);
+    el.hidden = !rs.length;
+    el.textContent = `Pontos dados ou tirados pelo STJD: ${rs.map((r) => `${bn.nome(r.clube)} ${r.ajuste_stjd > 0 ? '+' : '−'}${Math.abs(r.ajuste_stjd)}`).join(', ')}. O aproveitamento (%) é só o de campo.`;
   });
   bn.draw('art-ano', (tb) => {
     const d = dash.data('art');
@@ -2163,7 +2170,7 @@
     const d = dash.data('copa_clubes'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rs = d.data.filter((r) => r.competicao === bn.estado.comp).sort((a, b) => b.titulos - a.titulos || b.finais - a.finais || b.aproveitamento - a.aproveitamento).slice(0, 20);
     tb.replaceChildren(...rs.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = [r.competicao, r.clube].map(encodeURIComponent).join(',');
-      if (bn.foco(r.clube) || r.clube === bn.estado.copaClube) tr.classList.add('bn-foco');
+      if (bn.foco(r.clube)) tr.classList.add('bn-foco');
       tr.append(bn.tdClube(r.clube), bn.td(r.titulos, true), bn.td(r.finais, true), bn.td(r.temporadas, true), bn.td(r.jogos, true), bn.td(bn.dec(r.aproveitamento), true)); return tr; }));
   });
   dash.draw('dl-copa-clubes', (dl) => { const d = dash.data('copa_clubes'); dl.replaceChildren(...(d.status === 'ok' ? d.data.filter((r) => r.competicao === bn.estado.comp).map((r) => r.clube).sort(bn.ordAlfa) : []).map((c) => new Option(bn.nome(c))));

@@ -1,4 +1,4 @@
-"""Peças das análises de fechamento: tabela por rodada e regra de quem já está rebaixado."""
+"""Peças das análises de fechamento: tabelas final e por rodada, e regra de quem já está rebaixado."""
 import sqlite3
 import sys
 import unittest
@@ -7,7 +7,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from por_rodada import tabela  # noqa: E402
+from build_db import VIEWS, corrigir_placares  # noqa: E402
+from por_rodada import JOGOS, tabela  # noqa: E402
 from rebaixado import ja_rebaixados  # noqa: E402
 
 
@@ -24,6 +25,50 @@ class TestTabela(unittest.TestCase):
     def test_sem_jogos(self):
         t = tabela(["A", "B"], pd.DataFrame(columns=["mandante", "visitante", "gm", "gv"]))
         self.assertTrue((t.pts == 0).all())
+
+
+def banco(linhas):
+    con = sqlite3.connect(":memory:")
+    pd.DataFrame(linhas, columns=["temporada", "rodada", "data", "data_hora_utc", "mandante", "visitante", "gols_mandante", "gols_visitante"]) \
+        .assign(partida_id=range(len(linhas)), status="finished").to_sql("partidas", con, index=False)
+    con.executescript(VIEWS)
+    return con
+
+
+class TestTabelaFinal(unittest.TestCase):
+    def test_pontos_do_stjd(self):
+        # em campo a Portuguesa faz 4 pontos e o Fluminense 1; com os 4 tirados em 2013, ela fica atrás
+        jogos = [("Portuguesa", "Nautico", 1, 0), ("Portuguesa", "Fluminense", 0, 0)]
+        for ano, esperado in ((2013, [("Fluminense", 1), ("Portuguesa", 0), ("Nautico", 0)]),
+                              (2012, [("Portuguesa", 4), ("Fluminense", 1), ("Nautico", 0)])):
+            con = banco([(ano, 1, f"{ano}-12-01", None, *j) for j in jogos])
+            self.assertEqual(con.execute("SELECT clube, pontos FROM classificacao ORDER BY posicao").fetchall(), esperado)
+
+    def test_placar_corrigido_de_2003(self):
+        p = pd.DataFrame({"temporada": [2003, 2004], "mandante": "Athletico-PR", "visitante": "Criciuma", "gols_mandante": 4, "gols_visitante": 2})
+        corrigir_placares(p)
+        self.assertEqual(p.gols_mandante.tolist(), [5, 4])  # só o jogo de 2003
+        self.assertEqual(p.gols_visitante.tolist(), [2, 2])
+
+    def test_rebaixados_de_2003(self):
+        # a regra mora no JavaScript do painel: a tabela do ano e a contagem por clube usam a mesma função
+        html = (Path(__file__).resolve().parent.parent / "painel" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("bn.quedas = (ano) => (+ano === 2003 ? 2 : 4);", html)
+        self.assertIn("n.get(r.temporada) - bn.quedas(r.temporada)", html)
+        self.assertIn("+r.posicao > n - bn.quedas(r.temporada)", html)
+
+    def test_desempate_de_2026(self):
+        con = banco([(2026, 1, "2026-07-17", None, "Mirassol", "Gremio", 1, 0), (2026, 2, "2026-12-02", None, "Gremio", "Mirassol", 1, 0)])
+        self.assertEqual(con.execute("SELECT clube, posicao FROM classificacao ORDER BY posicao").fetchall(), [("Mirassol", 1), ("Gremio", 2)])
+
+
+class TestDataDaRodada(unittest.TestCase):
+    def test_data_de_brasilia(self):
+        con = banco([(2026, 1, "2026-01-30", "2026-01-30T00:30Z", "A", "B", 1, 0),    # 21h30 do dia 29
+                     (2026, 1, "2026-01-29", "2026-01-29T22:00Z", "C", "D", 1, 0),    # 19h do mesmo dia
+                     (2026, 4, "2026-07-17", "2026-02-25T00:30Z", "E", "F", 1, 0)])   # remarcado: vale a data nova
+        j = pd.read_sql(JOGOS, con, params=[2026]).set_index("mandante").data
+        self.assertEqual(j.to_dict(), {"A": "2026-01-29", "C": "2026-01-29", "E": "2026-07-17"})
 
 
 class TestRebaixados(unittest.TestCase):

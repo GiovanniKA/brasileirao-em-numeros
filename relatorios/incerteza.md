@@ -23,8 +23,8 @@ Elo na mesma referência (média da Série A 2026 = 1500), com faixa de 90%:
 | Corinthians   |       47 |          1510 |         1503 |          1519 |        16 |
 | Coritiba      |       47 |          1435 |         1420 |          1447 |        26 |
 | Vitoria       |       44 |          1448 |         1440 |          1456 |        16 |
-| Gremio        |       44 |          1494 |         1488 |          1502 |        14 |
 | Mirassol      |       44 |          1477 |         1471 |          1481 |        10 |
+| Gremio        |       44 |          1494 |         1488 |          1502 |        14 |
 | Botafogo-RJ   |       43 |          1470 |         1452 |          1493 |        41 |
 | Internacional |       41 |          1473 |         1458 |          1488 |        30 |
 | Remo          |       32 |          1385 |         1368 |          1400 |        32 |
@@ -52,8 +52,8 @@ Probabilidade central e, entre parênteses, a faixa de 90% entre os 30 conjuntos
 | Corinthians   | 0%       | 0%     | 0%     | 0%             |
 | Coritiba      | 0%       | 0%     | 0%     | 0%             |
 | Vitoria       | 0%       | 0%     | 0%     | 0%             |
-| Gremio        | 0%       | 0%     | 0%     | 0%             |
 | Mirassol      | 0%       | 0%     | 0%     | 0%             |
+| Gremio        | 0%       | 0%     | 0%     | 0%             |
 | Botafogo-RJ   | 0%       | 0%     | 0%     | 100%           |
 | Internacional | 0%       | 0%     | 0%     | 100%           |
 | Remo          | 0%       | 0%     | 0%     | 100%           |
@@ -80,8 +80,8 @@ a campanha de cada clube é compatível com esta faixa de posições (a força r
 |        12 | Corinthians   |       47 | 6º a 18º                            |
 |        13 | Coritiba      |       47 | 6º a 18º                            |
 |        14 | Vitoria       |       44 | 8º a 18º                            |
-|        15 | Gremio        |       44 | 8º a 18º                            |
 |        15 | Mirassol      |       44 | 8º a 18º                            |
+|        16 | Gremio        |       44 | 8º a 18º                            |
 |        17 | Botafogo-RJ   |       43 | 8º a 19º                            |
 |        18 | Internacional |       41 | 10º a 19º                           |
 |        19 | Remo          |       32 | 17º a 20º                           |
