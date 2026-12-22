@@ -1,6 +1,7 @@
 """A temporada rodada a rodada: a tabela de cada momento e as chances que o modelo dava ali.
 
 Para cada rodada r (0 = antes da 1ª, até a última), o corte é a data da rodada (mediana dos jogos dela) mais dois dias:
+- datas: no horário de Brasília (a fonte dá o dia em UTC desde 2024, e jogo de fim de noite cairia no dia seguinte);
 - tabela: só os jogos já disputados antes do corte (jogo adiado entra quando foi jogado de verdade);
 - força de cada clube: o Elo v2 de antes do primeiro jogo depois do corte (o que o modelo sabia naquele dia);
 - chances: 10.000 simulações do resto do campeonato com a mesma conta de scripts/simular.py (placar pelo Elo,
@@ -26,6 +27,10 @@ from rebaixado import PENALIDADE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 N = 10_000
+# jogo remarcado tem a data nova em `data` e a hora antiga em data_hora_utc: vale a data
+JOGOS = """SELECT rodada, CASE WHEN substr(data_hora_utc, 1, 10) = data THEN date(data_hora_utc, '-3 hours') ELSE data END data,
+                  mandante, visitante, gols_mandante gm, gols_visitante gv, status
+           FROM partidas WHERE temporada = ? ORDER BY 2, data_hora_utc"""
 
 
 def tabela(clubes, feitos):
@@ -68,13 +73,12 @@ def simular(t, resto, R, m, rng):
 def main(temporada=2026):
     con = sqlite3.connect(ROOT / "data" / "brasileirao.db")
     m = json.loads((ROOT / "data" / "processed" / "modelo2.json").read_text())
-    j = pd.read_sql(f"""SELECT rodada, substr(data, 1, 10) data, mandante, visitante, gols_mandante gm, gols_visitante gv, status
-                        FROM partidas WHERE temporada = {temporada} ORDER BY data""", con)
-    elo = pd.read_sql(f"SELECT data, mandante, visitante, elo_mandante, elo_visitante FROM elo2 WHERE substr(data, 1, 4) >= '{temporada}' ORDER BY data", con)
-    elo["dia"] = elo.data.str[:10]
+    j = pd.read_sql(JOGOS, con, params=[temporada])
+    elo = pd.read_sql(f"SELECT date(data, '-3 hours') dia, mandante, visitante, elo_mandante, elo_visitante FROM elo2 WHERE substr(data, 1, 4) >= '{temporada}' ORDER BY data", con)
     lados = pd.concat([elo[["dia", "mandante", "elo_mandante"]].set_axis(["dia", "clube", "elo"], axis=1),
                        elo[["dia", "visitante", "elo_visitante"]].set_axis(["dia", "clube", "elo"], axis=1)]).sort_values("dia")
     clubes = sorted(set(j.mandante) | set(j.visitante))
+    final = pd.read_sql("SELECT clube FROM classificacao WHERE temporada = ? ORDER BY posicao", con, params=[temporada]).clube.tolist()
     ult = int(j.rodada.max())
     linhas = []
     rng = np.random.default_rng(2026)
@@ -82,7 +86,7 @@ def main(temporada=2026):
         corte = (pd.to_datetime(j[j.rodada == max(r, 1)].data).median() + pd.Timedelta(days=2 if r else -1)).strftime("%Y-%m-%d")
         feitos = j[(j.data < corte) & (j.status == "finished")]
         resto = j[~j.index.isin(feitos.index)]
-        t = tabela(clubes, feitos)
+        t = tabela(clubes if len(resto) else final, feitos)  # no fim, o empate em tudo segue o desempate oficial
         # força de cada clube no corte: o Elo de antes do primeiro jogo dele depois do corte (ou o final)
         R = {c: lados[(lados.clube == c) & (lados.dia >= corte)].elo.iloc[0] if ((lados.clube == c) & (lados.dia >= corte)).any() else m["ratings"][c] for c in clubes}
         ch = simular(t, resto, R, m, rng) if len(resto) else pd.DataFrame({"titulo": (t.pos == 1).astype(float), "g4": (t.pos <= 4).astype(float), "g6": (t.pos <= 6).astype(float),

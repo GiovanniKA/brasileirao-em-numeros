@@ -2,7 +2,7 @@
 
 Gerado por `scripts/panorama.py` a partir de `data/brasileirao.db`. Série A, pontos corridos.
 
-**Limites dos dados:** a classificação é calculada pelos placares e não aplica punições do STJD (ex.: 2013). Em 2026 os eventos de gol estão incompletos (cerca de 56% dos gols têm autor) e não há arena nem técnico. Escalações só existem a partir de 2024.
+**Limites dos dados:** a classificação é calculada pelos placares, com os pontos dados ou tirados pelo STJD (ex.: 2013); o aproveitamento é só o de campo. Em 2026 os eventos de gol estão incompletos (cerca de 56% dos gols têm autor) e não há arena nem técnico. Escalações só existem a partir de 2024.
 
 
 ## 1. Tendências do campeonato
@@ -40,20 +40,20 @@ Maior folga do campeão: 2019 (16 pontos). Menor: 2020 (1). Aproveitamento médi
 | clube         |   temporadas |   jogos |   pontos |   aproveitamento |   saldo |   g4 |
 |:--------------|-------------:|--------:|---------:|-----------------:|--------:|-----:|
 | Sao Paulo     |           23 |     894 |     1434 |             53.5 |     290 |   10 |
-| Flamengo      |           23 |     894 |     1432 |             53.4 |     277 |   11 |
-| Internacional |           22 |     856 |     1328 |             51.7 |     193 |    7 |
+| Flamengo      |           23 |     894 |     1428 |             53.4 |     277 |   11 |
+| Internacional |           22 |     856 |     1330 |             51.7 |     193 |    7 |
 | Palmeiras     |           21 |     810 |     1326 |             54.6 |     297 |   12 |
-| Corinthians   |           22 |     856 |     1310 |             51   |     171 |    7 |
-| Fluminense    |           23 |     894 |     1289 |             48.1 |      71 |    5 |
+| Corinthians   |           22 |     856 |     1312 |             51   |     171 |    7 |
+| Fluminense    |           23 |     894 |     1291 |             48.1 |      71 |    5 |
 | Santos        |           22 |     856 |     1284 |             50   |     191 |    7 |
 | Atletico-MG   |           22 |     855 |     1275 |             49.7 |     145 |    6 |
 | Gremio        |           21 |     814 |     1227 |             50.2 |     176 |   10 |
 | Cruzeiro      |           20 |     780 |     1199 |             51.2 |     189 |    7 |
-| Athletico-PR  |           21 |     818 |     1158 |             47.2 |      61 |    2 |
+| Athletico-PR  |           21 |     818 |     1158 |             47.2 |      62 |    2 |
 | Botafogo-RJ   |           20 |     772 |     1073 |             46.3 |      45 |    2 |
-| Vasco         |           18 |     704 |      905 |             42.9 |    -113 |    1 |
+| Vasco         |           18 |     704 |      907 |             42.9 |    -113 |    1 |
 | Goias         |           15 |     590 |      769 |             43.4 |     -50 |    1 |
-| Coritiba      |           15 |     590 |      718 |             40.6 |     -94 |    1 |
+| Coritiba      |           15 |     590 |      718 |             40.6 |     -94 |    0 |
 
 **Quem mais depende do mando** (2015–2025, clubes com 5+ temporadas):
 
@@ -118,8 +118,8 @@ Média de 4.8 amarelos e 0.32 vermelhos por jogo no período.
 |        12 | Corinthians   |      38 |       47 |         12 |        11 |         15 |       3 |             41.2 |
 |        13 | Coritiba      |      38 |       47 |         12 |        11 |         15 |     -11 |             41.2 |
 |        14 | Vitoria       |      38 |       44 |         12 |         8 |         18 |     -16 |             38.6 |
-|        15 | Gremio        |      38 |       44 |         11 |        11 |         16 |      -8 |             38.6 |
 |        15 | Mirassol      |      38 |       44 |         11 |        11 |         16 |      -8 |             38.6 |
+|        16 | Gremio        |      38 |       44 |         11 |        11 |         16 |      -8 |             38.6 |
 |        17 | Botafogo-RJ   |      38 |       43 |         11 |        10 |         17 |     -16 |             37.7 |
 |        18 | Internacional |      38 |       41 |         10 |        11 |         17 |      -8 |             36   |
 |        19 | Remo          |      38 |       32 |          7 |        11 |         20 |     -25 |             28.1 |

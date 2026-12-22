@@ -12,14 +12,14 @@ Régua: log loss (menor é melhor) nos jogos da Série A, cada temporada de 2016
 | 2. Série A + Série B num só Elo                           |           1.0148 |          1.0205 |                    6 |
 | 3. + copas, internacionais e estaduais com peso           |           1.0136 |          1.0205 |                    5 |
 | 4. + margem com contexto (gols decisivos, expulsões)      |           1.0138 |          1.0207 |                    4 |
-| 5. + mando da liga por ano, por clube e por estádio       |           1.0144 |          1.0231 |                    3 |
+| 5. + mando da liga por ano, por clube e por estádio       |           1.0145 |          1.0231 |                    3 |
 
 Escolhas da grade:
 
 - A+B: escolhido {"K": 6, "reg": 0.2, "novo_B": 0, "pesos": {"Série A": 1.0, "Série B": 1.0, "Copa do Brasil": 0.0, "Libertadores": 0.0, "Sul-Americana": 0.0, "Paulista": 0.0, "Carioca": 0.0, "Gaúcho": 0.0, "Mineiro": 0.0, "Copa do Nordeste": 0.0}} (ajuste 1.0148)
 - peso por competição: escolhido {"pesos": {"Série A": 1.0, "Série B": 1.0, "Copa do Brasil": 1.0, "Libertadores": 0, "Sul-Americana": 0, "Paulista": 0.25, "Carioca": 0.25, "Gaúcho": 0.25, "Mineiro": 0.25, "Copa do Nordeste": 1.0}} (ajuste 1.0136)
 - margem com contexto: escolhido {"pesos": {"Série A": 1.0, "Série B": 1.0, "Copa do Brasil": 1.0, "Libertadores": 0, "Sul-Americana": 0, "Paulista": 0.25, "Carioca": 0.25, "Gaúcho": 0.25, "Mineiro": 0.25, "Copa do Nordeste": 1.0}, "w_amplia": 0.75, "w_decidido": 0.5, "lambda_vermelho": 0} (ajuste 1.0138)
-- mando: escolhido {"pesos": {"Série A": 1.0, "Série B": 1.0, "Copa do Brasil": 1.0, "Libertadores": 0, "Sul-Americana": 0, "Paulista": 0.25, "Carioca": 0.25, "Gaúcho": 0.25, "Mineiro": 0.25, "Copa do Nordeste": 1.0}, "k_mando": 2.0, "f_estadio": 1.0} (ajuste 1.0144)
+- mando: escolhido {"pesos": {"Série A": 1.0, "Série B": 1.0, "Copa do Brasil": 1.0, "Libertadores": 0, "Sul-Americana": 0, "Paulista": 0.25, "Carioca": 0.25, "Gaúcho": 0.25, "Mineiro": 0.25, "Copa do Nordeste": 1.0}, "k_mando": 2.0, "f_estadio": 1.0} (ajuste 1.0145)
 
 Regra de adoção: uma peça só fica se melhorar o período de ajuste. A margem com contexto (etapa 4) e o mando por clube e
 estádio (etapa 5) não melhoraram, e o mando por clube piorou o teste com clareza; os dois ficam de fora.
